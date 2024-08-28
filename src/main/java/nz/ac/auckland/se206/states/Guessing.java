@@ -1,9 +1,13 @@
 package nz.ac.auckland.se206.states;
 
+import java.io.File;
 import java.io.IOException;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.speech.TextToSpeech;
+import nz.ac.auckland.se206.utils.GuessTimeLimitManager;
 
 /**
  * The Guessing state of the game. Handles the logic for when the player is making a guess about the
@@ -12,6 +16,7 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class Guessing implements GameState {
 
   private final GameStateContext context;
+  private MediaPlayer mediaPlayer;
 
   /**
    * Constructs a new Guessing state with the given game state context.
@@ -23,8 +28,8 @@ public class Guessing implements GameState {
   }
 
   /**
-   * Handles the event when a rectangle is clicked. Checks if the clicked rectangle is a customer
-   * and updates the game state accordingly.
+   * Handles the event when a rectangle is clicked if the game state is guessing. Checks if the
+   * clicked rectangle is an object or person and handles it accordingly.
    *
    * @param event the mouse event triggered by clicking a rectangle
    * @param rectangleId the ID of the clicked rectangle
@@ -32,28 +37,47 @@ public class Guessing implements GameState {
    */
   @Override
   public void handleRectangleClick(MouseEvent event, String rectangleId) throws IOException {
-    if (rectangleId.equals("rectCashier") || rectangleId.equals("rectWaitress")) {
-      TextToSpeech.speak("You should click on the customers");
+    if (rectangleId.equals("rectFootprint")
+        || rectangleId.equals("rectMissingWatch")
+        || rectangleId.equals("rectWatch2")
+        || rectangleId.equals("rectWatch3")) {
+      playMedia("src\\main\\resources\\sounds\\clickToGuess.mp3");
       return;
     }
 
     String clickedProfession = context.getProfession(rectangleId);
-    if (rectangleId.equals(context.getRectIdToGuess())) {
-      TextToSpeech.speak("Correct! You won! This is the " + clickedProfession);
-    } else {
-      TextToSpeech.speak("You lost! This is the " + clickedProfession);
+    if (clickedProfession.equals("Store Manager")) {
+      GuessTimeLimitManager.stopTimer();
+      playMedia("src\\main\\resources\\sounds\\correctGuess.mp3");
+      App.setRoot("gameOverWin");
+    } else if (clickedProfession.equals("Teacher")) {
+      GuessTimeLimitManager.stopTimer();
+      playMedia("src\\main\\resources\\sounds\\lostTeacher.mp3");
+      App.setRoot("gameOverLoss");
+    } else if (clickedProfession.equals("Accountant")) {
+      GuessTimeLimitManager.stopTimer();
+      playMedia("src\\main\\resources\\sounds\\lostAccountant.mp3");
+      App.setRoot("gameOverLoss");
     }
     context.setState(context.getGameOverState());
   }
 
   /**
-   * Handles the event when the guess button is clicked. Since the player has already guessed, it
-   * notifies the player.
+   * Handles the event when the guess button is clicked.
    *
    * @throws IOException if there is an I/O error
    */
   @Override
-  public void handleGuessClick() throws IOException {
-    TextToSpeech.speak("You have already guessed!");
+  public void handleGuessClick() throws IOException {}
+
+  /**
+   * Plays the media file at the given path.
+   *
+   * @param path the path of the media file
+   */
+  private void playMedia(String path) {
+    Media media = new Media(new File(path).toURI().toString());
+    mediaPlayer = new MediaPlayer(media);
+    mediaPlayer.play();
   }
 }

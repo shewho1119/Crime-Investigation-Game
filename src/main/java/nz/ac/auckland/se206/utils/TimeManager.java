@@ -1,0 +1,59 @@
+package nz.ac.auckland.se206.utils;
+
+import javafx.scene.control.Label;
+import nz.ac.auckland.se206.GameStateContext;
+
+/** A time manager class for the game. This class is responsible for managing the game timer. */
+public class TimeManager {
+
+  private static Label label;
+  private static Timer timer;
+
+  /**
+   * Starts a new timer with the given number of seconds and game state context.
+   *
+   * @param seconds the number of seconds for the timer
+   * @param context the context of the game state
+   */
+  public static void startTimer(int seconds, GameStateContext context) {
+    if (timer == null) {
+      timer = new Timer(seconds, context);
+    }
+  }
+
+  /**
+   * Sets the label to be updated with the time remaining.
+   *
+   * @param label1 the label to be updated
+   */
+  public static void setLabel(Label label1) {
+    label = label1;
+    if (timer != null) {
+      label1.setText(timer.formatTime(timer.getTimeRemaining()));
+    }
+  }
+
+  /**
+   * Gets the time remaining on the timer.
+   *
+   * @return the time remaining on the timer
+   */
+  public static int getTimeRemaining() {
+    if (timer != null) {
+      return timer.getTimeRemaining();
+    }
+    return 0; // Or throw an exception or handle appropriately
+  }
+
+  /** Updates the label with the time remaining on the timer. */
+  public static void updateLabel() {
+    if (timer != null) {
+      label.setText(timer.formatTime(timer.getTimeRemaining()));
+    }
+  }
+
+  /** Stops the timer. */
+  public static void stopTimer() {
+    timer.stop();
+  }
+}
