@@ -35,11 +35,11 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ChatController {
 
   private static GameStateContext context = GameStateContext.getInstance();
-  private static String accountantChatHistory =
+  private static String cleanerChatHistory =
       "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n";
-  private static String storeManagerChatHistory =
+  private static String managerChatHistory =
       "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n";
-  private static String teacherChatHistory =
+  private static String rivalChatHistory =
       "You: A watch has gone missing from this store, I just need to ask you a few questions.\n\n";
 
   @FXML private TextArea txtaChat;
@@ -93,14 +93,14 @@ public class ChatController {
     txtInput.clear();
 
     switch (profession) {
-      case "Accountant":
-        accountantChatHistory += message + "\n\n";
+      case "Cleaner":
+        cleanerChatHistory += message + "\n\n";
         break;
-      case "Store Manager":
-        storeManagerChatHistory += message + "\n\n";
+      case "Manager":
+        managerChatHistory += message + "\n\n";
         break;
-      case "Teacher":
-        teacherChatHistory += message + "\n\n";
+      case "Rival":
+        rivalChatHistory += message + "\n\n";
         break;
     }
 
@@ -167,9 +167,9 @@ public class ChatController {
   @FXML
   private void handleRectangleClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    if (clickedRectangle.getId().equals("rectPerson1") && profession.equals("Accountant")
-        || clickedRectangle.getId().equals("rectPerson2") && profession.equals("Store Manager")
-        || clickedRectangle.getId().equals("rectPerson3") && profession.equals("Teacher")) {
+    if (clickedRectangle.getId().equals("rectPerson1") && profession.equals("Cleaner")
+        || clickedRectangle.getId().equals("rectPerson2") && profession.equals("Manager")
+        || clickedRectangle.getId().equals("rectPerson3") && profession.equals("Rival")) {
       Media media =
           new Media(
               new File("src\\main\\resources\\sounds\\alreadyTalking.mp3").toURI().toString());
@@ -211,29 +211,31 @@ public class ChatController {
     this.profession = profession;
     boolean firstInteraction = true;
     switch (profession) {
-      case "Accountant":
-        appendChatHistory(accountantChatHistory);
-        if (!accountantChatHistory.equals(
+      case "Cleaner":
+        appendChatHistory(cleanerChatHistory);
+        if (!cleanerChatHistory.equals(
             "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n")) {
           firstInteraction = false;
         }
         break;
-      case "Store Manager":
-        appendChatHistory(storeManagerChatHistory);
-        if (!storeManagerChatHistory.equals(
+      case "Manager":
+        appendChatHistory(managerChatHistory);
+        if (!managerChatHistory.equals(
             "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n")) {
           firstInteraction = false;
         }
         break;
-      case "Teacher":
-        appendChatHistory(teacherChatHistory);
-        if (!teacherChatHistory.equals(
+      case "Rival":
+        appendChatHistory(rivalChatHistory);
+        if (!rivalChatHistory.equals(
             "You: A watch has gone missing from this store, I just need to ask you a few"
                 + " questions.\n\n")) {
           firstInteraction = false;
         }
         break;
     }
+
+    System.out.println("1");
 
     try {
       ApiProxyConfig config = ApiProxyConfig.readConfig();
@@ -263,15 +265,17 @@ public class ChatController {
         new Thread(task).start();
       }
 
+      System.out.println("2");
+
       lblPerson.setText(profession);
       switch (profession) {
-        case "Accountant":
+        case "Cleaner":
           lblPerson1.setText("Person 1");
           break;
-        case "Store Manager":
+        case "Manager":
           lblPerson1.setText("Person 2");
           break;
-        case "Teacher":
+        case "Rival":
           lblPerson1.setText("Person 3");
           break;
       }
@@ -322,24 +326,26 @@ public class ChatController {
     String content = msg.getContent();
 
     switch (profession) {
-      case "Accountant":
-        accountantChatHistory += content + "\n\n";
+      case "Cleaner":
+        cleanerChatHistory += content + "\n\n";
         break;
-      case "Store Manager":
-        storeManagerChatHistory += content + "\n\n";
+      case "Manager":
+        managerChatHistory += content + "\n\n";
         break;
-      case "Teacher":
-        teacherChatHistory += content + "\n\n";
+      case "Rival":
+        rivalChatHistory += content + "\n\n";
         break;
     }
 
     Timeline timeline = new Timeline();
 
+    // txtaChat.appendText(content);
+
     for (int i = 0; i < content.length(); i++) {
       char c = content.charAt(i);
       KeyFrame keyFrame =
           new KeyFrame(
-              Duration.millis(50 * i),
+              Duration.millis(5 * i),
               event -> {
                 if (c == '\n') {
                   txtaChat.appendText("\n");

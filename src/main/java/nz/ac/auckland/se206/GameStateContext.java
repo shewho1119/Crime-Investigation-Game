@@ -46,9 +46,9 @@ public class GameStateContext {
 
     // Initialize professions and thief to guess
     rectIdToProfessionMap = new HashMap<>();
-    rectIdToProfessionMap.put("rectPerson1", "Accountant");
-    rectIdToProfessionMap.put("rectPerson2", "Store Manager");
-    rectIdToProfessionMap.put("rectPerson3", "Teacher");
+    rectIdToProfessionMap.put("rectPerson1", "Cleaner");
+    rectIdToProfessionMap.put("rectPerson2", "Manager");
+    rectIdToProfessionMap.put("rectPerson3", "Rival");
 
     thiefToGuess = rectIdToProfessionMap.get("rectPerson2");
   }

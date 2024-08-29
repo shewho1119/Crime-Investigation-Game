@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 
@@ -88,7 +89,19 @@ public class MenuController {
   }
 
   @FXML
-  private void onPerson(ActionEvent event) throws ApiProxyException, IOException {
-    App.setRoot("chat");
+  private void onPerson(MouseEvent event) throws ApiProxyException, IOException {
+    String buttonId = ((Button) event.getSource()).getId();
+
+    switch (buttonId) {
+      case "btnManager":
+        App.openChat(event, "Manager");
+        break;
+      case "btnCleaner":
+        App.openChat(event, "Cleaner");
+        break;
+      case "btnRival":
+        App.openChat(event, "Rival");
+        break;
+    }
   }
 }
