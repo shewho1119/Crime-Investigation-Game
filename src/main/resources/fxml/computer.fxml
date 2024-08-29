@@ -44,5 +44,18 @@
          </font>
       </Text>
       <Button fx:id="btnLogOut" layoutX="491.0" layoutY="79.0" mnemonicParsing="false" onAction="#onLogOut" text="Log Out" visible="false" />
+      <ImageView fx:id="emailView" fitHeight="625.0" fitWidth="795.0" layoutX="-4.0" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/emailView.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="calendarView" fitHeight="625.0" fitWidth="795.0" layoutX="-4.0" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/calendarView.png" />
+         </image>
+      </ImageView>
+      <Button fx:id="btnEmailTab" layoutX="54.0" layoutY="42.0" mnemonicParsing="false" onAction="#onEmailTab" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
+      <Button fx:id="btnCalendarTab" layoutX="258.0" layoutY="41.0" mnemonicParsing="false" onAction="#onCalendarTab" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
+      <Button fx:id="btnLogOut1" layoutX="662.0" layoutY="41.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="32.0" prefWidth="107.0" text="Log Out" visible="false" />
    </children>
 </Pane>

@@ -21,8 +21,13 @@ public class ComputerController {
   @FXML private Button btnNotePad;
   @FXML private Button btnLogIn;
   @FXML private Button btnLogOut;
+  @FXML private Button btnLogOut1;
+  @FXML private Button btnCalendarTab;
+  @FXML private Button btnEmailTab;
   @FXML private ImageView closedBook;
   @FXML private ImageView openBook;
+  @FXML private ImageView emailView;
+  @FXML private ImageView calendarView;
   @FXML private Text txtUser;
   @FXML private Text txtPass;
   @FXML private Text txtSecurity;
@@ -82,7 +87,7 @@ public class ComputerController {
   @FXML
   private void onLogIn(ActionEvent event) throws IOException {
     if (txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123")) {
-      System.out.println("Logged in");
+      System.out.println("Logged in: Security");
       txtFieldUser.clear();
       txtFieldPass.clear();
       txtFieldUser.setVisible(false);
@@ -122,7 +127,17 @@ public class ComputerController {
               });
 
       tableView.setVisible(true);
-
+    } else if (txtFieldUser.getText().equals("Manager") && txtFieldPass.getText().equals("123")) {
+      System.out.println("Logged in: Manager");
+      txtFieldUser.clear();
+      txtFieldPass.clear();
+      txtFieldUser.setVisible(false);
+      txtFieldPass.setVisible(false);
+      btnLogIn.setVisible(false);
+      emailView.setVisible(true);
+      btnCalendarTab.setVisible(true);
+      btnEmailTab.setVisible(true);
+      btnLogOut1.setVisible(true);
     } else if (txtFieldUser.getText().equals("Security")) {
       System.out.println("Incorrect password");
       txtFieldPass.clear();
@@ -175,5 +190,22 @@ public class ComputerController {
     btnLogOut.setVisible(false);
     txtSecurity.setVisible(false);
     tableView.setVisible(false);
+    calendarView.setVisible(false);
+    emailView.setVisible(false);
+    btnLogOut1.setVisible(false);
+    btnCalendarTab.setVisible(false);
+    btnEmailTab.setVisible(false);
+  }
+
+  @FXML
+  private void onCalendarTab(ActionEvent event) throws IOException {
+    calendarView.setVisible(true);
+    emailView.setVisible(false);
+  }
+
+  @FXML
+  private void onEmailTab(ActionEvent event) throws IOException {
+    emailView.setVisible(true);
+    calendarView.setVisible(false);
   }
 }
