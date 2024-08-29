@@ -50,4 +50,13 @@ public class ComputerController {
     txtUser.setVisible(true);
     txtPass.setVisible(true);
   }
+
+  @FXML
+  private void onLogIn(ActionEvent event) throws IOException {
+    if (txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123")) {
+      System.out.println("Logged in");
+    } else {
+      System.out.println("Incorrect username or password");
+    }
+  }
 }
