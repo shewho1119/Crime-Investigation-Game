@@ -20,10 +20,12 @@ import javafx.scene.text.Text;
 public class ComputerController {
   @FXML private Button btnNotePad;
   @FXML private Button btnLogIn;
+  @FXML private Button btnLogOut;
   @FXML private ImageView closedBook;
   @FXML private ImageView openBook;
   @FXML private Text txtUser;
   @FXML private Text txtPass;
+  @FXML private Text txtSecurity;
   @FXML private TextField txtFieldUser;
   @FXML private TextField txtFieldPass;
   @FXML private TableView<VideoLog> tableView;
@@ -32,13 +34,14 @@ public class ComputerController {
   @FXML private TableColumn<VideoLog, String> fileColumn;
   @FXML private TableColumn<VideoLog, String> statusColumn;
 
-  /** Initializes the controller. */
   @FXML
   public void initialize() {
     dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate()));
     timeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTime()));
     fileColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFileName()));
     statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
+
+    timeColumn.setPrefWidth(60);
   }
 
   /**
@@ -63,10 +66,17 @@ public class ComputerController {
 
   @FXML
   private void onNotePadClick(ActionEvent event) throws IOException {
-    openBook.setVisible(true);
-    closedBook.setVisible(false);
-    txtUser.setVisible(true);
-    txtPass.setVisible(true);
+    if (!openBook.isVisible()) {
+      openBook.setVisible(true);
+      closedBook.setVisible(false);
+      txtUser.setVisible(true);
+      txtPass.setVisible(true);
+    } else {
+      openBook.setVisible(false);
+      closedBook.setVisible(true);
+      txtUser.setVisible(false);
+      txtPass.setVisible(false);
+    }
   }
 
   @FXML
@@ -78,17 +88,19 @@ public class ComputerController {
       txtFieldUser.setVisible(false);
       txtFieldPass.setVisible(false);
       btnLogIn.setVisible(false);
+      btnLogOut.setVisible(true);
+      txtSecurity.setVisible(true);
 
       ObservableList<VideoLog> logData = FXCollections.observableArrayList();
       String date = "29-06-2007";
       LocalTime time = LocalTime.of(0, 0);
       DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
 
-      for (int i = 0; i < 48; i++) {
-        String status = (i == 25) ? "Corrupted" : "Safe";
-        String fileName = "file" + (i + 1) + ".mp4";
+      for (int i = 0; i < 24; i++) {
+        String status = (i == 19) ? "Corrupted" : "Safe";
+        String fileName = "video" + (i + 1) + ".mp4";
         logData.add(new VideoLog(date, time.format(formatter), fileName, status));
-        time = time.plusMinutes(30);
+        time = time.plusMinutes(60);
       }
 
       tableView.setItems(logData);
@@ -152,5 +164,16 @@ public class ComputerController {
     public String getStatus() {
       return status;
     }
+  }
+
+  @FXML
+  private void onLogOut(ActionEvent event) throws IOException {
+    System.out.println("Logged out");
+    txtFieldUser.setVisible(true);
+    txtFieldPass.setVisible(true);
+    btnLogIn.setVisible(true);
+    btnLogOut.setVisible(false);
+    txtSecurity.setVisible(false);
+    tableView.setVisible(false);
   }
 }
