@@ -14,6 +14,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.Media;
@@ -58,6 +59,9 @@ public class ChatController {
   @FXML private Label timerLabel2;
   @FXML private Label lblPerson;
   @FXML private Label lblPerson1;
+  @FXML private ImageView cleanerImage;
+  @FXML private ImageView managerImage;
+  @FXML private ImageView rivalImage;
 
   private ChatCompletionRequest chatCompletionRequest;
   private MediaPlayer mediaPlayer;
@@ -212,6 +216,9 @@ public class ChatController {
     boolean firstInteraction = true;
     switch (profession) {
       case "Cleaner":
+        cleanerImage.setVisible(true);
+        managerImage.setVisible(false);
+        rivalImage.setVisible(false);
         appendChatHistory(cleanerChatHistory);
         if (!cleanerChatHistory.equals(
             "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n")) {
@@ -219,6 +226,9 @@ public class ChatController {
         }
         break;
       case "Manager":
+        cleanerImage.setVisible(false);
+        managerImage.setVisible(true);
+        rivalImage.setVisible(false);
         appendChatHistory(managerChatHistory);
         if (!managerChatHistory.equals(
             "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n")) {
@@ -226,6 +236,9 @@ public class ChatController {
         }
         break;
       case "Rival":
+        cleanerImage.setVisible(false);
+        managerImage.setVisible(false);
+        rivalImage.setVisible(true);
         appendChatHistory(rivalChatHistory);
         if (!rivalChatHistory.equals(
             "You: A watch has gone missing from this store, I just need to ask you a few"

@@ -12,17 +12,17 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ChatController">
   <children>
-    <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+    <ImageView fx:id="rivalImage" fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
       <image>
         <Image url="@../images/rivalPic.png" />
       </image>
     </ImageView>
-      <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+      <ImageView fx:id="cleanerImage" fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
          <image>
             <Image url="@../images/cleanerPic.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+      <ImageView fx:id="managerImage" fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
          <image>
             <Image url="@../images/managerPic.png" />
          </image>
