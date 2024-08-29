@@ -16,6 +16,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.text.Text;
+import nz.ac.auckland.se206.App;
 
 public class ComputerController {
   @FXML private Button btnNotePad;
@@ -24,6 +25,7 @@ public class ComputerController {
   @FXML private Button btnLogOut1;
   @FXML private Button btnCalendarTab;
   @FXML private Button btnEmailTab;
+  @FXML private Button btnReturn;
   @FXML private ImageView closedBook;
   @FXML private ImageView openBook;
   @FXML private ImageView emailView;
@@ -93,6 +95,7 @@ public class ComputerController {
       txtFieldUser.setVisible(false);
       txtFieldPass.setVisible(false);
       btnLogIn.setVisible(false);
+      btnReturn.setVisible(false);
       btnLogOut.setVisible(true);
       txtSecurity.setVisible(true);
 
@@ -134,6 +137,7 @@ public class ComputerController {
       txtFieldUser.setVisible(false);
       txtFieldPass.setVisible(false);
       btnLogIn.setVisible(false);
+      btnReturn.setVisible(false);
       emailView.setVisible(true);
       btnCalendarTab.setVisible(true);
       btnEmailTab.setVisible(true);
@@ -187,6 +191,7 @@ public class ComputerController {
     txtFieldUser.setVisible(true);
     txtFieldPass.setVisible(true);
     btnLogIn.setVisible(true);
+    btnReturn.setVisible(true);
     btnLogOut.setVisible(false);
     txtSecurity.setVisible(false);
     tableView.setVisible(false);
@@ -207,5 +212,10 @@ public class ComputerController {
   private void onEmailTab(ActionEvent event) throws IOException {
     emailView.setVisible(true);
     calendarView.setVisible(false);
+  }
+
+  @FXML
+  private void onReturn(ActionEvent event) throws IOException {
+    App.setRoot("room");
   }
 }

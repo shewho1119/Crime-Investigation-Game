@@ -57,5 +57,6 @@
       <Button fx:id="btnEmailTab" layoutX="54.0" layoutY="42.0" mnemonicParsing="false" onAction="#onEmailTab" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
       <Button fx:id="btnCalendarTab" layoutX="258.0" layoutY="41.0" mnemonicParsing="false" onAction="#onCalendarTab" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
       <Button fx:id="btnLogOut1" layoutX="662.0" layoutY="41.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="32.0" prefWidth="107.0" text="Log Out" visible="false" />
+      <Button fx:id="btnReturn" layoutX="638.0" layoutY="1.0" mnemonicParsing="false" onAction="#onReturn" prefHeight="32.0" prefWidth="149.0" text="Return to Crime Scene" />
    </children>
 </Pane>
