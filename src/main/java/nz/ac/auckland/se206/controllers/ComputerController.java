@@ -1,9 +1,17 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
@@ -18,10 +26,20 @@ public class ComputerController {
   @FXML private Text txtPass;
   @FXML private TextField txtFieldUser;
   @FXML private TextField txtFieldPass;
+  @FXML private TableView<VideoLog> tableView;
+  @FXML private TableColumn<VideoLog, String> dateColumn;
+  @FXML private TableColumn<VideoLog, String> timeColumn;
+  @FXML private TableColumn<VideoLog, String> fileColumn;
+  @FXML private TableColumn<VideoLog, String> statusColumn;
 
-  /** Initializes the game over view for both win or loss. */
+  /** Initializes the controller. */
   @FXML
-  public void initialize() {}
+  public void initialize() {
+    dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate()));
+    timeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTime()));
+    fileColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFileName()));
+    statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
+  }
 
   /**
    * Handles the key pressed event.
@@ -55,8 +73,84 @@ public class ComputerController {
   private void onLogIn(ActionEvent event) throws IOException {
     if (txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123")) {
       System.out.println("Logged in");
+      txtFieldUser.clear();
+      txtFieldPass.clear();
+      txtFieldUser.setVisible(false);
+      txtFieldPass.setVisible(false);
+      btnLogIn.setVisible(false);
+
+      ObservableList<VideoLog> logData = FXCollections.observableArrayList();
+      String date = "29-06-2007";
+      LocalTime time = LocalTime.of(0, 0);
+      DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+
+      for (int i = 0; i < 48; i++) {
+        String status = (i == 25) ? "Corrupted" : "Safe";
+        String fileName = "file" + (i + 1) + ".mp4";
+        logData.add(new VideoLog(date, time.format(formatter), fileName, status));
+        time = time.plusMinutes(30);
+      }
+
+      tableView.setItems(logData);
+
+      tableView.setRowFactory(
+          tv ->
+              new TableRow<VideoLog>() {
+                @Override
+                protected void updateItem(VideoLog item, boolean empty) {
+                  super.updateItem(item, empty);
+                  if (item == null || empty) {
+                    setStyle("");
+                  } else if ("Corrupted".equals(item.getStatus())) {
+                    setStyle("-fx-background-color: #ffcccc;");
+                  } else {
+                    setStyle("");
+                  }
+                }
+              });
+
+      tableView.setVisible(true);
+
+    } else if (txtFieldUser.getText().equals("Security")) {
+      System.out.println("Incorrect password");
+      txtFieldPass.clear();
+    } else if (txtFieldPass.getText().equals("123")) {
+      System.out.println("Incorrect username");
+      txtFieldUser.clear();
     } else {
-      System.out.println("Incorrect username or password");
+      System.out.println("Incorrect username and password");
+      txtFieldUser.clear();
+      txtFieldPass.clear();
+    }
+  }
+
+  public static class VideoLog {
+    private final String date;
+    private final String time;
+    private final String fileName;
+    private final String status;
+
+    public VideoLog(String date, String time, String fileName, String status) {
+      this.date = date;
+      this.time = time;
+      this.fileName = fileName;
+      this.status = status;
+    }
+
+    public String getDate() {
+      return date;
+    }
+
+    public String getTime() {
+      return time;
+    }
+
+    public String getFileName() {
+      return fileName;
+    }
+
+    public String getStatus() {
+      return status;
     }
   }
 }
