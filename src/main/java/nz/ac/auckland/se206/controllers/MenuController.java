@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -17,6 +18,12 @@ public class MenuController {
 
   @FXML private Button btnPlay;
   @FXML private Button btnExit;
+  @FXML private Button btnCrimeScene;
+  @FXML private Button btnManager;
+  @FXML private Button btnCleaner;
+  @FXML private Button btnRival;
+  @FXML private ImageView menuImage;
+  @FXML private ImageView mapImage;
 
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
@@ -55,7 +62,12 @@ public class MenuController {
    */
   @FXML
   private void onPlayClick(ActionEvent event) throws ApiProxyException, IOException {
-    App.setRoot("room");
+    mapImage.setVisible(true);
+    menuImage.setVisible(false);
+    btnCrimeScene.setVisible(true);
+    btnManager.setVisible(true);
+    btnCleaner.setVisible(true);
+    btnRival.setVisible(true);
   }
 
   /**
@@ -68,5 +80,15 @@ public class MenuController {
   @FXML
   private void onExitClick(ActionEvent event) throws ApiProxyException, IOException {
     Platform.exit();
+  }
+
+  @FXML
+  private void onCrimeScene(ActionEvent event) throws ApiProxyException, IOException {
+    App.setRoot("room");
+  }
+
+  @FXML
+  private void onPerson(ActionEvent event) throws ApiProxyException, IOException {
+    App.setRoot("chat");
   }
 }
