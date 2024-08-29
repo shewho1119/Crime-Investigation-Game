@@ -26,13 +26,10 @@ public class RoomController {
 
   @FXML private Button btnGuess;
   @FXML private Button btnExit;
-  @FXML private Rectangle rectFootprint;
-  @FXML private Rectangle rectPerson1;
-  @FXML private Rectangle rectPerson2;
-  @FXML private Rectangle rectPerson3;
-  @FXML private Rectangle rectMissingWatch;
-  @FXML private Rectangle rectWatch2;
-  @FXML private Rectangle rectWatch3;
+  @FXML private Rectangle rectDoor;
+  @FXML private Rectangle rectComputer;
+  @FXML private Rectangle rectServer;
+  @FXML private Rectangle rectAccess;
   @FXML private Label timerLabel1;
 
   private MediaPlayer mediaPlayer;

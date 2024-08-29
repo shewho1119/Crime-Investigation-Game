@@ -41,33 +41,20 @@ public class GameStarted implements GameState {
   public void handleRectangleClick(MouseEvent event, String rectangleId) throws IOException {
     // Transition to chat view or provide an introduction based on the clicked rectangle
     switch (rectangleId) {
-      case "rectMissingWatch":
-        interactedObject = true;
-        playMedia("src\\main\\resources\\sounds\\missingWatch.mp3");
+      case "rectDoor":
+        App.setRoot("menu");
         return;
-      case "rectFootprint":
-        interactedObject = true;
-        playMedia("src\\main\\resources\\sounds\\footprint.mp3");
+      case "rectComputer":
+        App.setRoot("computer");
         return;
-      case "rectWatch2":
-        interactedObject = true;
-        playMedia("src\\main\\resources\\sounds\\watch2.mp3");
+      case "rectAccess":
+        App.setRoot("access");
         return;
-      case "rectWatch3":
-        interactedObject = true;
-        playMedia("src\\main\\resources\\sounds\\watch3.mp3");
+      case "rectServer":
+        App.setRoot("server");
         return;
-      case "rectPerson1":
-        interactedPerson = true;
-        break;
-      case "rectPerson2":
-        interactedPerson = true;
-        break;
-      case "rectPerson3":
-        interactedPerson = true;
-        break;
     }
-    App.openChat(event, context.getProfession(rectangleId));
+    // App.openChat(event, context.getProfession(rectangleId));
   }
 
   /**
