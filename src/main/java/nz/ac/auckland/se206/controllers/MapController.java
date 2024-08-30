@@ -4,17 +4,22 @@ import java.io.IOException;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.utils.TimeManager;
 
 /**
  * Controller class for the menu view. Handles user interactions on the main menu, including
  * transitioning to the game when the Play button is clicked.
  */
 public class MapController {
+  private static GameStateContext context = GameStateContext.getInstance();
+  private static boolean isFirstTimeInit = true;
 
   @FXML private Button btnPlay;
   @FXML private Button btnExit;
@@ -24,13 +29,20 @@ public class MapController {
   @FXML private Button btnRival;
   @FXML private ImageView menuImage;
   @FXML private ImageView mapImage;
+  @FXML private Label timerLabel1;
 
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
    * required setup when the menu is first displayed.
    */
   @FXML
-  public void initialize() {}
+  public void initialize() {
+    if (isFirstTimeInit) {
+      isFirstTimeInit = false;
+      TimeManager.startTimer(120, context); // Start the timer if it's not already running
+    }
+    TimeManager.setLabel(timerLabel1);
+  }
 
   /**
    * Handles the key pressed event.

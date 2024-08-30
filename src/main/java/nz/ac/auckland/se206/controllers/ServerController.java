@@ -1,12 +1,17 @@
 package nz.ac.auckland.se206.controllers;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
+import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ServerController {
-  /** Initializes the game over view for both win or loss. */
+  @FXML private Label timerLabel5;
+
   @FXML
-  public void initialize() {}
+  public void initialize() {
+    TimeManager.setLabel(timerLabel5);
+  }
 
   /**
    * Handles the key pressed event.

@@ -1,6 +1,5 @@
 package nz.ac.auckland.se206.controllers;
 
-import java.io.File;
 import java.io.IOException;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
@@ -9,8 +8,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
@@ -20,8 +17,6 @@ import nz.ac.auckland.se206.utils.TimeManager;
  * chat with customers and guess their profession.
  */
 public class RoomController {
-
-  private static boolean isFirstTimeInit = true;
   private static GameStateContext context = GameStateContext.getInstance();
 
   @FXML private Button btnGuess;
@@ -30,9 +25,7 @@ public class RoomController {
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectServer;
   @FXML private Rectangle rectAccess;
-  @FXML private Label timerLabel1;
-
-  private MediaPlayer mediaPlayer;
+  @FXML private Label timerLabel2;
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -40,15 +33,7 @@ public class RoomController {
    */
   @FXML
   public void initialize() {
-    if (isFirstTimeInit) {
-      Media media =
-          new Media(new File("src\\main\\resources\\sounds\\start.mp3").toURI().toString());
-      mediaPlayer = new MediaPlayer(media);
-      mediaPlayer.play();
-      isFirstTimeInit = false;
-      TimeManager.startTimer(120, context); // Start the timer if it's not already running
-    }
-    TimeManager.setLabel(timerLabel1); // Add the label to be updated    } else {
+    TimeManager.setLabel(timerLabel2);
   }
 
   /**

@@ -48,7 +48,6 @@ public class ChatController {
   @FXML private Button btnSend;
   @FXML private Button btnGoBack;
   @FXML private Button btnMakeGuess;
-  @FXML private Button btnExit;
   @FXML private Rectangle rectFootprint;
   @FXML private Rectangle rectPerson1;
   @FXML private Rectangle rectPerson2;
@@ -56,7 +55,7 @@ public class ChatController {
   @FXML private Rectangle rectMissingWatch;
   @FXML private Rectangle rectWatch2;
   @FXML private Rectangle rectWatch3;
-  @FXML private Label timerLabel2;
+  @FXML private Label timerLabel3;
   @FXML private Label lblPerson;
   @FXML private ImageView cleanerImage;
   @FXML private ImageView managerImage;
@@ -77,7 +76,7 @@ public class ChatController {
    */
   @FXML
   public void initialize() throws ApiProxyException {
-    TimeManager.setLabel(timerLabel2);
+    TimeManager.setLabel(timerLabel3);
   }
 
   /**
@@ -192,17 +191,6 @@ public class ChatController {
   @FXML
   private void onMakeGuessClick(ActionEvent event) throws IOException {
     context.handleGuessClick();
-  }
-
-  /**
-   * Handles the exit button click event.
-   *
-   * @param event the action event triggered by clicking the exit button
-   * @throws IOException if there is an I/O error
-   */
-  @FXML
-  private void onExitClick(ActionEvent event) throws IOException {
-    Platform.exit();
   }
 
   /**
