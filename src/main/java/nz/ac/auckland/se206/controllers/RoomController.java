@@ -9,6 +9,8 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
+import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
@@ -21,6 +23,7 @@ public class RoomController {
 
   @FXML private Button btnGuess;
   @FXML private Button btnExit;
+  @FXML private Button btnOpenMap;
   @FXML private Rectangle rectDoor;
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectServer;
@@ -34,6 +37,18 @@ public class RoomController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel2);
+  }
+
+  /**
+   * Handles the action of navigating back to the map.
+   *
+   * @param event the action event triggered by the open map button
+   * @throws ApiProxyException if there is an error communicating with the API proxy
+   * @throws IOException if there is an I/O error
+   */
+  @FXML
+  private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
+    App.setRoot("map");
   }
 
   /**

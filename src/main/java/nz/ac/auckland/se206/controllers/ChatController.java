@@ -46,7 +46,7 @@ public class ChatController {
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
-  @FXML private Button btnGoBack;
+  @FXML private Button btnOpenMap;
   @FXML private Button btnMakeGuess;
   @FXML private Rectangle rectFootprint;
   @FXML private Rectangle rectPerson1;
@@ -129,14 +129,14 @@ public class ChatController {
   }
 
   /**
-   * Handles the action of navigating back to the previous view.
+   * Handles the action of navigating back to the map.
    *
-   * @param event the action event triggered by the go back button
+   * @param event the action event triggered by the open map button
    * @throws ApiProxyException if there is an error communicating with the API proxy
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onGoBack(ActionEvent event) throws ApiProxyException, IOException {
+  private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
   }
 

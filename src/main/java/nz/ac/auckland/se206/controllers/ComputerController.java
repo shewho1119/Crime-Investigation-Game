@@ -17,6 +17,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.text.Text;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.utils.TimeManager;
 
@@ -28,6 +29,7 @@ public class ComputerController {
   @FXML private Button btnCalendarTab;
   @FXML private Button btnEmailTab;
   @FXML private Button btnReturn;
+  @FXML private Button btnOpenMap;
   @FXML private ImageView closedBook;
   @FXML private ImageView openBook;
   @FXML private ImageView emailView;
@@ -54,6 +56,18 @@ public class ComputerController {
     timeColumn.setPrefWidth(60);
 
     TimeManager.setLabel(timerLabel4);
+  }
+
+  /**
+   * Handles the action of navigating back to the map.
+   *
+   * @param event the action event triggered by the open map button
+   * @throws ApiProxyException if there is an error communicating with the API proxy
+   * @throws IOException if there is an I/O error
+   */
+  @FXML
+  private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
+    App.setRoot("map");
   }
 
   /**

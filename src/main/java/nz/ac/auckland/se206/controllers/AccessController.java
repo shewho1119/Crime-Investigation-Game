@@ -1,16 +1,34 @@
 package nz.ac.auckland.se206.controllers;
 
+import java.io.IOException;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
+import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class AccessController {
   @FXML private Label timerLabel6;
+  @FXML private Button btnOpenMap;
 
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel6);
+  }
+
+  /**
+   * Handles the action of navigating back to the map.
+   *
+   * @param event the action event triggered by the open map button
+   * @throws ApiProxyException if there is an error communicating with the API proxy
+   * @throws IOException if there is an I/O error
+   */
+  @FXML
+  private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
+    App.setRoot("map");
   }
 
   /**
