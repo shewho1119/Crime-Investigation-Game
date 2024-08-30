@@ -127,4 +127,12 @@ public class GameStateContext {
   public void handleGuessClick() throws IOException {
     gameState.handleGuessClick();
   }
+
+  public void handleMouseEntered(MouseEvent event) {
+    gameState.handleMouseEntered(event);
+  }
+
+  public void handleMouseExited(MouseEvent event) {
+    gameState.handleMouseEntered(event);
+  }
 }

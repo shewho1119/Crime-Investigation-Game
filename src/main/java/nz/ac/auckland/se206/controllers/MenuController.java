@@ -7,14 +7,17 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameStateContext;
 
 /**
  * Controller class for the menu view. Handles user interactions on the main menu, including
  * transitioning to the game when the Play button is clicked.
  */
 public class MenuController {
+  private static GameStateContext context = GameStateContext.getInstance();
 
   @FXML private Button btnPlay;
   @FXML private Button btnExit;
@@ -50,6 +53,16 @@ public class MenuController {
   @FXML
   public void onKeyReleased(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " released");
+  }
+
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    context.handleMouseEntered(event);
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
   }
 
   /**

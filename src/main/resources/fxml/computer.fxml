@@ -25,12 +25,11 @@
       </ImageView>
       <Text fx:id="txtUser" layoutX="560.0" layoutY="378.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User: Security" visible="false" wrappingWidth="78.13671875" />
       <Text fx:id="txtPass" layoutX="563.0" layoutY="400.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password: 123" visible="false" wrappingWidth="78.13671875" />
-      <Button fx:id="btnNotePad" layoutX="543.0" layoutY="359.0" mnemonicParsing="false" onAction="#onNotePadClick" opacity="0.0" prefHeight="66.0" prefWidth="101.0" />
+      <Button fx:id="btnNotePad" layoutX="543.0" layoutY="359.0" mnemonicParsing="false" onAction="#onNotePadClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="66.0" prefWidth="101.0" />
       <TextField fx:id="txtFieldUser" layoutX="327.0" layoutY="133.0" promptText="Username..." />
       <TextField fx:id="txtFieldPass" layoutX="327.0" layoutY="174.0" promptText="Password..." />
-      <Button fx:id="btnLogIn" layoutX="376.0" layoutY="217.0" mnemonicParsing="false" onAction="#onLogIn" text="Log In" />
+      <Button fx:id="btnLogIn" layoutX="376.0" layoutY="217.0" mnemonicParsing="false" onAction="#onLogIn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" text="Log In" />
       
-      <!-- TableView for displaying the log entries -->
       <TableView fx:id="tableView" layoutX="242.0" layoutY="107.0" prefHeight="160.0" prefWidth="308.0" visible="false">
          <columns>
             <TableColumn fx:id="dateColumn" text="Date" />
@@ -44,7 +43,7 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Text>
-      <Button fx:id="btnLogOut" layoutX="491.0" layoutY="79.0" mnemonicParsing="false" onAction="#onLogOut" text="Log Out" visible="false" />
+      <Button fx:id="btnLogOut" layoutX="491.0" layoutY="79.0" mnemonicParsing="false" onAction="#onLogOut" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" text="Log Out" visible="false" />
       <ImageView fx:id="emailView" fitHeight="625.0" fitWidth="795.0" layoutX="-4.0" preserveRatio="true" visible="false">
          <image>
             <Image url="@../images/emailView.png" />
@@ -55,10 +54,10 @@
             <Image url="@../images/calendarView.png" />
          </image>
       </ImageView>
-      <Button fx:id="btnEmailTab" layoutX="54.0" layoutY="42.0" mnemonicParsing="false" onAction="#onEmailTab" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
-      <Button fx:id="btnCalendarTab" layoutX="258.0" layoutY="41.0" mnemonicParsing="false" onAction="#onCalendarTab" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
-      <Button fx:id="btnLogOut1" layoutX="662.0" layoutY="41.0" mnemonicParsing="false" onAction="#onLogOut" prefHeight="32.0" prefWidth="107.0" text="Log Out" visible="false" />
-      <Button fx:id="btnReturn" layoutX="638.0" layoutY="1.0" mnemonicParsing="false" onAction="#onReturn" prefHeight="32.0" prefWidth="149.0" text="Return to Crime Scene" />
+      <Button fx:id="btnEmailTab" layoutX="54.0" layoutY="42.0" mnemonicParsing="false" onAction="#onEmailTab" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
+      <Button fx:id="btnCalendarTab" layoutX="258.0" layoutY="41.0" mnemonicParsing="false" onAction="#onCalendarTab" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
+      <Button fx:id="btnLogOut1" layoutX="662.0" layoutY="41.0" mnemonicParsing="false" onAction="#onLogOut" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="32.0" prefWidth="107.0" text="Log Out" visible="false" />
+      <Button fx:id="btnReturn" layoutX="638.0" layoutY="1.0" mnemonicParsing="false" onAction="#onReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="32.0" prefWidth="149.0" text="Return to Crime Scene" />
       <Label fx:id="timerLabel4" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
          <font>
             <Font name="System Bold" size="18.0" />
@@ -69,7 +68,7 @@
             <Image url="@../images/mapIcon.png" />
          </image>
       </ImageView>
-      <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="518.0" mnemonicParsing="false" onAction="#onOpenMap" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
+      <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="518.0" mnemonicParsing="false" onAction="#onOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>

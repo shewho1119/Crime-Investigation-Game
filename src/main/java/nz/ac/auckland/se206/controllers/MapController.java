@@ -65,6 +65,16 @@ public class MapController {
   }
 
   @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    context.handleMouseEntered(event);
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
+  }
+
+  @FXML
   private void onCrimeScene(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("room");
   }

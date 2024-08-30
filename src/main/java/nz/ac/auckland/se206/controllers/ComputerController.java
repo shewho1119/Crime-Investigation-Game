@@ -19,12 +19,16 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.text.Text;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ComputerController {
+  private static GameStateContext context = GameStateContext.getInstance();
+
   @FXML private Button btnNotePad;
   @FXML private Button btnLogIn;
   @FXML private Button btnLogOut;
@@ -139,6 +143,16 @@ public class ComputerController {
   @FXML
   public void onKeyReleased(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " released");
+  }
+
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    context.handleMouseEntered(event);
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
   }
 
   @FXML

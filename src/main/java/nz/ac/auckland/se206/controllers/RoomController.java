@@ -71,6 +71,16 @@ public class RoomController {
     System.out.println("Key " + event.getCode() + " released");
   }
 
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    context.handleMouseEntered(event);
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
+  }
+
   /**
    * Handles mouse clicks on rectangles representing people in the room.
    *

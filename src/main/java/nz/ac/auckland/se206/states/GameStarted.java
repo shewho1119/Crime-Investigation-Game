@@ -2,6 +2,9 @@ package nz.ac.auckland.se206.states;
 
 import java.io.File;
 import java.io.IOException;
+import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -80,6 +83,18 @@ public class GameStarted implements GameState {
       context.setState(context.getGuessingState());
       playMedia("src\\main\\resources\\sounds\\makeGuess.mp3");
     }
+  }
+
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    Node node = (Node) event.getSource();
+    node.setCursor(Cursor.HAND);
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    Node node = (Node) event.getSource(); // Use Node instead of Button
+    node.setCursor(Cursor.DEFAULT);
   }
 
   /**

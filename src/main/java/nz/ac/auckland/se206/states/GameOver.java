@@ -2,6 +2,7 @@ package nz.ac.auckland.se206.states;
 
 import java.io.File;
 import java.io.IOException;
+import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -58,6 +59,12 @@ public class GameOver implements GameState {
    */
   @Override
   public void handleGuessClick() throws IOException {}
+
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {}
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {}
 
   /**
    * Plays the media file at the given path.
