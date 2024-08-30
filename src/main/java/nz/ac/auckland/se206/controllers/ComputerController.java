@@ -11,6 +11,7 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
@@ -55,7 +56,37 @@ public class ComputerController {
     fileColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFileName()));
     statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
 
-    timeColumn.setPrefWidth(60);
+    timeColumn.setPrefWidth(50);
+    fileColumn.setPrefWidth(90);
+    statusColumn.setPrefWidth(73);
+
+    fileColumn.setCellFactory(
+        column -> {
+          return new TableCell<VideoLog, String>() {
+            private final Button btn = new Button();
+
+            @Override
+            protected void updateItem(String item, boolean empty) {
+              super.updateItem(item, empty);
+              if (empty || item == null) {
+                setGraphic(null);
+              } else {
+                btn.setText(item);
+                btn.setPrefHeight(20);
+                btn.setStyle("-fx-padding: 2 4 2 4;");
+                btn.setOnAction(
+                    event -> {
+                      if (item.equals("video20.mp4")) {
+                        System.out.println("Corrupted video: " + item);
+                      } else {
+                        System.out.println("Opening video: " + item);
+                      }
+                    });
+                setGraphic(btn);
+              }
+            }
+          };
+        });
 
     TimeManager.setLabel(timerLabel4);
 
