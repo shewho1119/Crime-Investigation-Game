@@ -14,6 +14,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -64,6 +65,17 @@ public class ChatController {
   @FXML
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
+    txtInput.setOnKeyPressed(
+        event -> {
+          if (event.getCode() == KeyCode.ENTER && !btnSend.isDisabled()) {
+            try {
+              onSendMessage(
+                  null); // Pass null because no ActionEvent is triggered by pressing Enter
+            } catch (ApiProxyException | IOException e) {
+              e.printStackTrace();
+            }
+          }
+        });
   }
 
   /**
@@ -318,7 +330,7 @@ public class ChatController {
 
     KeyFrame endFrame =
         new KeyFrame(
-            Duration.millis(50 * content.length()),
+            Duration.millis(5 * content.length()),
             event -> {
               txtaChat.appendText("\n\n");
               btnSend.setDisable(false);
