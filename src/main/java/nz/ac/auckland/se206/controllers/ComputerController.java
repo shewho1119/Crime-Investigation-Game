@@ -7,6 +7,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -15,6 +16,7 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.text.Text;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -56,6 +58,24 @@ public class ComputerController {
     timeColumn.setPrefWidth(60);
 
     TimeManager.setLabel(timerLabel4);
+
+    EventHandler<KeyEvent> enterKeyHandler =
+        event -> {
+          if (event.getCode() == KeyCode.ENTER) {
+            if ((txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123"))
+                || (txtFieldUser.getText().equals("Manager")
+                    && txtFieldPass.getText().equals("123"))) {
+              try {
+                onLogIn(null);
+              } catch (IOException e) {
+                e.printStackTrace();
+              }
+            }
+          }
+        };
+
+    txtFieldUser.setOnKeyPressed(enterKeyHandler);
+    txtFieldPass.setOnKeyPressed(enterKeyHandler);
   }
 
   /**
