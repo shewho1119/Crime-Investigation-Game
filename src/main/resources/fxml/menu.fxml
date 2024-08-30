@@ -7,12 +7,12 @@
 
 <Pane fx:id="menu" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MenuController">
    <children>
-      <ImageView fx:id="menuImage" fitHeight="458.0" fitWidth="789.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="menuImage" fitHeight="599.0" fitWidth="1049.0" layoutX="-130.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/crimeScene.png" />
+            <Image url="@../images/menuImage.png" />
          </image>
       </ImageView>
-      <Button fx:id="btnPlay" layoutX="149.0" layoutY="505.0" mnemonicParsing="false" onAction="#onPlayClick" prefHeight="51.0" prefWidth="148.0" text="Play" />
-      <Button fx:id="btnExit" layoutX="518.0" layoutY="505.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="51.0" prefWidth="133.0" text="Exit" />
+      <Button fx:id="btnPlay" layoutX="347.0" layoutY="502.0" mnemonicParsing="false" onAction="#onPlayClick" opacity="0.0" prefHeight="32.0" prefWidth="145.0" text="Play" />
+      <Button fx:id="btnExit" layoutX="347.0" layoutY="544.0" mnemonicParsing="false" onAction="#onExitClick" opacity="0.0" prefHeight="32.0" prefWidth="145.0" text="Exit" />
    </children>
 </Pane>
