@@ -7,7 +7,6 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ChatController">
@@ -53,13 +52,6 @@
             <Font name="Georgia" size="14.0" />
          </font>
       </Label>
-      <Rectangle fx:id="rectPerson1" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="224.0" layoutX="236.0" layoutY="28.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="107.0" />
-      <Rectangle fx:id="rectPerson2" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="198.0" layoutX="350.0" layoutY="20.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="107.0" />
-      <Rectangle fx:id="rectPerson3" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="198.0" layoutX="460.0" layoutY="2.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="107.0" />
-      <Rectangle fx:id="rectMissingWatch" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="138.0" layoutX="195.0" layoutY="303.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="404.0" />
-      <Rectangle fx:id="rectFootprint" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="62.0" layoutX="145.0" layoutY="382.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="43.0" />
-      <Rectangle fx:id="rectWatch2" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="43.0" layoutX="400.0" layoutY="231.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="43.0" />
-      <Rectangle fx:id="rectWatch3" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="43.0" layoutX="514.0" layoutY="225.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="43.0" />
       <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" preserveRatio="true">
          <image>
             <Image url="@../images/mapIcon.png" />

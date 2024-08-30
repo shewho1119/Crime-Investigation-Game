@@ -1,6 +1,5 @@
 package nz.ac.auckland.se206.controllers;
 
-import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -17,8 +16,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -48,13 +45,6 @@ public class ChatController {
   @FXML private Button btnSend;
   @FXML private Button btnOpenMap;
   @FXML private Button btnMakeGuess;
-  @FXML private Rectangle rectFootprint;
-  @FXML private Rectangle rectPerson1;
-  @FXML private Rectangle rectPerson2;
-  @FXML private Rectangle rectPerson3;
-  @FXML private Rectangle rectMissingWatch;
-  @FXML private Rectangle rectWatch2;
-  @FXML private Rectangle rectWatch3;
   @FXML private Label timerLabel3;
   @FXML private Label lblPerson;
   @FXML private ImageView cleanerImage;
@@ -62,12 +52,9 @@ public class ChatController {
   @FXML private ImageView rivalImage;
 
   private ChatCompletionRequest chatCompletionRequest;
-  private MediaPlayer mediaPlayer;
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
-
-  // FXML-annotated methods
 
   /**
    * Initializes the chat controller. Sets the label for the timer.
@@ -169,17 +156,7 @@ public class ChatController {
   @FXML
   private void handleRectangleClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    if (clickedRectangle.getId().equals("rectPerson1") && profession.equals("Cleaner")
-        || clickedRectangle.getId().equals("rectPerson2") && profession.equals("Manager")
-        || clickedRectangle.getId().equals("rectPerson3") && profession.equals("Rival")) {
-      Media media =
-          new Media(
-              new File("src\\main\\resources\\sounds\\alreadyTalking.mp3").toURI().toString());
-      mediaPlayer = new MediaPlayer(media);
-      mediaPlayer.play();
-    } else {
-      context.handleRectangleClick(event, clickedRectangle.getId());
-    }
+    context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
   /**
@@ -323,8 +300,6 @@ public class ChatController {
     }
 
     Timeline timeline = new Timeline();
-
-    // txtaChat.appendText(content);
 
     for (int i = 0; i < content.length(); i++) {
       char c = content.charAt(i);
