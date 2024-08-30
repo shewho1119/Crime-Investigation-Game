@@ -58,7 +58,6 @@ public class ChatController {
   @FXML private Rectangle rectWatch3;
   @FXML private Label timerLabel2;
   @FXML private Label lblPerson;
-  @FXML private Label lblPerson1;
   @FXML private ImageView cleanerImage;
   @FXML private ImageView managerImage;
   @FXML private ImageView rivalImage;
@@ -139,7 +138,7 @@ public class ChatController {
    */
   @FXML
   private void onGoBack(ActionEvent event) throws ApiProxyException, IOException {
-    App.setRoot("room");
+    App.setRoot("map");
   }
 
   /**
@@ -248,8 +247,6 @@ public class ChatController {
         break;
     }
 
-    System.out.println("1");
-
     try {
       ApiProxyConfig config = ApiProxyConfig.readConfig();
       chatCompletionRequest =
@@ -278,20 +275,7 @@ public class ChatController {
         new Thread(task).start();
       }
 
-      System.out.println("2");
-
       lblPerson.setText(profession);
-      switch (profession) {
-        case "Cleaner":
-          lblPerson1.setText("Person 1");
-          break;
-        case "Manager":
-          lblPerson1.setText("Person 2");
-          break;
-        case "Rival":
-          lblPerson1.setText("Person 3");
-          break;
-      }
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }

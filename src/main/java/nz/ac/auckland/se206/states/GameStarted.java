@@ -42,7 +42,7 @@ public class GameStarted implements GameState {
     // Transition to chat view or provide an introduction based on the clicked rectangle
     switch (rectangleId) {
       case "rectDoor":
-        App.setRoot("menu");
+        App.setRoot("map");
         return;
       case "rectComputer":
         App.setRoot("computer");
