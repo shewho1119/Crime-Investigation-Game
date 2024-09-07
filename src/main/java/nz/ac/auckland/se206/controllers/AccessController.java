@@ -6,6 +6,7 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,6 +16,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -118,6 +120,32 @@ public class AccessController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel6);
+
+    userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
+    dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+    timeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
+    departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
+    actionColumn.setCellValueFactory(new PropertyValueFactory<>("action"));
+
+    // Load the predefined and random data
+    accessLogList = FXCollections.observableArrayList(predefinedLogs);
+    generateRandomLogs(30);
+    tableView.setItems(accessLogList);
+  }
+
+  // Method to generate random logs for 30 entries
+  private void generateRandomLogs(int count) {
+    for (int i = 0; i < count; i++) {
+      String randomName = names.get(random.nextInt(names.size()));
+      String randomDepartment = departments.get(random.nextInt(departments.size()));
+      String randomAction = actions.get(random.nextInt(actions.size()));
+
+      LocalDate randomDate = LocalDate.now().minusDays(random.nextInt(7)); // Only past 7 days
+      LocalTime randomTime = LocalTime.of(random.nextInt(24), random.nextInt(60)); // Random time
+
+      accessLogList.add(
+          new AccessLog(randomName, randomDate, randomTime, randomDepartment, randomAction));
+    }
   }
 
   /**
