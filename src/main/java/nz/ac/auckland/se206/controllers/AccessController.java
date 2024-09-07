@@ -42,14 +42,15 @@ public class AccessController {
 
   private ObservableList<AccessLog> accessLogList;
 
-  // Predefined data for the suspects
+  // Predefined date for the game (26th December 2024)
+  private static final LocalDate GAME_DATE = LocalDate.of(2024, 12, 26);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 19th December 2024
+
+  // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
-    new AccessLog(
-        "Amy", LocalDate.of(2023, 12, 26), LocalTime.of(12, 0), "Cleaner", "Routine Cleaning"),
-    new AccessLog(
-        "James", LocalDate.of(2023, 12, 26), LocalTime.of(15, 0), "Manager", "Server Check"),
-    new AccessLog(
-        "David", LocalDate.of(2023, 12, 26), LocalTime.of(17, 0), "Security", "Security Check")
+    new AccessLog("Amy", GAME_DATE, LocalTime.of(12, 0), "Cleaner", "Routine Cleaning"),
+    new AccessLog("James", GAME_DATE, LocalTime.of(15, 0), "Manager", "Server Check"),
+    new AccessLog("David", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check")
   };
 
   // Lists for random data generation
@@ -133,14 +134,17 @@ public class AccessController {
     tableView.setItems(accessLogList);
   }
 
-  // Method to generate random logs for 30 entries
+  // Method to generate random logs for 30 entries within the specific date range
   private void generateRandomLogs(int count) {
     for (int i = 0; i < count; i++) {
       String randomName = names.get(random.nextInt(names.size()));
       String randomDepartment = departments.get(random.nextInt(departments.size()));
       String randomAction = actions.get(random.nextInt(actions.size()));
 
-      LocalDate randomDate = LocalDate.now().minusDays(random.nextInt(7)); // Only past 7 days
+      // Generate a random date between 19/12/2024 and 26/12/2024
+      long daysBetween = GAME_DATE.toEpochDay() - START_DATE.toEpochDay();
+      LocalDate randomDate = START_DATE.plusDays(random.nextInt((int) daysBetween + 1));
+
       LocalTime randomTime = LocalTime.of(random.nextInt(24), random.nextInt(60)); // Random time
 
       accessLogList.add(
