@@ -3,6 +3,10 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -33,6 +37,83 @@ public class AccessController {
   @FXML private TableColumn<AccessLog, String> actionColumn;
   @FXML private TextField nameSearch;
   @FXML private DatePicker dateFilter;
+
+  private ObservableList<AccessLog> accessLogList;
+
+  // Predefined data for the suspects
+  private static final AccessLog[] predefinedLogs = {
+    new AccessLog(
+        "Amy", LocalDate.of(2023, 12, 26), LocalTime.of(12, 0), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "James", LocalDate.of(2023, 12, 26), LocalTime.of(15, 0), "Manager", "Server Check"),
+    new AccessLog(
+        "David", LocalDate.of(2023, 12, 26), LocalTime.of(17, 0), "Security", "Security Check")
+  };
+
+  // Lists for random data generation
+  private static final List<String> names =
+      Arrays.asList(
+          "Paityn Yates",
+          "Braylon Delgado",
+          "Alani Hawkins",
+          "Victor Harris",
+          "Penelope Woods",
+          "Zion Phillips",
+          "Naomi Gallegos",
+          "Jonas Quintana",
+          "Kenia Lucero",
+          "Felipe Farmer",
+          "Madelynn McKinney",
+          "Romeo Vance",
+          "Maxine Christensen",
+          "Gregory Gaines",
+          "Aya Becker",
+          "Lawson Walter",
+          "Penny Velazquez",
+          "Drew Matthews",
+          "Lila Bryant",
+          "Jonah Lozano",
+          "Cecelia Alvarez",
+          "Xavier Gregory",
+          "Alaya Copeland",
+          "Axton Lopez",
+          "Gianna Roth",
+          "Roy Todd",
+          "Zariah Simon",
+          "Zayne Evans",
+          "Eliana Blackwell",
+          "Marcellus Davis");
+
+  private static final List<String> departments =
+      Arrays.asList(
+          "Asset Management",
+          "BOD",
+          "Customer Service",
+          "Engineering",
+          "Finance",
+          "General Management",
+          "Human Resources",
+          "Legal",
+          "Marketing",
+          "Production",
+          "Sales");
+
+  private static final List<String> actions =
+      Arrays.asList(
+          "Server Maintenance",
+          "Security Checks",
+          "Data Backup and Recovery",
+          "System Monitoring",
+          "Network Maintenance",
+          "Power System Checks",
+          "Cleaning Routine",
+          "Inventory Management",
+          "Cabling Management",
+          "Rack Management",
+          "System Audits",
+          "Incident Response");
+
+  private Random random = new Random();
 
   @FXML
   public void initialize() {
