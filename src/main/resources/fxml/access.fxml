@@ -34,7 +34,7 @@
          </font>
       </Button>
       <TextField fx:id="nameSearch" layoutX="161.0" layoutY="164.0" promptText="Search By Name" />
-      <Button fx:id="btnSearch" layoutX="318.0" layoutY="164.0" mnemonicParsing="false" text="Search" />
+      <Button fx:id="btnSearch" layoutX="318.0" layoutY="164.0" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
       <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="164.0" promptText="Filter By Date" />
       <Button fx:id="btnFilter" layoutX="561.0" layoutY="164.0" mnemonicParsing="false" text="Filter" />
       <TableView fx:id="tableView" layoutX="141.0" layoutY="210.0" prefHeight="239.0" prefWidth="505.0">

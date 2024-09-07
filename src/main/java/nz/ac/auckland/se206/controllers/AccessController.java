@@ -6,10 +6,13 @@ import java.time.LocalTime;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.Collectors;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -50,28 +53,69 @@ public class AccessController {
   private static final AccessLog[] predefinedLogs = {
     new AccessLog("Amy", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
     new AccessLog(
-        "Amy", LocalDate.of(2024, 12, 19), LocalTime.of(11, 58), "Cleaner", "Routine Cleaning"),
+        "Amy Moore",
+        LocalDate.of(2024, 12, 19),
+        LocalTime.of(11, 58),
+        "Cleaner",
+        "Routine Cleaning"),
     new AccessLog(
-        "Amy", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Cleaner", "Routine Cleaning"),
+        "Amy Moore",
+        LocalDate.of(2024, 12, 25),
+        LocalTime.of(12, 5),
+        "Cleaner",
+        "Routine Cleaning"),
     new AccessLog(
-        "Amy", LocalDate.of(2024, 12, 24), LocalTime.of(11, 59), "Cleaner", "Routine Cleaning"),
+        "Amy Moore",
+        LocalDate.of(2024, 12, 24),
+        LocalTime.of(11, 59),
+        "Cleaner",
+        "Routine Cleaning"),
     new AccessLog(
-        "Amy", LocalDate.of(2024, 12, 23), LocalTime.of(12, 02), "Cleaner", "Routine Cleaning"),
+        "Amy Moore",
+        LocalDate.of(2024, 12, 23),
+        LocalTime.of(12, 02),
+        "Cleaner",
+        "Routine Cleaning"),
     new AccessLog(
-        "Amy", LocalDate.of(2024, 12, 22), LocalTime.of(12, 10), "Cleaner", "Routine Cleaning"),
+        "Amy Moore",
+        LocalDate.of(2024, 12, 22),
+        LocalTime.of(12, 10),
+        "Cleaner",
+        "Routine Cleaning"),
     new AccessLog(
-        "Amy", LocalDate.of(2024, 12, 21), LocalTime.of(12, 13), "Cleaner", "Routine Cleaning"),
+        "Amy Moore",
+        LocalDate.of(2024, 12, 21),
+        LocalTime.of(12, 13),
+        "Cleaner",
+        "Routine Cleaning"),
     new AccessLog(
-        "Amy", LocalDate.of(2024, 12, 20), LocalTime.of(11, 55), "Cleaner", "Routine Cleaning"),
-    new AccessLog("James", GAME_DATE, LocalTime.of(15, 0), "Manager", "Server Check"),
-    new AccessLog("James", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Manager", "Audit"),
+        "Amy Moore",
+        LocalDate.of(2024, 12, 20),
+        LocalTime.of(11, 55),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog("James Walker", GAME_DATE, LocalTime.of(15, 0), "Manager", "Server Check"),
     new AccessLog(
-        "James", LocalDate.of(2024, 12, 24), LocalTime.of(15, 45), "Manager", "Server Check"),
+        "James Walker", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Manager", "Audit"),
     new AccessLog(
-        "James", LocalDate.of(2024, 12, 19), LocalTime.of(15, 30), "Manager", "Server Check"),
-    new AccessLog("David", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check"),
+        "James Walker",
+        LocalDate.of(2024, 12, 24),
+        LocalTime.of(15, 45),
+        "Manager",
+        "Server Check"),
     new AccessLog(
-        "David", LocalDate.of(2024, 12, 25), LocalTime.of(17, 10), "Security", "Security Check")
+        "James Walker",
+        LocalDate.of(2024, 12, 19),
+        LocalTime.of(15, 30),
+        "Manager",
+        "Server Check"),
+    new AccessLog("David Brown", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check"),
+    new AccessLog(
+        "David Brown",
+        LocalDate.of(2024, 12, 25),
+        LocalTime.of(17, 10),
+        "Security",
+        "Security Check")
   };
 
   // Lists for random data generation
@@ -175,6 +219,39 @@ public class AccessController {
             new AccessLog(randomName, randomDate, randomTime, randomDepartment, randomAction));
       }
     }
+  }
+
+  // Search by name (existing method)
+  @FXML
+  private void handleSearch() {
+    String searchName = nameSearch.getText().trim().toLowerCase();
+    if (searchName.isEmpty()) {
+      tableView.setItems(accessLogList);
+      nameSearch.setStyle(null);
+    } else {
+      ObservableList<AccessLog> filteredList =
+          accessLogList.stream()
+              .filter(log -> log.getUser().toLowerCase().contains(searchName))
+              .collect(Collectors.toCollection(FXCollections::observableArrayList));
+
+      if (filteredList.isEmpty()) {
+        // Show an alert when no matching name is found
+        nameSearch.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+        showNoMatchAlert();
+      } else {
+        nameSearch.setStyle(null);
+        tableView.setItems(filteredList);
+      }
+    }
+  }
+
+  // Method to show a pop-up alert when no matching name is found
+  private void showNoMatchAlert() {
+    Alert alert = new Alert(AlertType.INFORMATION);
+    alert.setTitle("No Matching Name");
+    alert.setHeaderText(null);
+    alert.setContentText("No matching name found. Please try again.");
+    alert.showAndWait();
   }
 
   /**
