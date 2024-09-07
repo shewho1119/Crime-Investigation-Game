@@ -37,13 +37,13 @@
       <Button fx:id="btnSearch" layoutX="318.0" layoutY="164.0" mnemonicParsing="false" text="Search" />
       <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="164.0" promptText="Filter By Date" />
       <Button fx:id="btnFilter" layoutX="561.0" layoutY="164.0" mnemonicParsing="false" text="Filter" />
-      <TableView fx:id="tableView" layoutX="160.0" layoutY="210.0" prefHeight="239.0" prefWidth="472.0">
+      <TableView fx:id="tableView" layoutX="141.0" layoutY="210.0" prefHeight="239.0" prefWidth="505.0">
         <columns>
           <TableColumn fx:id="userColumn" prefWidth="97.33338928222656" text="USER" />
           <TableColumn fx:id="dateColumn" prefWidth="71.33331298828125" text="DATE" />
-            <TableColumn fx:id="timeColumn" prefWidth="77.33331298828125" text="TIME" />
-            <TableColumn fx:id="departmentColumn" prefWidth="108.00003051757812" text="DEPARTMENT" />
-            <TableColumn fx:id="actionColumn" prefWidth="116.66668701171875" text="ACTION" />
+            <TableColumn fx:id="timeColumn" prefWidth="52.6666259765625" text="TIME" />
+            <TableColumn fx:id="departmentColumn" prefWidth="134.0" text="DEPARTMENT" />
+            <TableColumn fx:id="actionColumn" prefWidth="147.66668701171875" text="ACTION" />
         </columns>
       </TableView>
       <Text layoutX="160.0" layoutY="143.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">

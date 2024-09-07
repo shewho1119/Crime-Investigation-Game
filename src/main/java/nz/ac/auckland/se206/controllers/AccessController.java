@@ -141,14 +141,17 @@ public class AccessController {
       String randomDepartment = departments.get(random.nextInt(departments.size()));
       String randomAction = actions.get(random.nextInt(actions.size()));
 
-      // Generate a random date between 19/12/2024 and 26/12/2024
-      long daysBetween = GAME_DATE.toEpochDay() - START_DATE.toEpochDay();
-      LocalDate randomDate = START_DATE.plusDays(random.nextInt((int) daysBetween + 1));
+      // Generate multiple logs for each person
+      int logCount = 1 + random.nextInt(3); // Each person can have between 1 and 3 logs
+      for (int j = 0; j < logCount; j++) {
+        LocalDate randomDate =
+            START_DATE.plusDays(
+                random.nextInt((int) (GAME_DATE.toEpochDay() - START_DATE.toEpochDay() + 1)));
+        LocalTime randomTime = LocalTime.of(random.nextInt(24), random.nextInt(60)); // Random time
 
-      LocalTime randomTime = LocalTime.of(random.nextInt(24), random.nextInt(60)); // Random time
-
-      accessLogList.add(
-          new AccessLog(randomName, randomDate, randomTime, randomDepartment, randomAction));
+        accessLogList.add(
+            new AccessLog(randomName, randomDate, randomTime, randomDepartment, randomAction));
+      }
     }
   }
 
