@@ -9,7 +9,10 @@
 
 <Pane fx:id="access" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AccessController">
    <children>
-      <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true" />
+      <ImageView fitHeight="636.0" fitWidth="839.0" layoutX="-28.0" layoutY="-21.0" preserveRatio="true">
+         <image>
+            <Image url="@../images/LogScreen.png" />
+         </image></ImageView>
       <Label fx:id="timerLabel6" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
          <font>
             <Font name="System Bold" size="18.0" />
