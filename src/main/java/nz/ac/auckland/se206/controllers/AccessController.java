@@ -15,6 +15,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -42,6 +43,7 @@ public class AccessController {
   @FXML private TableColumn<AccessLog, String> actionColumn;
   @FXML private TextField nameSearch;
   @FXML private DatePicker dateFilter;
+  @FXML private DialogPane errorDialogPane;
 
   private ObservableList<AccessLog> accessLogList;
 
@@ -186,6 +188,8 @@ public class AccessController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel6);
+    errorDialogPane.setVisible(false);
+    dateFilter.setValue(LocalDate.of(2024, 12, 26));
 
     userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
     dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
@@ -252,6 +256,25 @@ public class AccessController {
     alert.setHeaderText(null);
     alert.setContentText("No matching name found. Please try again.");
     alert.showAndWait();
+  }
+
+  // Filter by date (existing method)
+  @FXML
+  private void handleFilter() {
+    errorDialogPane.setVisible(false);
+    LocalDate selectedDate = dateFilter.getValue();
+    if (selectedDate != null
+        && !selectedDate.isAfter(GAME_DATE)
+        && !selectedDate.isBefore(START_DATE)) {
+      ObservableList<AccessLog> filteredList =
+          accessLogList.stream()
+              .filter(log -> log.getDate().isEqual(selectedDate))
+              .collect(Collectors.toCollection(FXCollections::observableArrayList));
+      tableView.setItems(filteredList);
+    } else {
+      errorDialogPane.setVisible(true);
+      errorDialogPane.setContentText("No matching name found. Please try again.");
+    }
   }
 
   /**
