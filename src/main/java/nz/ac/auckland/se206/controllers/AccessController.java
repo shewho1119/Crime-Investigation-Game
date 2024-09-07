@@ -48,9 +48,30 @@ public class AccessController {
 
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
-    new AccessLog("Amy", GAME_DATE, LocalTime.of(12, 0), "Cleaner", "Routine Cleaning"),
+    new AccessLog("Amy", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy", LocalDate.of(2024, 12, 19), LocalTime.of(11, 58), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy", LocalDate.of(2024, 12, 24), LocalTime.of(11, 59), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy", LocalDate.of(2024, 12, 23), LocalTime.of(12, 02), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy", LocalDate.of(2024, 12, 22), LocalTime.of(12, 10), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy", LocalDate.of(2024, 12, 21), LocalTime.of(12, 13), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy", LocalDate.of(2024, 12, 20), LocalTime.of(11, 55), "Cleaner", "Routine Cleaning"),
     new AccessLog("James", GAME_DATE, LocalTime.of(15, 0), "Manager", "Server Check"),
-    new AccessLog("David", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check")
+    new AccessLog("James", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Manager", "Audit"),
+    new AccessLog(
+        "James", LocalDate.of(2024, 12, 24), LocalTime.of(15, 45), "Manager", "Server Check"),
+    new AccessLog(
+        "James", LocalDate.of(2024, 12, 19), LocalTime.of(15, 30), "Manager", "Server Check"),
+    new AccessLog("David", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check"),
+    new AccessLog(
+        "David", LocalDate.of(2024, 12, 25), LocalTime.of(17, 10), "Security", "Security Check")
   };
 
   // Lists for random data generation
@@ -131,6 +152,7 @@ public class AccessController {
     // Load the predefined and random data
     accessLogList = FXCollections.observableArrayList(predefinedLogs);
     generateRandomLogs(30);
+    FXCollections.shuffle(accessLogList); // randomize the order of logs
     tableView.setItems(accessLogList);
   }
 
