@@ -15,7 +15,7 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" onMouseClicked="#onGoBack" preserveRatio="true">
+      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" preserveRatio="true">
          <image>
             <Image url="@../images/mapIcon.png" />
          </image>

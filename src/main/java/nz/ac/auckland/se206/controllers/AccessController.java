@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -17,6 +18,7 @@ public class AccessController {
 
   @FXML private Label timerLabel6;
   @FXML private Button btnOpenMap;
+  @FXML private ImageView mapIcon;
 
   @FXML
   public void initialize() {
