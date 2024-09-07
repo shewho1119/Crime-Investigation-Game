@@ -189,7 +189,6 @@ public class AccessController {
   public void initialize() {
     TimeManager.setLabel(timerLabel6);
     errorDialogPane.setVisible(false);
-    dateFilter.setValue(LocalDate.of(2024, 12, 26));
 
     userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
     dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
