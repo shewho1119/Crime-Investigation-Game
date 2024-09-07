@@ -1,10 +1,16 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -19,6 +25,14 @@ public class AccessController {
   @FXML private Label timerLabel6;
   @FXML private Button btnOpenMap;
   @FXML private ImageView mapIcon;
+  @FXML private TableView<AccessLog> tableView;
+  @FXML private TableColumn<AccessLog, String> userColumn;
+  @FXML private TableColumn<AccessLog, LocalDate> dateColumn;
+  @FXML private TableColumn<AccessLog, LocalTime> timeColumn;
+  @FXML private TableColumn<AccessLog, String> departmentColumn;
+  @FXML private TableColumn<AccessLog, String> actionColumn;
+  @FXML private TextField nameSearch;
+  @FXML private DatePicker dateFilter;
 
   @FXML
   public void initialize() {
