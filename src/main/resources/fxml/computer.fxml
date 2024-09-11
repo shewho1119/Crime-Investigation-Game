@@ -8,42 +8,44 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
 <Pane fx:id="computer" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ComputerController">
    <children>
-      <ImageView fx:id="closedBook" fitHeight="635.0" fitWidth="1048.0" layoutX="-130.0" preserveRatio="true">
+      <ImageView fx:id="closedBook" fitHeight="599.0" fitWidth="1075.0" layoutX="-130.0" preserveRatio="true">
          <image>
-            <Image url="@../images/closedBook.png" />
+            <Image url="@../images/closedBook2.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="openBook" fitHeight="635.0" fitWidth="1048.0" layoutX="-130.0" preserveRatio="true" visible="false">
+      <ImageView fx:id="openBook" fitHeight="599.0" fitWidth="1082.0" layoutX="-130.0" preserveRatio="true" visible="false">
          <image>
-            <Image url="@../images/openBook.png" />
+            <Image url="@../images/openBook2.png" />
          </image>
       </ImageView>
-      <Text fx:id="txtUser" layoutX="560.0" layoutY="378.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User: Security" visible="false" wrappingWidth="78.13671875" />
-      <Text fx:id="txtPass" layoutX="563.0" layoutY="400.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password: 123" visible="false" wrappingWidth="78.13671875" />
-      <Button fx:id="btnNotePad" layoutX="543.0" layoutY="359.0" mnemonicParsing="false" onAction="#onNotePadClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="66.0" prefWidth="101.0" />
-      <TextField fx:id="txtFieldUser" layoutX="327.0" layoutY="133.0" promptText="Username..." />
-      <TextField fx:id="txtFieldPass" layoutX="327.0" layoutY="174.0" promptText="Password..." />
-      <Button fx:id="btnLogIn" layoutX="376.0" layoutY="217.0" mnemonicParsing="false" onAction="#onLogIn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" text="Log In" />
+      <Rectangle fx:id="securityLogBanner" arcHeight="5.0" arcWidth="5.0" fill="#c9c9c9" height="38.0" layoutX="174.0" layoutY="125.0" stroke="BLACK" strokeType="INSIDE" visible="false" width="471.0" />
+      <Text fx:id="txtUser" layoutX="609.0" layoutY="462.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User: Security" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtPass" layoutX="608.0" layoutY="485.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password: 123" visible="false" wrappingWidth="78.13671875" />
+      <Button fx:id="btnNotePad" layoutX="567.0" layoutY="436.0" mnemonicParsing="false" onAction="#onNotePadClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="126.0" prefWidth="149.0" />
+      <TextField fx:id="txtFieldUser" layoutX="333.0" layoutY="195.0" promptText="Username..." />
+      <TextField fx:id="txtFieldPass" layoutX="333.0" layoutY="232.0" promptText="Password..." />
+      <Button fx:id="btnLogIn" layoutX="382.0" layoutY="286.0" mnemonicParsing="false" onAction="#onLogIn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" text="Log In" />
       
-      <TableView fx:id="tableView" layoutX="242.0" layoutY="107.0" prefHeight="160.0" prefWidth="308.0" visible="false">
+      <TableView fx:id="tableView" layoutX="175.0" layoutY="161.0" prefHeight="189.0" prefWidth="470.0" visible="false">
          <columns>
             <TableColumn fx:id="dateColumn" text="Date" />
             <TableColumn fx:id="timeColumn" text="Time" />
-            <TableColumn fx:id="fileColumn" text="File Name" />
+            <TableColumn fx:id="fileColumn" text="File" />
             <TableColumn fx:id="statusColumn" text="Status" />
          </columns>
       </TableView>
-      <Text fx:id="txtSecurity" layoutX="250.0" layoutY="99.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Security Logs:" visible="false" wrappingWidth="148.5078125">
+      <Text fx:id="txtSecurity" layoutX="184.0" layoutY="150.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Security Logs:" visible="false" wrappingWidth="148.5078125">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
       </Text>
-      <Button fx:id="btnLogOut" layoutX="491.0" layoutY="79.0" mnemonicParsing="false" onAction="#onLogOut" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" text="Log Out" visible="false" />
+      <Button fx:id="btnLogOut" layoutX="580.0" layoutY="131.0" mnemonicParsing="false" onAction="#onLogOut" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" text="Log Out" visible="false" />
       <ImageView fx:id="emailView" fitHeight="625.0" fitWidth="795.0" layoutX="-4.0" preserveRatio="true" visible="false">
          <image>
             <Image url="@../images/emailView.png" />

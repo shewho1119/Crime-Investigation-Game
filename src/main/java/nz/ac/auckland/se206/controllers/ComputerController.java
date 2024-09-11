@@ -9,6 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -20,6 +21,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -41,6 +44,7 @@ public class ComputerController {
   @FXML private ImageView openBook;
   @FXML private ImageView emailView;
   @FXML private ImageView calendarView;
+  @FXML private Rectangle securityLogBanner;
   @FXML private Text txtUser;
   @FXML private Text txtPass;
   @FXML private Text txtSecurity;
@@ -60,9 +64,38 @@ public class ComputerController {
     fileColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFileName()));
     statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
 
-    timeColumn.setPrefWidth(50);
-    fileColumn.setPrefWidth(90);
-    statusColumn.setPrefWidth(73);
+    dateColumn.setPrefWidth(110);
+    timeColumn.setPrefWidth(80);
+    fileColumn.setPrefWidth(160);
+    statusColumn.setPrefWidth(105);
+
+    dateColumn.setCellFactory(
+        column -> {
+          TableCell<VideoLog, String> cell =
+              new TableCell<VideoLog, String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                  super.updateItem(item, empty);
+                  setText(empty ? null : item);
+                }
+              };
+          cell.setAlignment(Pos.CENTER);
+          return cell;
+        });
+
+    timeColumn.setCellFactory(
+        column -> {
+          TableCell<VideoLog, String> cell =
+              new TableCell<VideoLog, String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                  super.updateItem(item, empty);
+                  setText(empty ? null : item);
+                }
+              };
+          cell.setAlignment(Pos.CENTER);
+          return cell;
+        });
 
     fileColumn.setCellFactory(
         column -> {
@@ -86,10 +119,28 @@ public class ComputerController {
                         System.out.println("Opening video: " + item);
                       }
                     });
-                setGraphic(btn);
+
+                StackPane stackPane = new StackPane();
+                stackPane.getChildren().add(btn);
+                StackPane.setAlignment(btn, Pos.CENTER);
+                setGraphic(stackPane);
               }
             }
           };
+        });
+
+    statusColumn.setCellFactory(
+        column -> {
+          TableCell<VideoLog, String> cell =
+              new TableCell<VideoLog, String>() {
+                @Override
+                protected void updateItem(String item, boolean empty) {
+                  super.updateItem(item, empty);
+                  setText(empty ? null : item);
+                }
+              };
+          cell.setAlignment(Pos.CENTER);
+          return cell;
         });
 
     TimeManager.setLabel(timerLabel4);
@@ -180,6 +231,7 @@ public class ComputerController {
       txtFieldPass.setVisible(false);
       btnLogIn.setVisible(false);
       btnReturn.setVisible(false);
+      securityLogBanner.setVisible(true);
       btnLogOut.setVisible(true);
       txtSecurity.setVisible(true);
 
@@ -277,6 +329,7 @@ public class ComputerController {
     btnLogIn.setVisible(true);
     btnReturn.setVisible(true);
     btnLogOut.setVisible(false);
+    securityLogBanner.setVisible(false);
     txtSecurity.setVisible(false);
     tableView.setVisible(false);
     calendarView.setVisible(false);
