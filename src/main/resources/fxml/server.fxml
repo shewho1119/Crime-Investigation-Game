@@ -8,22 +8,51 @@
 <?import javafx.scene.text.Font?>
 
 <Pane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
-   <children>
-      <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true" />
-      <Label fx:id="timerLabel5" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" onMouseClicked="#onGoBack" preserveRatio="true">
-         <image>
-            <Image url="@../images/mapIcon.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="518.0" mnemonicParsing="false" onAction="#onOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Button>
-   </children>
+  <children>
+    <ImageView fx:id="IdCard" fitHeight="393.0" fitWidth="414.0" layoutX="144.0" layoutY="59.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@../images/IdCard.png" />
+      </image>
+    </ImageView>
+
+    <Label fx:id="timerLabel5" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
+      <font>
+        <Font name="System Bold" size="18.0" />
+      </font>
+    </Label>
+
+    <ImageView fitHeight="708.0" fitWidth="1050.0" layoutX="-123.0" layoutY="-15.0" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@../images/LeoServerRoom.png" />
+      </image>
+    </ImageView>
+
+    <!-- Cords with onMouseClicked event -->
+    <ImageView fx:id="cord1" fitHeight="122.0" fitWidth="150.0" layoutX="-14.0" layoutY="469.0" onMouseClicked="#dissapear">
+      <image>
+        <Image url="@../images/cord1.png" />
+      </image>
+    </ImageView>
+
+    <ImageView fx:id="cord2" fitHeight="159.0" fitWidth="233.0" layoutX="97.0" layoutY="465.0" onMouseClicked="#dissapear">
+      <image>
+        <Image url="@../images/cord3.png" />
+      </image>
+    </ImageView>
+
+    <ImageView fx:id="cord3" fitHeight="95.0" fitWidth="191.0" layoutX="493.0" layoutY="492.0" onMouseClicked="#dissapear">
+      <image>
+        <Image url="@../images/cord2.png" />
+      </image>
+    </ImageView>
+
+    <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="688.0" layoutY="502.0" onMouseClicked="#openMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" preserveRatio="true">
+      <image>
+        <Image url="@../images/mapIcon.png" />
+      </image>
+    </ImageView>
+
+    <Button fx:id="idbtn" layoutY="469.0" onAction="#handleButtonClick1" opacity="0.7" prefHeight="95.0" prefWidth="108.0" style="-fx-background-color: transparent;" />
+
+  </children>
 </Pane>
