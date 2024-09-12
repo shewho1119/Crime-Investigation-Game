@@ -1,10 +1,27 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
+import java.util.stream.Collectors;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -17,10 +34,246 @@ public class AccessController {
 
   @FXML private Label timerLabel6;
   @FXML private Button btnOpenMap;
+  @FXML private ImageView mapIcon;
+  @FXML private TableView<AccessLog> tableView;
+  @FXML private TableColumn<AccessLog, String> userColumn;
+  @FXML private TableColumn<AccessLog, LocalDate> dateColumn;
+  @FXML private TableColumn<AccessLog, LocalTime> timeColumn;
+  @FXML private TableColumn<AccessLog, String> departmentColumn;
+  @FXML private TableColumn<AccessLog, String> actionColumn;
+  @FXML private TextField nameSearch;
+  @FXML private DatePicker dateFilter;
+  @FXML private DialogPane errorDialogPane;
+
+  private ObservableList<AccessLog> accessLogList;
+
+  // Predefined date for the game (26th December 2024)
+  private static final LocalDate GAME_DATE = LocalDate.of(2024, 12, 26);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 19th December 2024
+
+  // Predefined data for specific workers
+  private static final AccessLog[] predefinedLogs = {
+    new AccessLog("Amy", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
+    new AccessLog(
+        "Amy Moore",
+        LocalDate.of(2024, 12, 19),
+        LocalTime.of(11, 58),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog(
+        "Amy Moore",
+        LocalDate.of(2024, 12, 25),
+        LocalTime.of(12, 5),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog(
+        "Amy Moore",
+        LocalDate.of(2024, 12, 24),
+        LocalTime.of(11, 59),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog(
+        "Amy Moore",
+        LocalDate.of(2024, 12, 23),
+        LocalTime.of(12, 02),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog(
+        "Amy Moore",
+        LocalDate.of(2024, 12, 22),
+        LocalTime.of(12, 10),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog(
+        "Amy Moore",
+        LocalDate.of(2024, 12, 21),
+        LocalTime.of(12, 13),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog(
+        "Amy Moore",
+        LocalDate.of(2024, 12, 20),
+        LocalTime.of(11, 55),
+        "Cleaner",
+        "Routine Cleaning"),
+    new AccessLog("James Walker", GAME_DATE, LocalTime.of(15, 0), "Manager", "Server Check"),
+    new AccessLog(
+        "James Walker", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Manager", "Audit"),
+    new AccessLog(
+        "James Walker",
+        LocalDate.of(2024, 12, 24),
+        LocalTime.of(15, 45),
+        "Manager",
+        "Server Check"),
+    new AccessLog(
+        "James Walker",
+        LocalDate.of(2024, 12, 19),
+        LocalTime.of(15, 30),
+        "Manager",
+        "Server Check"),
+    new AccessLog("David Brown", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check"),
+    new AccessLog(
+        "David Brown",
+        LocalDate.of(2024, 12, 25),
+        LocalTime.of(17, 10),
+        "Security",
+        "Security Check")
+  };
+
+  // Lists for random data generation
+  private static final List<String> names =
+      Arrays.asList(
+          "Paityn Yates",
+          "Braylon Delgado",
+          "Alani Hawkins",
+          "Victor Harris",
+          "Penelope Woods",
+          "Zion Phillips",
+          "Naomi Gallegos",
+          "Jonas Quintana",
+          "Kenia Lucero",
+          "Felipe Farmer",
+          "Madelynn McKinney",
+          "Romeo Vance",
+          "Maxine Christensen",
+          "Gregory Gaines",
+          "Aya Becker",
+          "Lawson Walter",
+          "Penny Velazquez",
+          "Drew Matthews",
+          "Lila Bryant",
+          "Jonah Lozano",
+          "Cecelia Alvarez",
+          "Xavier Gregory",
+          "Alaya Copeland",
+          "Axton Lopez",
+          "Gianna Roth",
+          "Roy Todd",
+          "Zariah Simon",
+          "Zayne Evans",
+          "Eliana Blackwell",
+          "Marcellus Davis");
+
+  private static final List<String> departments =
+      Arrays.asList(
+          "Asset Management",
+          "BOD",
+          "Customer Service",
+          "Engineering",
+          "Finance",
+          "General Management",
+          "Human Resources",
+          "Legal",
+          "Marketing",
+          "Production",
+          "Sales");
+
+  private static final List<String> actions =
+      Arrays.asList(
+          "Server Maintenance",
+          "Security Checks",
+          "Data Backup and Recovery",
+          "System Monitoring",
+          "Network Maintenance",
+          "Power System Checks",
+          "Cleaning Routine",
+          "Inventory Management",
+          "Cabling Management",
+          "Rack Management",
+          "System Audits",
+          "Incident Response");
+
+  private Random random = new Random();
 
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel6);
+    errorDialogPane.setVisible(false);
+
+    userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
+    dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
+    timeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
+    departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
+    actionColumn.setCellValueFactory(new PropertyValueFactory<>("action"));
+
+    // Load the predefined and random data
+    accessLogList = FXCollections.observableArrayList(predefinedLogs);
+    generateRandomLogs(30);
+    FXCollections.shuffle(accessLogList); // randomize the order of logs
+    tableView.setItems(accessLogList);
+  }
+
+  // Method to generate random logs for 30 entries within the specific date range
+  private void generateRandomLogs(int count) {
+    for (int i = 0; i < count; i++) {
+      String randomName = names.get(random.nextInt(names.size()));
+      String randomDepartment = departments.get(random.nextInt(departments.size()));
+      String randomAction = actions.get(random.nextInt(actions.size()));
+
+      // Generate multiple logs for each person
+      int logCount = 1 + random.nextInt(3); // Each person can have between 1 and 3 logs
+      for (int j = 0; j < logCount; j++) {
+        LocalDate randomDate =
+            START_DATE.plusDays(
+                random.nextInt((int) (GAME_DATE.toEpochDay() - START_DATE.toEpochDay() + 1)));
+        LocalTime randomTime = LocalTime.of(random.nextInt(24), random.nextInt(60)); // Random time
+
+        accessLogList.add(
+            new AccessLog(randomName, randomDate, randomTime, randomDepartment, randomAction));
+      }
+    }
+  }
+
+  // Search by name (existing method)
+  @FXML
+  private void handleSearch() {
+    String searchName = nameSearch.getText().trim().toLowerCase();
+    if (searchName.isEmpty()) {
+      tableView.setItems(accessLogList);
+      nameSearch.setStyle(null);
+    } else {
+      ObservableList<AccessLog> filteredList =
+          accessLogList.stream()
+              .filter(log -> log.getUser().toLowerCase().contains(searchName))
+              .collect(Collectors.toCollection(FXCollections::observableArrayList));
+
+      if (filteredList.isEmpty()) {
+        // Show an alert when no matching name is found
+        nameSearch.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+        showNoMatchAlert();
+      } else {
+        nameSearch.setStyle(null);
+        tableView.setItems(filteredList);
+      }
+    }
+  }
+
+  // Method to show a pop-up alert when no matching name is found
+  private void showNoMatchAlert() {
+    Alert alert = new Alert(AlertType.INFORMATION);
+    alert.setTitle("No Matching Name");
+    alert.setHeaderText(null);
+    alert.setContentText("No matching name found. Please try again.");
+    alert.showAndWait();
+  }
+
+  // Filter by date (existing method)
+  @FXML
+  private void handleFilter() {
+    errorDialogPane.setVisible(false);
+    LocalDate selectedDate = dateFilter.getValue();
+    if (selectedDate != null
+        && !selectedDate.isAfter(GAME_DATE)
+        && !selectedDate.isBefore(START_DATE)) {
+      ObservableList<AccessLog> filteredList =
+          accessLogList.stream()
+              .filter(log -> log.getDate().isEqual(selectedDate))
+              .collect(Collectors.toCollection(FXCollections::observableArrayList));
+      tableView.setItems(filteredList);
+    } else {
+      errorDialogPane.setVisible(true);
+      errorDialogPane.setContentText("No matching name found. Please try again.");
+    }
   }
 
   /**

@@ -1,21 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.DialogPane?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <Pane fx:id="access" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AccessController">
    <children>
-      <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true" />
+      <ImageView fitHeight="636.0" fitWidth="839.0" layoutX="-28.0" layoutY="-21.0" preserveRatio="true">
+         <image>
+            <Image url="@../images/LogScreen.png" />
+         </image></ImageView>
       <Label fx:id="timerLabel6" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" onMouseClicked="#onGoBack" preserveRatio="true">
+      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" preserveRatio="true">
          <image>
             <Image url="@../images/mapIcon.png" />
          </image>
@@ -25,5 +34,24 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
+      <TextField fx:id="nameSearch" layoutX="161.0" layoutY="164.0" promptText="Search By Name" />
+      <Button fx:id="btnSearch" layoutX="318.0" layoutY="164.0" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+      <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="164.0" promptText="Filter By Date" />
+      <Button fx:id="btnFilter" layoutX="561.0" layoutY="164.0" mnemonicParsing="false" onAction="#handleFilter" text="Filter" />
+      <TableView fx:id="tableView" layoutX="141.0" layoutY="210.0" prefHeight="239.0" prefWidth="505.0">
+        <columns>
+          <TableColumn fx:id="userColumn" prefWidth="97.33338928222656" text="USER" />
+          <TableColumn fx:id="dateColumn" prefWidth="71.33331298828125" text="DATE" />
+            <TableColumn fx:id="timeColumn" prefWidth="52.6666259765625" text="TIME" />
+            <TableColumn fx:id="departmentColumn" prefWidth="134.0" text="DEPARTMENT" />
+            <TableColumn fx:id="actionColumn" prefWidth="147.66668701171875" text="ACTION" />
+        </columns>
+      </TableView>
+      <Text layoutX="160.0" layoutY="143.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">
+         <font>
+            <Font name="Arial Bold" size="18.0" />
+         </font>
+      </Text>
+      <DialogPane fx:id="errorDialogPane" contentText="Only previous 7 days of log datas are viewable" headerText="Invalid date or no match" layoutX="215.0" layoutY="210.0" prefHeight="75.0" prefWidth="360.0" visible="false" />
    </children>
 </Pane>
