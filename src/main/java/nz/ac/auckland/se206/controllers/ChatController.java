@@ -424,4 +424,17 @@ public class ChatController {
       isThinking = false;
     }
   }
+
+  public String getChatHistory(String profession) {
+    switch (profession) {
+      case "Cleaner":
+        return cleanerChatHistory;
+      case "Manager":
+        return managerChatHistory;
+      case "Rival":
+        return rivalChatHistory;
+      default:
+        return "";
+    }
+  }
 }

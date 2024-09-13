@@ -22,6 +22,7 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class MakingGuessController {
 
   private static GameStateContext context = new GameStateContext();
+  private static ChatController chatController = new ChatController();
 
   @FXML private Label guessTimerLabel;
   @FXML private ChoiceBox<String> thiefDropDown;
@@ -97,15 +98,17 @@ public class MakingGuessController {
     chatLog.setVisible(true);
     btnCloseChat.setVisible(true);
     chatLog.clear();
-    chatLog.setText("You have selected " + clickedRectangle.getId() + " as the thief.");
     switch (clickedRectangle.getId()) {
       case "rectManager":
+        chatLog.setText(chatController.getChatHistory("Manager"));
         thiefDropDown.setValue("Timothy Cooke - Manager (Left)");
         break;
       case "rectCleaner":
+        chatLog.setText(chatController.getChatHistory("Cleaner"));
         thiefDropDown.setValue("Amy Moore - Cleaner (Middle)");
         break;
       case "rectNewEmployee":
+        chatLog.setText(chatController.getChatHistory("Rival"));
         thiefDropDown.setValue("David Brown - New Employee (Right)");
         break;
     }
