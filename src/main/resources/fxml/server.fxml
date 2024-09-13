@@ -53,6 +53,10 @@
     </ImageView>
 
     <Button fx:id="idbtn" layoutY="469.0" onAction="#handleButtonClick1" opacity="0.7" prefHeight="95.0" prefWidth="108.0" style="-fx-background-color: transparent;" />
-
+<ImageView fx:id="crimesceneReturn" fitHeight="75.0" fitWidth="84.0" layoutX="688.0" layoutY="415.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@../images/CrimesceneLogo.png" />
+      </image>
+    </ImageView>
   </children>
 </Pane>

@@ -317,4 +317,9 @@ public class AccessController {
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
   }
+
+  @FXML
+  private void handleCrimesceneReturn(MouseEvent event) throws IOException {
+    App.setRoot("room"); // Switches to room.fxml
+  }
 }

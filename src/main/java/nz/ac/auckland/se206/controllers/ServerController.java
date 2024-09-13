@@ -107,4 +107,9 @@ public class ServerController {
     IdCard.setVisible(true); // Make the ID card visible
     IdCard.toFront(); // Bring the ID card to the front
   }
+
+  @FXML
+  private void handleCrimesceneReturn(MouseEvent event) throws IOException {
+    App.setRoot("room"); // Switches to room.fxml
+  }
 }

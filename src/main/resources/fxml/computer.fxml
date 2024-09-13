@@ -75,5 +75,10 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
+      <ImageView fx:id="crimesceneReturn" fitHeight="75.0" fitWidth="84.0" layoutX="21.0" layoutY="435.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@../images/CrimesceneLogo.png" />
+      </image>
+    </ImageView>
    </children>
 </Pane>
