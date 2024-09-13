@@ -10,6 +10,7 @@ import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.controllers.MakingGuessController;
 
 /** A timer class for the guessing stage of the game. */
 public class GuessTimeLimit {
@@ -58,16 +59,32 @@ public class GuessTimeLimit {
    * When the timer finishes, the root view is set to gameOverLoss and the game over state is set.
    */
   private void onTimerFinished() {
-    Platform.runLater(
-        () -> {
-          try {
-            App.setRoot("gameOverLoss");
-          } catch (IOException e) {
-            e.printStackTrace();
-          }
-          playMedia("src\\main\\resources\\sounds\\noGuessInTime.mp3");
-          context.setState(context.getGameOverState());
-        });
+    MakingGuessController controller = MakingGuessController.getInstance();
+    if (controller != null) {
+      String textFieldValue = controller.evidenceTextField.getText().trim();
+      String selectedThief = controller.thiefDropDown.getValue();
+
+      if (textFieldValue.isEmpty() || selectedThief == null) {
+        Platform.runLater(
+            () -> {
+              try {
+                App.setRoot("gameOverLoss");
+              } catch (IOException e) {
+                e.printStackTrace();
+              }
+              playMedia("src\\main\\resources\\sounds\\noGuessInTime.mp3");
+              context.setState(context.getGameOverState());
+            });
+      } else {
+        try {
+          controller.onSubmitGuess();
+        } catch (IOException e) {
+          e.printStackTrace();
+        }
+      }
+    } else {
+      System.err.println("Controller instance is null.");
+    }
   }
 
   /**

@@ -39,7 +39,7 @@ public class MapController {
   public void initialize() {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
-      TimeManager.startTimer(30, context); // Start the timer if it's not already running
+      TimeManager.startTimer(300, context); // Start the timer if it's not already running
     }
     TimeManager.setLabel(timerLabel1);
   }

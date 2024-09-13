@@ -35,12 +35,12 @@
          </font>
       </Label>
       <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="255.0" />
-      <TextField alignment="TOP_LEFT" layoutX="304.0" layoutY="517.0" prefHeight="62.0" prefWidth="386.0" promptText="What is your evidence?">
+      <TextField fx:id="evidenceTextField" alignment="TOP_LEFT" layoutX="304.0" layoutY="517.0" prefHeight="62.0" prefWidth="386.0" promptText="What is your evidence?">
          <opaqueInsets>
             <Insets />
          </opaqueInsets>
       </TextField>
-      <Button fx:id="btnSubmitGuess" layoutX="701.0" layoutY="517.0" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="66.0" text="Submit">
+      <Button fx:id="btnSubmitGuess" disable="true" layoutX="701.0" layoutY="517.0" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="66.0" text="Submit">
          <font>
             <Font name="System Bold" size="14.0" />
          </font>

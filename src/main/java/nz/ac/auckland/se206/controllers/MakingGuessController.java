@@ -1,11 +1,13 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-import javafx.event.ActionEvent;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -23,15 +25,23 @@ public class MakingGuessController {
 
   private static GameStateContext context = new GameStateContext();
   private static ChatController chatController = new ChatController();
+  private static MakingGuessController instance;
 
+  @FXML public ChoiceBox<String> thiefDropDown;
+  @FXML public TextField evidenceTextField;
   @FXML private Label guessTimerLabel;
-  @FXML private ChoiceBox<String> thiefDropDown;
   @FXML private TextArea chatLog;
   @FXML private ImageView btnCloseChat;
+  @FXML private Button btnSubmitGuess;
+
+  public static MakingGuessController getInstance() {
+    return instance;
+  }
 
   /** Initializes the making guess view and sets the time limit for guessing. */
   @FXML
   public void initialize() {
+    instance = this;
     int timeRemaining = TimeManager.getTimeRemaining();
     context.setState(context.getGuessingState());
     GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
@@ -42,6 +52,15 @@ public class MakingGuessController {
             "Timothy Cooke - Manager (Left)",
             "Amy Moore - Cleaner (Middle)",
             "David Brown - New Employee (Right)");
+    btnSubmitGuess
+        .disableProperty()
+        .bind(
+            Bindings.createBooleanBinding(
+                () ->
+                    thiefDropDown.getValue() == null
+                        || evidenceTextField.getText().trim().isEmpty(),
+                thiefDropDown.valueProperty(),
+                evidenceTextField.textProperty()));
   }
 
   /**
@@ -101,25 +120,25 @@ public class MakingGuessController {
     switch (clickedRectangle.getId()) {
       case "rectManager":
         chatLog.setText(chatController.getChatHistory("Manager"));
-        thiefDropDown.setValue("Timothy Cooke - Manager (Left)");
         break;
       case "rectCleaner":
         chatLog.setText(chatController.getChatHistory("Cleaner"));
-        thiefDropDown.setValue("Amy Moore - Cleaner (Middle)");
         break;
       case "rectNewEmployee":
         chatLog.setText(chatController.getChatHistory("Rival"));
-        thiefDropDown.setValue("David Brown - New Employee (Right)");
         break;
     }
   }
 
   @FXML
-  private void onSubmitGuess(ActionEvent event) throws IOException {
-    String selectedThief = thiefDropDown.getValue();
-    if (selectedThief == null) {
+  public void onSubmitGuess() throws IOException {
+    String selectedThief = "";
+    if (thiefDropDown.getItems().isEmpty() || evidenceTextField.getText().isEmpty()) {
       return;
-    } else if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
+    } else {
+      selectedThief = thiefDropDown.getValue();
+    }
+    if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
       GuessTimeLimitManager.stopTimer();
       context.setState(context.getGameOverState());
       App.setRoot("gameOverWin");
