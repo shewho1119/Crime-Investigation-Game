@@ -59,7 +59,6 @@
       <Button fx:id="btnEmailTab" layoutX="54.0" layoutY="42.0" mnemonicParsing="false" onAction="#onEmailTab" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
       <Button fx:id="btnCalendarTab" layoutX="258.0" layoutY="41.0" mnemonicParsing="false" onAction="#onCalendarTab" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
       <Button fx:id="btnLogOut1" layoutX="662.0" layoutY="41.0" mnemonicParsing="false" onAction="#onLogOut" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="32.0" prefWidth="107.0" text="Log Out" visible="false" />
-      <Button fx:id="btnReturn" layoutX="638.0" layoutY="1.0" mnemonicParsing="false" onAction="#onReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="32.0" prefWidth="149.0" text="Return to Crime Scene" />
       <Label fx:id="timerLabel4" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
          <font>
             <Font name="System Bold" size="18.0" />

@@ -352,11 +352,6 @@ public class ComputerController {
   }
 
   @FXML
-  private void onReturn(ActionEvent event) throws IOException {
-    App.setRoot("room");
-  }
-
-  @FXML
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
     App.setRoot("room"); // Switches to room.fxml
   }
