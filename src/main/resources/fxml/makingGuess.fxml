@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="makingGuess" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MakingGuessController">
+<Pane fx:id="makingGuess" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #263440;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MakingGuessController">
    <children>
-      <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+      <ImageView fitHeight="485.0" fitWidth="845.0" layoutX="-56.0" preserveRatio="true">
          <image>
-            <Image url="@../images/Footprint.png" />
+            <Image url="@../images/interrogationRoom.png" />
          </image>
       </ImageView>
       <Label fx:id="guessTimerLabel" layoutX="725.0" layoutY="14.0" textFill="WHITE">
@@ -20,32 +24,45 @@
           <Font name="System Bold" size="18.0" />
         </font>
       </Label>
-      <Rectangle fx:id="rectPerson1" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="219.0" layoutX="233.0" layoutY="31.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
-      <Rectangle fx:id="rectPerson2" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="208.0" layoutX="349.0" layoutY="18.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
-      <Rectangle fx:id="rectPerson3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="225.0" layoutX="459.0" layoutY="1.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="109.0" />
-      <Rectangle fx:id="rectFootprint" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="73.0" layoutX="143.0" layoutY="371.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="52.0" />
-      <Rectangle fx:id="rectMissingWatch" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="133.0" layoutX="196.0" layoutY="308.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="405.0" />
-      <Rectangle fx:id="rectWatch3" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="37.0" layoutX="523.0" layoutY="226.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="37.0" />
-      <Rectangle fx:id="rectWatch2" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="37.0" layoutX="406.0" layoutY="234.0" onMouseClicked="#handleRectangleClick" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="37.0" />
-      <Label alignment="CENTER" layoutX="268.0" layoutY="460.0" text="Making Guess">
+      <Label alignment="CENTER" layoutX="270.0" layoutY="8.0" text="Making Guess" textFill="WHITE">
          <font>
             <Font name="System Bold" size="38.0" />
          </font>
       </Label>
-      <Label layoutX="52.0" layoutY="515.0" text="Who do you think stole the watch? Click on a suspect to make your guess.">
-         <font>
-            <Font size="21.0" />
-         </font>
-      </Label>
-      <Button fx:id="btnExit" layoutX="332.0" layoutY="553.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="125.0" text="Exit">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Button>
       <Label fx:id="lblProfession" layoutX="14.0" layoutY="547.0" prefHeight="37.0" prefWidth="289.0" wrapText="true">
          <font>
             <Font size="21.0" />
          </font>
       </Label>
+      <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="255.0" />
+      <TextField alignment="TOP_LEFT" layoutX="304.0" layoutY="517.0" prefHeight="62.0" prefWidth="386.0" promptText="What is your evidence?">
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </TextField>
+      <Button fx:id="btnSubmitGuess" layoutX="701.0" layoutY="517.0" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="66.0" text="Submit">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <Label alignment="CENTER" layoutX="23.0" layoutY="517.0" text="Who do you think the thief is?" textFill="WHITE">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
+      <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="156.0" layoutY="78.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="147.0" />
+      <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="326.0" layoutY="98.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="186.0" />
+      <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="525.0" layoutY="102.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
+      <TextArea fx:id="chatLog" layoutX="10.0" layoutY="365.0" prefHeight="112.0" prefWidth="769.0" visible="false" />
+      <Label alignment="CENTER" layoutX="180.0" layoutY="483.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
+         <font>
+            <Font name="System Italic" size="14.0" />
+         </font>
+      </Label>
+      <ImageView fx:id="btnCloseChat" fitHeight="25.0" fitWidth="18.0" layoutX="759.0" layoutY="368.0" onMouseClicked="#onCloseChat" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/xIcon.png" />
+         </image>
+      </ImageView>
    </children>
 </Pane>

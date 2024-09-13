@@ -1,13 +1,16 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.GuessTimeLimitManager;
 import nz.ac.auckland.se206.utils.TimeManager;
@@ -21,6 +24,9 @@ public class MakingGuessController {
   private static GameStateContext context = new GameStateContext();
 
   @FXML private Label guessTimerLabel;
+  @FXML private ChoiceBox<String> thiefDropDown;
+  @FXML private TextArea chatLog;
+  @FXML private ImageView btnCloseChat;
 
   /** Initializes the making guess view and sets the time limit for guessing. */
   @FXML
@@ -29,6 +35,12 @@ public class MakingGuessController {
     context.setState(context.getGuessingState());
     GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
     GuessTimeLimitManager.setLabel(guessTimerLabel);
+    thiefDropDown
+        .getItems()
+        .addAll(
+            "Timothy Cooke - Manager (Left)",
+            "Amy Moore - Cleaner (Middle)",
+            "David Brown - New Employee (Right)");
   }
 
   /**
@@ -51,6 +63,16 @@ public class MakingGuessController {
     System.out.println("Key " + event.getCode() + " released");
   }
 
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    context.handleMouseEntered(event);
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
+  }
+
   /**
    * Handles mouse clicks on rectangles representing people in the room.
    *
@@ -63,14 +85,45 @@ public class MakingGuessController {
     context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
-  /**
-   * Handles the exit button click event.
-   *
-   * @param event the action event triggered by clicking the exit button
-   * @throws IOException if there is an I/O error
-   */
   @FXML
-  private void onExitClick(ActionEvent event) throws IOException {
-    Platform.exit();
+  private void onCloseChat(MouseEvent event) {
+    chatLog.setVisible(false);
+    btnCloseChat.setVisible(false);
+  }
+
+  @FXML
+  private void handleSuspectClick(MouseEvent event) throws IOException {
+    Rectangle clickedRectangle = (Rectangle) event.getSource();
+    chatLog.setVisible(true);
+    btnCloseChat.setVisible(true);
+    chatLog.clear();
+    chatLog.setText("You have selected " + clickedRectangle.getId() + " as the thief.");
+    switch (clickedRectangle.getId()) {
+      case "rectManager":
+        thiefDropDown.setValue("Timothy Cooke - Manager (Left)");
+        break;
+      case "rectCleaner":
+        thiefDropDown.setValue("Amy Moore - Cleaner (Middle)");
+        break;
+      case "rectNewEmployee":
+        thiefDropDown.setValue("David Brown - New Employee (Right)");
+        break;
+    }
+  }
+
+  @FXML
+  private void onSubmitGuess(ActionEvent event) throws IOException {
+    String selectedThief = thiefDropDown.getValue();
+    if (selectedThief == null) {
+      return;
+    } else if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
+      GuessTimeLimitManager.stopTimer();
+      context.setState(context.getGameOverState());
+      App.setRoot("gameOverWin");
+    } else {
+      GuessTimeLimitManager.stopTimer();
+      context.setState(context.getGameOverState());
+      App.setRoot("gameOverLoss");
+    }
   }
 }

@@ -93,7 +93,7 @@ public class GameStarted implements GameState {
 
   @FXML
   public void handleMouseExited(MouseEvent event) {
-    Node node = (Node) event.getSource(); // Use Node instead of Button
+    Node node = (Node) event.getSource();
     node.setCursor(Cursor.DEFAULT);
   }
 
