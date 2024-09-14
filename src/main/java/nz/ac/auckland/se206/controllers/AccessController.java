@@ -24,6 +24,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -55,7 +56,7 @@ public class AccessController {
 
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
-    new AccessLog("Amy", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
+    new AccessLog("Amy Moore", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2024, 12, 19),
@@ -199,6 +200,14 @@ public class AccessController {
     timeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
     departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
     actionColumn.setCellValueFactory(new PropertyValueFactory<>("action"));
+
+    // Add event listener for the Enter key in the nameSearch TextField
+    nameSearch.setOnKeyPressed(
+        event -> {
+          if (event.getCode() == KeyCode.ENTER) {
+            handleSearch(); // Trigger the search when Enter is pressed
+          }
+        });
 
     // Load the predefined and random data
     accessLogList = FXCollections.observableArrayList(predefinedLogs);
