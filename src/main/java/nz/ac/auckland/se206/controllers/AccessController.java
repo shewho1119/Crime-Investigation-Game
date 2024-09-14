@@ -204,6 +204,22 @@ public class AccessController {
     // Set the prompt text
     dateFilter.setPromptText("Filter By Date");
 
+    // Add a listener to adjust the calendar display when the DatePicker is shown
+    dateFilter
+        .showingProperty()
+        .addListener(
+            (obs, wasShowing, isShowing) -> {
+              if (isShowing) {
+                // Get the DatePicker's content and force it to display June 2007
+                dateFilter.getEditor().clear(); // Ensure the text box is empty
+                dateFilter.setChronology(
+                    java.time.chrono.IsoChronology.INSTANCE); // Set standard chronology
+                // Open the popup, and programmatically set the calendar to June 2007
+                dateFilter.setValue(LocalDate.of(2007, 6, 1)); // Show June 2007
+                dateFilter.getEditor().clear(); // Keep prompt text visible
+              }
+            });
+
     // Add event listener for the Enter key in the nameSearch TextField
     nameSearch.setOnKeyPressed(
         event -> {
@@ -275,24 +291,34 @@ public class AccessController {
     }
 
     // Apply date filter if a date is selected
-    if (selectedDate != null
-        && !selectedDate.isAfter(GAME_DATE)
-        && !selectedDate.isBefore(START_DATE)) {
-      filteredList =
-          filteredList.stream()
-              .filter(log -> log.getDate().isEqual(selectedDate))
-              .collect(Collectors.toCollection(FXCollections::observableArrayList));
+    if (selectedDate != null) {
+      dateFilter.setStyle(null);
+      if (!selectedDate.isAfter(GAME_DATE) && !selectedDate.isBefore(START_DATE)) {
+        filteredList =
+            filteredList.stream()
+                .filter(log -> log.getDate().isEqual(selectedDate))
+                .collect(Collectors.toCollection(FXCollections::observableArrayList));
 
-    } else if (selectedDate.isAfter(GAME_DATE) || selectedDate.isBefore(START_DATE)) {
-      dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
-      showNoMatchAlert(
-          "Invalid date or no match",
-          "Only previous 7 days of log datas are viewable. Please select a date within 30/06/2007"
-              + " and 27/06/2007.");
-    } else {
-      nameSearch.setStyle(null);
+      } else {
+        dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+        showNoMatchAlert(
+            "Invalid date or no match",
+            "Only previous 7 days of log data are viewable. Please select a date within 30/06/2007"
+                + " and 23/06/2007.");
+      }
     }
 
+    /**
+     * // Apply date filter if a date is selected if (selectedDate != null &&
+     * !selectedDate.isAfter(GAME_DATE) && !selectedDate.isBefore(START_DATE)) { filteredList =
+     * filteredList.stream() .filter(log -> log.getDate().isEqual(selectedDate))
+     * .collect(Collectors.toCollection(FXCollections::observableArrayList));
+     *
+     * <p>} else if (selectedDate.isAfter(GAME_DATE) || selectedDate.isBefore(START_DATE)) {
+     * dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;"); showNoMatchAlert(
+     * "Invalid date or no match", "Only previous 7 days of log datas are viewable. Please select a
+     * date within 30/06/2007" + " and 27/06/2007."); } else { nameSearch.setStyle(null); }
+     */
     // Update the table with the filtered list
     tableView.setItems(filteredList);
   }
