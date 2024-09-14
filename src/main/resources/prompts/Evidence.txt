@@ -1,0 +1,12 @@
+Evaluate the following reasoning based on whether it incorporates or references any of the following pieces of evidence or similar ideas:
+
+- The manager not being in a meeting
+- The manager being passed over for a promotion
+- The manager considering joining a competitor’s company
+- The manager’s ID card being found in the server room
+- A deleted video of the manager stealing the item
+- The manager having access to the room where the item was stolen
+- The manager being in the room when the item was stolen
+
+Determine if the provided reasoning is valid. The reasoning must explicitly reference at least one of these pieces of evidence or closely related ideas and must provide justification beyond just saying that the manager did it. However, it does not need to be phrased in the exact same way.
+Provide only a yes or no answer based on the validity of the reasoning.

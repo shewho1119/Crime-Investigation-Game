@@ -1,6 +1,8 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import javafx.beans.binding.Bindings;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -12,6 +14,11 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
+import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
+import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.GuessTimeLimitManager;
@@ -133,19 +140,61 @@ public class MakingGuessController {
   @FXML
   public void onSubmitGuess() throws IOException {
     String selectedThief = "";
-    if (thiefDropDown.getItems().isEmpty() || evidenceTextField.getText().isEmpty()) {
-      return;
-    } else {
-      selectedThief = thiefDropDown.getValue();
+    try {
+      if (isReasoningValid()) {
+        if (thiefDropDown.getItems().isEmpty() || evidenceTextField.getText().isEmpty()) {
+          return;
+        } else {
+          selectedThief = thiefDropDown.getValue();
+        }
+        if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
+          GuessTimeLimitManager.stopTimer();
+          context.setState(context.getGameOverState());
+          App.setRoot("gameOverWin");
+        } else {
+          GuessTimeLimitManager.stopTimer();
+          context.setState(context.getGameOverState());
+          App.setRoot("gameOverLoss");
+        }
+      } else {
+        App.setRoot("gameOverLoss");
+      }
+    } catch (ApiProxyException | IOException e) {
+      e.printStackTrace();
     }
-    if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
-      GuessTimeLimitManager.stopTimer();
-      context.setState(context.getGameOverState());
-      App.setRoot("gameOverWin");
-    } else {
-      GuessTimeLimitManager.stopTimer();
-      context.setState(context.getGameOverState());
-      App.setRoot("gameOverLoss");
+  }
+
+  private boolean isReasoningValid() throws ApiProxyException {
+    try {
+      String evidencePrompt =
+          new String(Files.readAllBytes(Paths.get("src/main/resources/prompts/Evidence.txt")));
+
+      String fullPrompt =
+          evidencePrompt + "\nUser Reasoning:\n" + evidenceTextField.getText() + "\n";
+
+      ChatCompletionRequest request =
+          new ChatCompletionRequest(ApiProxyConfig.readConfig())
+              .setN(1)
+              .setTemperature(0.2)
+              .setTopP(0.5)
+              .setMaxTokens(150)
+              .addMessage(
+                  new ChatMessage(
+                      "system",
+                      "You are an expert at evaluating reasoning based on clues and evidence."
+                          + " Provide only a yes or no answer based on whether the reasoning is"
+                          + " valid."));
+
+      request.addMessage(new ChatMessage("user", fullPrompt));
+
+      ChatCompletionResult result = request.execute();
+      String response =
+          result.getChoices().iterator().next().getChatMessage().getContent().trim().toLowerCase();
+
+      return response.equals("yes");
+    } catch (IOException | ApiProxyException e) {
+      e.printStackTrace();
+      return false;
     }
   }
 }
