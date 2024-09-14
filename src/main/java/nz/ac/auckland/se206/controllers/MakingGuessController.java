@@ -1,14 +1,26 @@
 package nz.ac.auckland.se206.controllers;
 
+import java.io.BufferedReader;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
+import javafx.concurrent.Task;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -16,6 +28,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
 import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
@@ -42,6 +55,13 @@ public class MakingGuessController {
   @FXML private TextArea chatLog;
   @FXML private ImageView btnCloseChat;
   @FXML private Button btnSubmitGuess;
+  @FXML private ProgressIndicator loadingWheel;
+  @FXML private Label loadingText;
+  @FXML private Rectangle loadingBackground;
+
+  private List<String> loadingMessages = new ArrayList<>();
+  private Timeline textCycleTimeline;
+  private Random random = new Random();
 
   public static MakingGuessController getInstance() {
     return instance;
@@ -84,6 +104,12 @@ public class MakingGuessController {
         };
 
     evidenceTextField.setOnKeyPressed(enterKeyHandler);
+
+    try {
+      loadMessagesFromFile();
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
   }
 
   /**
@@ -161,20 +187,48 @@ public class MakingGuessController {
     } else {
       selectedThief = thiefDropDown.getValue();
     }
+
     if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
-      try {
-        if (isReasoningValid()) {
-          GuessTimeLimitManager.stopTimer();
-          context.setState(context.getGameOverState());
-          App.setRoot("gameOverWin");
-        } else {
-          GuessTimeLimitManager.stopTimer();
-          context.setState(context.getGameOverState());
-          App.setRoot("gameOverLoss");
-        }
-      } catch (ApiProxyException | IOException e) {
-        e.printStackTrace();
-      }
+      startLoadingAnimation();
+
+      Task<Void> task =
+          new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+              try {
+                boolean reasoningValid = isReasoningValid();
+
+                Platform.runLater(
+                    () -> {
+                      stopLoadingAnimation();
+                      GuessTimeLimitManager.stopTimer();
+                      if (reasoningValid) {
+                        context.setState(context.getGameOverState());
+                        try {
+                          App.setRoot("gameOverWin");
+                        } catch (IOException e) {
+                          e.printStackTrace();
+                        }
+                      } else {
+                        context.setState(context.getGameOverState());
+                        try {
+                          App.setRoot("gameOverLoss");
+                        } catch (IOException e) {
+                          e.printStackTrace();
+                        }
+                      }
+                    });
+              } catch (ApiProxyException e) {
+                e.printStackTrace();
+              }
+              return null;
+            }
+          };
+
+      thiefDropDown.setDisable(true);
+      evidenceTextField.setDisable(true);
+
+      new Thread(task).start();
     } else {
       GuessTimeLimitManager.stopTimer();
       context.setState(context.getGameOverState());
@@ -214,5 +268,51 @@ public class MakingGuessController {
       e.printStackTrace();
       return false;
     }
+  }
+
+  private void loadMessagesFromFile() throws IOException {
+    InputStream inputStream = getClass().getResourceAsStream("/prompts/LoadingTexts.txt");
+
+    if (inputStream == null) {
+      throw new FileNotFoundException("File not found: prompts/LoadingTexts.txt");
+    }
+
+    BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
+    String line;
+    while ((line = reader.readLine()) != null) {
+      loadingMessages.add(line);
+    }
+    reader.close();
+  }
+
+  public void startLoadingAnimation() {
+    btnCloseChat.setVisible(false);
+    chatLog.setVisible(false);
+    loadingWheel.setVisible(true);
+    loadingText.setVisible(true);
+    loadingBackground.setVisible(true);
+
+    textCycleTimeline =
+        new Timeline(
+            new KeyFrame(
+                Duration.seconds(0),
+                event -> {
+                  if (!loadingMessages.isEmpty()) {
+                    int randomIndex = random.nextInt(loadingMessages.size());
+                    loadingText.setText(loadingMessages.get(randomIndex));
+                  }
+                }),
+            new KeyFrame(Duration.seconds(2)));
+    textCycleTimeline.setCycleCount(Timeline.INDEFINITE);
+    textCycleTimeline.play();
+  }
+
+  private void stopLoadingAnimation() {
+    if (textCycleTimeline != null) {
+      textCycleTimeline.stop();
+    }
+    loadingWheel.setVisible(false);
+    loadingText.setVisible(false);
+    loadingBackground.setVisible(false);
   }
 }

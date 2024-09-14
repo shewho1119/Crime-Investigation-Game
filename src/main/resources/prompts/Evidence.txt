@@ -11,4 +11,4 @@ Check the reasoning that I am going to provide below about why the manager was t
 - The manager wanted to leave the company
 - The manager wanted to join a competing company
 
-Provide only a yes or no answer based on if any of the following reasons are similar to any of the reasons given above:
+Do not say yes if the reasons below are not related to the reasons above. Provide only a yes or no answer based on if any of the following reasons are similar to any of the reasons given above:
