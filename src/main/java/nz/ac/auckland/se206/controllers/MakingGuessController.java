@@ -140,14 +140,14 @@ public class MakingGuessController {
   @FXML
   public void onSubmitGuess() throws IOException {
     String selectedThief = "";
-    try {
-      if (isReasoningValid()) {
-        if (thiefDropDown.getItems().isEmpty() || evidenceTextField.getText().isEmpty()) {
-          return;
-        } else {
-          selectedThief = thiefDropDown.getValue();
-        }
-        if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
+    if (thiefDropDown.getItems().isEmpty() || evidenceTextField.getText().isEmpty()) {
+      return;
+    } else {
+      selectedThief = thiefDropDown.getValue();
+    }
+    if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
+      try {
+        if (isReasoningValid()) {
           GuessTimeLimitManager.stopTimer();
           context.setState(context.getGameOverState());
           App.setRoot("gameOverWin");
@@ -156,11 +156,13 @@ public class MakingGuessController {
           context.setState(context.getGameOverState());
           App.setRoot("gameOverLoss");
         }
-      } else {
-        App.setRoot("gameOverLoss");
+      } catch (ApiProxyException | IOException e) {
+        e.printStackTrace();
       }
-    } catch (ApiProxyException | IOException e) {
-      e.printStackTrace();
+    } else {
+      GuessTimeLimitManager.stopTimer();
+      context.setState(context.getGameOverState());
+      App.setRoot("gameOverLoss");
     }
   }
 
@@ -190,7 +192,7 @@ public class MakingGuessController {
       ChatCompletionResult result = request.execute();
       String response =
           result.getChoices().iterator().next().getChatMessage().getContent().trim().toLowerCase();
-
+      System.out.println(response);
       return response.equals("yes");
     } catch (IOException | ApiProxyException e) {
       e.printStackTrace();
