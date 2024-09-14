@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
 import javafx.collections.FXCollections;
@@ -176,7 +178,6 @@ public class AccessController {
           "System Monitoring",
           "Network Maintenance",
           "Power System Checks",
-          "Cleaning Routine",
           "Inventory Management",
           "Cabling Management",
           "Rack Management",
@@ -184,6 +185,9 @@ public class AccessController {
           "Incident Response");
 
   private Random random = new Random();
+
+  // Map to store name-to-department mapping
+  private Map<String, String> nameDepartmentMap = new HashMap<>();
 
   @FXML
   public void initialize() {
@@ -207,7 +211,16 @@ public class AccessController {
   private void generateRandomLogs(int count) {
     for (int i = 0; i < count; i++) {
       String randomName = names.get(random.nextInt(names.size()));
-      String randomDepartment = departments.get(random.nextInt(departments.size()));
+
+      // String randomDepartment = departments.get(random.nextInt(departments.size()));
+      // Check if the person already has a department assigned
+      String randomDepartment =
+          nameDepartmentMap.computeIfAbsent(
+              randomName,
+              key -> {
+                return departments.get(random.nextInt(departments.size()));
+              });
+
       String randomAction = actions.get(random.nextInt(actions.size()));
 
       // Generate multiple logs for each person
