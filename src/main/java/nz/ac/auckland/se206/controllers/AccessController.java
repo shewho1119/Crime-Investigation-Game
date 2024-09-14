@@ -201,6 +201,9 @@ public class AccessController {
     departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
     actionColumn.setCellValueFactory(new PropertyValueFactory<>("action"));
 
+    // Set the prompt text
+    dateFilter.setPromptText("Filter By Date");
+
     // Add event listener for the Enter key in the nameSearch TextField
     nameSearch.setOnKeyPressed(
         event -> {
@@ -264,7 +267,7 @@ public class AccessController {
       // If the name filter results in an empty list, show no matching alert
       if (filteredList.isEmpty()) {
         nameSearch.setStyle("-fx-border-color: red; -fx-border-width: 2;");
-        showNoMatchAlert();
+        showNoMatchAlert("No Matching Name", "No matching name found. Please try again.");
         return; // No need to apply date filter if no matching name is found
       } else {
         nameSearch.setStyle(null);
@@ -280,13 +283,14 @@ public class AccessController {
               .filter(log -> log.getDate().isEqual(selectedDate))
               .collect(Collectors.toCollection(FXCollections::observableArrayList));
 
-      // If the date filter results in an empty list, show no matching alert
-      if (filteredList.isEmpty()) {
-        errorDialogPane.setVisible(true);
-        errorDialogPane.setContentText("No logs found for the selected date.");
-      } else {
-        errorDialogPane.setVisible(false);
-      }
+    } else if (selectedDate.isAfter(GAME_DATE) || selectedDate.isBefore(START_DATE)) {
+      dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+      showNoMatchAlert(
+          "Invalid date or no match",
+          "Only previous 7 days of log datas are viewable. Please select a date within 30/06/2007"
+              + " and 27/06/2007.");
+    } else {
+      nameSearch.setStyle(null);
     }
 
     // Update the table with the filtered list
@@ -306,11 +310,11 @@ public class AccessController {
   }
 
   // Method to show a pop-up alert when no matching name is found
-  private void showNoMatchAlert() {
+  private void showNoMatchAlert(String title, String content) {
     Alert alert = new Alert(AlertType.INFORMATION);
-    alert.setTitle("No Matching Name");
+    alert.setTitle(title);
     alert.setHeaderText(null);
-    alert.setContentText("No matching name found. Please try again.");
+    alert.setContentText(content);
     alert.showAndWait();
   }
 
