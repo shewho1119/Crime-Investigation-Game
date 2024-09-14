@@ -48,8 +48,8 @@ public class AccessController {
   private ObservableList<AccessLog> accessLogList;
 
   // Predefined date for the game (26th December 2024)
-  private static final LocalDate GAME_DATE = LocalDate.of(2024, 12, 26);
-  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 19th December 2024
+  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 30);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 23th June 2007
 
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
@@ -224,28 +224,63 @@ public class AccessController {
     }
   }
 
-  // Search by name (existing method)
-  @FXML
-  private void handleSearch() {
+  // Method to filter logs based on both name and date
+  private void filterLogs() {
     String searchName = nameSearch.getText().trim().toLowerCase();
-    if (searchName.isEmpty()) {
-      tableView.setItems(accessLogList);
-      nameSearch.setStyle(null);
-    } else {
-      ObservableList<AccessLog> filteredList =
-          accessLogList.stream()
+    LocalDate selectedDate = dateFilter.getValue();
+
+    // Start with the full list of logs
+    ObservableList<AccessLog> filteredList = FXCollections.observableArrayList(accessLogList);
+
+    // Apply name filter if a name is provided
+    if (!searchName.isEmpty()) {
+      filteredList =
+          filteredList.stream()
               .filter(log -> log.getUser().toLowerCase().contains(searchName))
               .collect(Collectors.toCollection(FXCollections::observableArrayList));
 
+      // If the name filter results in an empty list, show no matching alert
       if (filteredList.isEmpty()) {
-        // Show an alert when no matching name is found
         nameSearch.setStyle("-fx-border-color: red; -fx-border-width: 2;");
         showNoMatchAlert();
+        return; // No need to apply date filter if no matching name is found
       } else {
         nameSearch.setStyle(null);
-        tableView.setItems(filteredList);
       }
     }
+
+    // Apply date filter if a date is selected
+    if (selectedDate != null
+        && !selectedDate.isAfter(GAME_DATE)
+        && !selectedDate.isBefore(START_DATE)) {
+      filteredList =
+          filteredList.stream()
+              .filter(log -> log.getDate().isEqual(selectedDate))
+              .collect(Collectors.toCollection(FXCollections::observableArrayList));
+
+      // If the date filter results in an empty list, show no matching alert
+      if (filteredList.isEmpty()) {
+        errorDialogPane.setVisible(true);
+        errorDialogPane.setContentText("No logs found for the selected date.");
+      } else {
+        errorDialogPane.setVisible(false);
+      }
+    }
+
+    // Update the table with the filtered list
+    tableView.setItems(filteredList);
+  }
+
+  // Existing method for searching by name, now calling the combined filter method
+  @FXML
+  private void handleSearch() {
+    filterLogs();
+  }
+
+  // Existing method for filtering by date, now calling the combined filter method
+  @FXML
+  private void handleFilter() {
+    filterLogs();
   }
 
   // Method to show a pop-up alert when no matching name is found
@@ -255,25 +290,6 @@ public class AccessController {
     alert.setHeaderText(null);
     alert.setContentText("No matching name found. Please try again.");
     alert.showAndWait();
-  }
-
-  // Filter by date (existing method)
-  @FXML
-  private void handleFilter() {
-    errorDialogPane.setVisible(false);
-    LocalDate selectedDate = dateFilter.getValue();
-    if (selectedDate != null
-        && !selectedDate.isAfter(GAME_DATE)
-        && !selectedDate.isBefore(START_DATE)) {
-      ObservableList<AccessLog> filteredList =
-          accessLogList.stream()
-              .filter(log -> log.getDate().isEqual(selectedDate))
-              .collect(Collectors.toCollection(FXCollections::observableArrayList));
-      tableView.setItems(filteredList);
-    } else {
-      errorDialogPane.setVisible(true);
-      errorDialogPane.setContentText("No matching name found. Please try again.");
-    }
   }
 
   /**
