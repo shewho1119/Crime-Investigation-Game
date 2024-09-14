@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import javafx.beans.binding.Bindings;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
@@ -11,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -68,6 +70,20 @@ public class MakingGuessController {
                         || evidenceTextField.getText().trim().isEmpty(),
                 thiefDropDown.valueProperty(),
                 evidenceTextField.textProperty()));
+    EventHandler<KeyEvent> enterKeyHandler =
+        event -> {
+          if (event.getCode() == KeyCode.ENTER) {
+            if (!btnSubmitGuess.isDisabled()) {
+              try {
+                onSubmitGuess();
+              } catch (IOException e) {
+                e.printStackTrace();
+              }
+            }
+          }
+        };
+
+    evidenceTextField.setOnKeyPressed(enterKeyHandler);
   }
 
   /**
