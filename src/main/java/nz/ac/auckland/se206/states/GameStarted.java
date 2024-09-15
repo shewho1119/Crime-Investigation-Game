@@ -5,9 +5,11 @@ import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
@@ -19,7 +21,9 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class GameStarted implements GameState {
 
   private final GameStateContext context;
-  private Boolean interactedPerson = false;
+  private Boolean interactedManager = false;
+  private Boolean interactedNewEmployee = false;
+  private Boolean interactedCleaner = false;
   private Boolean interactedObject = false;
   private MediaPlayer mediaPlayer;
 
@@ -48,12 +52,15 @@ public class GameStarted implements GameState {
         App.setRoot("map");
         return;
       case "rectComputer":
+        interactedObject = true;
         App.setRoot("computer");
         return;
       case "rectAccess":
+        interactedObject = true;
         App.setRoot("access");
         return;
       case "rectServer":
+        interactedObject = true;
         App.setRoot("server");
         return;
     }
@@ -68,20 +75,31 @@ public class GameStarted implements GameState {
    */
   @Override
   public void handleGuessClick() throws IOException {
-    if (!interactedPerson && !interactedObject) {
-      playMedia("src\\main\\resources\\sounds\\interactBoth.mp3");
-      return;
-    } else if (!interactedPerson) {
-      playMedia("src\\main\\resources\\sounds\\interactPerson.mp3");
-      return;
-    } else if (!interactedObject) {
-      playMedia("src\\main\\resources\\sounds\\interactObject.mp3");
-      return;
-    } else {
+    if (interactedCleaner && interactedManager && interactedNewEmployee && interactedObject) {
       TimeManager.stopTimer();
       App.setRoot("makingGuess");
       context.setState(context.getGuessingState());
       playMedia("src\\main\\resources\\sounds\\makeGuess.mp3");
+    }
+  }
+
+  @Override
+  public void interactWithPerson(MouseEvent event) throws ApiProxyException, IOException {
+    String buttonId = ((Button) event.getSource()).getId();
+
+    switch (buttonId) {
+      case "btnManager":
+        interactedManager = true;
+        App.openChat(event, "Manager");
+        break;
+      case "btnCleaner":
+        interactedCleaner = true;
+        App.openChat(event, "Cleaner");
+        break;
+      case "btnRival":
+        interactedNewEmployee = true;
+        App.openChat(event, "Rival");
+        break;
     }
   }
 

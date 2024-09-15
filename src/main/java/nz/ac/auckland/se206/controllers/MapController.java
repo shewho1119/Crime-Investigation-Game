@@ -39,7 +39,7 @@ public class MapController {
   public void initialize() {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
-      TimeManager.startTimer(1, context); // Start the timer if it's not already running
+      TimeManager.startTimer(300, context); // Start the timer if it's not already running
     }
     TimeManager.setLabel(timerLabel1);
   }
@@ -81,18 +81,6 @@ public class MapController {
 
   @FXML
   private void onPerson(MouseEvent event) throws ApiProxyException, IOException {
-    String buttonId = ((Button) event.getSource()).getId();
-
-    switch (buttonId) {
-      case "btnManager":
-        App.openChat(event, "Manager");
-        break;
-      case "btnCleaner":
-        App.openChat(event, "Cleaner");
-        break;
-      case "btnRival":
-        App.openChat(event, "Rival");
-        break;
-    }
+    context.interactWithPerson(event);
   }
 }

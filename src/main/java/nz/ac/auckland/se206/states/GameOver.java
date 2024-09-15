@@ -60,6 +60,9 @@ public class GameOver implements GameState {
   @Override
   public void handleGuessClick() throws IOException {}
 
+  @Override
+  public void interactWithPerson(MouseEvent event) {}
+
   @FXML
   public void handleMouseEntered(MouseEvent event) {}
 
