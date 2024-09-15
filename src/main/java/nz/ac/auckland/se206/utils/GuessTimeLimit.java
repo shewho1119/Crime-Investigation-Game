@@ -61,7 +61,7 @@ public class GuessTimeLimit {
   private void onTimerFinished() {
     MakingGuessController controller = MakingGuessController.getInstance();
     if (controller != null) {
-      String textFieldValue = controller.evidenceTextField.getText().trim();
+      String textFieldValue = controller.evidenceTextArea.getText().trim();
       String selectedThief = controller.thiefDropDown.getValue();
 
       if (textFieldValue.isEmpty() || selectedThief == null) {

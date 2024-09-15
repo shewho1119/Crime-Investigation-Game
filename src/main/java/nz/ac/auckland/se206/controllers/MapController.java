@@ -31,6 +31,10 @@ public class MapController {
   @FXML private ImageView mapImage;
   @FXML private Label timerLabel1;
 
+  public static void setIsFirstTimeInit(boolean isFirstTime) {
+    isFirstTimeInit = isFirstTime;
+  }
+
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
    * required setup when the menu is first displayed.

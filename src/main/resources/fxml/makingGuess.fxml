@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressIndicator?>
 <?import javafx.scene.control.TextArea?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
@@ -36,11 +34,6 @@
          </font>
       </Label>
       <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="255.0" />
-      <TextField fx:id="evidenceTextField" alignment="TOP_LEFT" layoutX="304.0" layoutY="517.0" prefHeight="62.0" prefWidth="386.0" promptText="What is your evidence?">
-         <opaqueInsets>
-            <Insets />
-         </opaqueInsets>
-      </TextField>
       <Button fx:id="btnSubmitGuess" disable="true" layoutX="701.0" layoutY="517.0" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="66.0" text="Submit">
          <font>
             <Font name="System Bold" size="14.0" />
@@ -54,7 +47,7 @@
       <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="156.0" layoutY="78.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="147.0" />
       <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="326.0" layoutY="98.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="186.0" />
       <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="525.0" layoutY="102.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
-      <TextArea fx:id="chatLog" layoutX="10.0" layoutY="365.0" prefHeight="112.0" prefWidth="769.0" visible="false" />
+      <TextArea fx:id="chatLog" editable="false" layoutX="10.0" layoutY="365.0" prefHeight="112.0" prefWidth="769.0" visible="false" wrapText="true" />
       <Label alignment="CENTER" layoutX="180.0" layoutY="483.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
          <font>
             <Font name="System Italic" size="14.0" />
@@ -71,5 +64,6 @@
          <font>
             <Font name="System Bold Italic" size="24.0" />
          </font></Label>
+      <TextArea fx:id="evidenceTextArea" layoutX="304.0" layoutY="517.0" prefHeight="62.0" prefWidth="386.0" promptText="What is your evidence?" wrapText="true" />
    </children>
 </Pane>

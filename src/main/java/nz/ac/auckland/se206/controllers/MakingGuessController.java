@@ -22,7 +22,6 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.TextArea;
-import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -50,7 +49,7 @@ public class MakingGuessController {
   private static MakingGuessController instance;
 
   @FXML public ChoiceBox<String> thiefDropDown;
-  @FXML public TextField evidenceTextField;
+  @FXML public TextArea evidenceTextArea;
   @FXML private Label guessTimerLabel;
   @FXML private TextArea chatLog;
   @FXML private ImageView btnCloseChat;
@@ -86,10 +85,9 @@ public class MakingGuessController {
         .bind(
             Bindings.createBooleanBinding(
                 () ->
-                    thiefDropDown.getValue() == null
-                        || evidenceTextField.getText().trim().isEmpty(),
+                    thiefDropDown.getValue() == null || evidenceTextArea.getText().trim().isEmpty(),
                 thiefDropDown.valueProperty(),
-                evidenceTextField.textProperty()));
+                evidenceTextArea.textProperty()));
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
@@ -103,7 +101,7 @@ public class MakingGuessController {
           }
         };
 
-    evidenceTextField.setOnKeyPressed(enterKeyHandler);
+    evidenceTextArea.setOnKeyPressed(enterKeyHandler);
 
     try {
       loadMessagesFromFile();
@@ -182,7 +180,7 @@ public class MakingGuessController {
   @FXML
   public void onSubmitGuess() throws IOException {
     String selectedThief = "";
-    if (thiefDropDown.getItems().isEmpty() || evidenceTextField.getText().isEmpty()) {
+    if (thiefDropDown.getItems().isEmpty() || evidenceTextArea.getText().isEmpty()) {
       return;
     } else {
       selectedThief = thiefDropDown.getValue();
@@ -196,13 +194,17 @@ public class MakingGuessController {
             @Override
             protected Void call() throws Exception {
               try {
-                boolean reasoningValid = isReasoningValid();
+                String reasoningValid = isReasoningValid();
+                GameOverController.setText(reasoningValid);
+
+                String[] split = reasoningValid.trim().split(" ");
+                boolean validityBool = split[0].contains("yes");
 
                 Platform.runLater(
                     () -> {
                       stopLoadingAnimation();
                       GuessTimeLimitManager.stopTimer();
-                      if (reasoningValid) {
+                      if (validityBool) {
                         context.setState(context.getGameOverState());
                         try {
                           App.setRoot("gameOverWin");
@@ -226,7 +228,7 @@ public class MakingGuessController {
           };
 
       thiefDropDown.setDisable(true);
-      evidenceTextField.setDisable(true);
+      evidenceTextArea.setDisable(true);
 
       new Thread(task).start();
     } else {
@@ -236,13 +238,13 @@ public class MakingGuessController {
     }
   }
 
-  private boolean isReasoningValid() throws ApiProxyException {
+  private String isReasoningValid() throws ApiProxyException {
     try {
       String evidencePrompt =
           new String(Files.readAllBytes(Paths.get("src/main/resources/prompts/Evidence.txt")));
 
       String fullPrompt =
-          evidencePrompt + "\nUser Reasoning:\n" + evidenceTextField.getText() + "\n";
+          evidencePrompt + "\nUser Reasoning:\n" + evidenceTextArea.getText() + "\n";
 
       ChatCompletionRequest request =
           new ChatCompletionRequest(ApiProxyConfig.readConfig())
@@ -253,20 +255,17 @@ public class MakingGuessController {
               .addMessage(
                   new ChatMessage(
                       "system",
-                      "You are an expert at evaluating reasoning based on clues and evidence."
-                          + " Provide only a yes or no answer based on whether the reasoning is"
-                          + " valid."));
+                      "You are an expert at evaluating reasoning based on clues and evidence."));
 
       request.addMessage(new ChatMessage("user", fullPrompt));
 
       ChatCompletionResult result = request.execute();
       String response =
           result.getChoices().iterator().next().getChatMessage().getContent().trim().toLowerCase();
-      System.out.println(response);
-      return response.equals("yes");
+      return response;
     } catch (IOException | ApiProxyException e) {
       e.printStackTrace();
-      return false;
+      return null;
     }
   }
 

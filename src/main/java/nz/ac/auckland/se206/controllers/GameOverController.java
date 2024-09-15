@@ -5,6 +5,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -21,13 +22,18 @@ public class GameOverController {
 
   private static GameStateContext context = new GameStateContext();
 
+  @FXML private Label lblReason;
+
   @FXML private Button btnExit;
   @FXML private Button btnPlayAgain;
+
+  private static String reasonText;
 
   /** Initializes the game over view for both win or loss. */
   @FXML
   public void initialize() {
     context.setState(context.getGameOverState());
+    lblReason.setText(reasonText);
   }
 
   /**
@@ -70,15 +76,20 @@ public class GameOverController {
     TimeManager.stopTimer();
     GuessTimeLimitManager.stopTimer();
 
+    reasonText = "";
+    lblReason.setText("");
     // Reset chat histories
     ChatController.clearChatHistory();
     // Reset make a guess requirements
     context.resetInteractions();
     // Fix the timer
-
-    TimeManager.startTimer(300, context);
+    MapController.setIsFirstTimeInit(true);
 
     App.setRoot("map");
+  }
+
+  public static void setText(String text) {
+    reasonText = text;
   }
 
   /**
