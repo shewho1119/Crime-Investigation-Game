@@ -28,6 +28,8 @@ public interface GameState {
 
   void interactWithPerson(MouseEvent event) throws ApiProxyException, IOException;
 
+  void resetInteractions();
+
   void handleMouseEntered(MouseEvent event);
 
   void handleMouseExited(MouseEvent event);

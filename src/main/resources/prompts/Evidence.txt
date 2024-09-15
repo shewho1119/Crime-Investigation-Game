@@ -5,6 +5,7 @@ Check the reasoning that I am going to provide below about why the manager was t
 - The manager was in the security room
 - The manager deleted the security footage
 - The manager's ID was found in the Server room
+- The manager left his ID at the crime scene
 - The manager accessed the Server room
 - The manager didn't get/was passed over for a promotion
 - The manager had access

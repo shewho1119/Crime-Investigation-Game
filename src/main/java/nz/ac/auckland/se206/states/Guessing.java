@@ -76,6 +76,9 @@ public class Guessing implements GameState {
   @Override
   public void interactWithPerson(MouseEvent event) {}
 
+  @Override
+  public void resetInteractions() {}
+
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     Node node = (Node) event.getSource();

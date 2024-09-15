@@ -103,6 +103,14 @@ public class GameStarted implements GameState {
     }
   }
 
+  @Override
+  public void resetInteractions() {
+    interactedManager = false;
+    interactedNewEmployee = false;
+    interactedCleaner = false;
+    interactedObject = false;
+  }
+
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     Node node = (Node) event.getSource();

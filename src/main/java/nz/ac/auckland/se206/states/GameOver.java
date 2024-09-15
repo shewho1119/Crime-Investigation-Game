@@ -63,6 +63,9 @@ public class GameOver implements GameState {
   @Override
   public void interactWithPerson(MouseEvent event) {}
 
+  @Override
+  public void resetInteractions() {}
+
   @FXML
   public void handleMouseEntered(MouseEvent event) {}
 

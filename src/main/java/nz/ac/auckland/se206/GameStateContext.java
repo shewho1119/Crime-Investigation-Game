@@ -133,6 +133,10 @@ public class GameStateContext {
     gameState.interactWithPerson(event);
   }
 
+  public void resetInteractions() {
+    gameState.resetInteractions();
+  }
+
   public void handleMouseEntered(MouseEvent event) {
     gameState.handleMouseEntered(event);
   }
