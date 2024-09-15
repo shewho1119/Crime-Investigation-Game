@@ -6,6 +6,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
@@ -21,19 +22,25 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class GameOverController {
 
   private static GameStateContext context = new GameStateContext();
+  private static String reasonText;
+  private static boolean correctSuspect;
 
-  @FXML private Label lblReason;
-
+  @FXML private TextArea txtAreaReason;
   @FXML private Button btnExit;
   @FXML private Button btnPlayAgain;
-
-  private static String reasonText;
+  @FXML private Label txtWrongSuspect;
+  @FXML private Label txtCorrectSuspect;
 
   /** Initializes the game over view for both win or loss. */
   @FXML
   public void initialize() {
     context.setState(context.getGameOverState());
-    lblReason.setText(reasonText);
+    txtAreaReason.setText(reasonText);
+    if (correctSuspect) {
+      txtCorrectSuspect.setVisible(true);
+    } else {
+      txtWrongSuspect.setVisible(true);
+    }
   }
 
   /**
@@ -77,7 +84,7 @@ public class GameOverController {
     GuessTimeLimitManager.stopTimer();
 
     reasonText = "";
-    lblReason.setText("");
+    txtAreaReason.setText("");
     // Reset chat histories
     ChatController.clearChatHistory();
     // Reset make a guess requirements
@@ -90,6 +97,10 @@ public class GameOverController {
 
   public static void setText(String text) {
     reasonText = text;
+  }
+
+  public static void setCorrectSuspect(boolean correct) {
+    correctSuspect = correct;
   }
 
   /**

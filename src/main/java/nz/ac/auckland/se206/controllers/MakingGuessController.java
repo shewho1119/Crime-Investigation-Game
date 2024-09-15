@@ -186,9 +186,9 @@ public class MakingGuessController {
       selectedThief = thiefDropDown.getValue();
     }
 
-    if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
-      startLoadingAnimation();
+    startLoadingAnimation();
 
+    if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
       Task<Void> task =
           new Task<Void>() {
             @Override
@@ -198,7 +198,7 @@ public class MakingGuessController {
                 GameOverController.setText(reasoningValid);
 
                 String[] split = reasoningValid.trim().split(" ");
-                boolean validityBool = split[0].contains("yes");
+                boolean validityBool = split[0].toLowerCase().contains("yes");
 
                 Platform.runLater(
                     () -> {
@@ -207,6 +207,7 @@ public class MakingGuessController {
                       if (validityBool) {
                         context.setState(context.getGameOverState());
                         try {
+                          GameOverController.setCorrectSuspect(true);
                           App.setRoot("gameOverWin");
                         } catch (IOException e) {
                           e.printStackTrace();
@@ -214,6 +215,7 @@ public class MakingGuessController {
                       } else {
                         context.setState(context.getGameOverState());
                         try {
+                          GameOverController.setCorrectSuspect(true);
                           App.setRoot("gameOverLoss");
                         } catch (IOException e) {
                           e.printStackTrace();
@@ -232,9 +234,37 @@ public class MakingGuessController {
 
       new Thread(task).start();
     } else {
-      GuessTimeLimitManager.stopTimer();
-      context.setState(context.getGameOverState());
-      App.setRoot("gameOverLoss");
+      Task<Void> task =
+          new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+              try {
+                String wrongSuspectReason = getReasonForWrongSuspect();
+                GameOverController.setText(wrongSuspectReason);
+
+                Platform.runLater(
+                    () -> {
+                      stopLoadingAnimation();
+                      GameOverController.setCorrectSuspect(false);
+                      GuessTimeLimitManager.stopTimer();
+                      context.setState(context.getGameOverState());
+                      try {
+                        App.setRoot("gameOverLoss");
+                      } catch (IOException e) {
+                        e.printStackTrace();
+                      }
+                    });
+              } catch (ApiProxyException e) {
+                e.printStackTrace();
+              }
+              return null;
+            }
+          };
+
+      thiefDropDown.setDisable(true);
+      evidenceTextArea.setDisable(true);
+
+      new Thread(task).start();
     }
   }
 
@@ -260,8 +290,43 @@ public class MakingGuessController {
       request.addMessage(new ChatMessage("user", fullPrompt));
 
       ChatCompletionResult result = request.execute();
-      String response =
-          result.getChoices().iterator().next().getChatMessage().getContent().trim().toLowerCase();
+      String response = result.getChoices().iterator().next().getChatMessage().getContent().trim();
+      return response;
+    } catch (IOException | ApiProxyException e) {
+      e.printStackTrace();
+      return null;
+    }
+  }
+
+  private String getReasonForWrongSuspect() throws ApiProxyException {
+    try {
+      String wrongSuspectPrompt =
+          new String(Files.readAllBytes(Paths.get("src/main/resources/prompts/WrongSuspect.txt")));
+
+      String fullPrompt =
+          wrongSuspectPrompt
+              + "\nUser Guess:\n"
+              + thiefDropDown.getValue()
+              + "\n"
+              + "\nUser Reasoning:\n"
+              + evidenceTextArea.getText()
+              + "\n";
+
+      ChatCompletionRequest request =
+          new ChatCompletionRequest(ApiProxyConfig.readConfig())
+              .setN(1)
+              .setTemperature(0.2)
+              .setTopP(0.5)
+              .setMaxTokens(150)
+              .addMessage(
+                  new ChatMessage(
+                      "system",
+                      "You are an expert at evaluating reasoning based on clues and evidence."));
+
+      request.addMessage(new ChatMessage("user", fullPrompt));
+
+      ChatCompletionResult result = request.execute();
+      String response = result.getChoices().iterator().next().getChatMessage().getContent().trim();
       return response;
     } catch (IOException | ApiProxyException e) {
       e.printStackTrace();
