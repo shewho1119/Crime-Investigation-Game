@@ -8,7 +8,6 @@ import javafx.application.Platform;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
-import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.controllers.MakingGuessController;
 
@@ -61,26 +60,10 @@ public class GuessTimeLimit {
   private void onTimerFinished() {
     MakingGuessController controller = MakingGuessController.getInstance();
     if (controller != null) {
-      String textFieldValue = controller.evidenceTextArea.getText().trim();
-      String selectedThief = controller.thiefDropDown.getValue();
-
-      if (textFieldValue.isEmpty() || selectedThief == null) {
-        Platform.runLater(
-            () -> {
-              try {
-                App.setRoot("gameOverLoss");
-              } catch (IOException e) {
-                e.printStackTrace();
-              }
-              playMedia("src\\main\\resources\\sounds\\noGuessInTime.mp3");
-              context.setState(context.getGameOverState());
-            });
-      } else {
-        try {
-          controller.onSubmitGuess();
-        } catch (IOException e) {
-          e.printStackTrace();
-        }
+      try {
+        controller.onSubmitGuess();
+      } catch (IOException e) {
+        e.printStackTrace();
       }
     } else {
       System.err.println("Controller instance is null.");

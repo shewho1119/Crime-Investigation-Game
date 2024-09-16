@@ -72,7 +72,8 @@ public class MakingGuessController {
     instance = this;
     int timeRemaining = TimeManager.getTimeRemaining();
     context.setState(context.getGuessingState());
-    GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
+    // GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
+    GuessTimeLimitManager.startTimer(1, context); // TODO: Remove this line
     GuessTimeLimitManager.setLabel(guessTimerLabel);
     thiefDropDown
         .getItems()
@@ -180,9 +181,31 @@ public class MakingGuessController {
   @FXML
   public void onSubmitGuess() throws IOException {
     String selectedThief = "";
-    if (thiefDropDown.getItems().isEmpty() || evidenceTextArea.getText().isEmpty()) {
+    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+      GameOverController.setReasonGiven(false);
+      GameOverController.setSelectedSuspect(false);
+      App.setRoot("gameOverLoss");
       return;
+    } else if (thiefDropDown.getValue() == null) {
+      GameOverController.setSelectedSuspect(false);
+      GameOverController.setReasonGiven(true);
+      App.setRoot("gameOverLoss");
+      return;
+    } else if (evidenceTextArea.getText().isEmpty()) {
+      GameOverController.setReasonGiven(false);
+      GameOverController.setSelectedSuspect(true);
+      if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
+        GameOverController.setCorrectSuspect(true);
+        App.setRoot("gameOverLoss");
+        return;
+      } else {
+        GameOverController.setCorrectSuspect(false);
+        App.setRoot("gameOverLoss");
+        return;
+      }
     } else {
+      GameOverController.setReasonGiven(true);
+      GameOverController.setSelectedSuspect(true);
       selectedThief = thiefDropDown.getValue();
     }
 

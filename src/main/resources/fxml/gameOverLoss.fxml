@@ -8,6 +8,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <Pane fx:id="gameOverLoss" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #263440;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.GameOverController">
    <children>
@@ -31,8 +32,8 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="-20.0" startX="634.0" startY="43.49998474121094" stroke="WHITE" strokeWidth="4.0" />
-      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="36.0" startX="634.0" startY="43.49998474121094" stroke="WHITE" strokeWidth="4.0" />
+      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="-20.0" startX="634.0" startY="43.49998474121094" stroke="#e53935" strokeWidth="4.0" />
+      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="36.0" startX="634.0" startY="43.49998474121094" stroke="#e53935" strokeWidth="4.0" />
       <Label alignment="CENTER" layoutX="152.0" layoutY="102.0" prefHeight="40.0" prefWidth="487.0" text="Sunsang got the prototype and sold it as their own, making millions." textFill="WHITE">
          <font>
             <Font name="System Italic" size="16.0" />
@@ -48,10 +49,35 @@
             <Font name="System Italic" size="16.0" />
          </font>
       </Label>
+      <Label fx:id="noArrest" alignment="CENTER" contentDisplay="CENTER" layoutX="151.0" layoutY="86.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="25.0" prefWidth="487.0" text="You didn't arrest a suspect due to an incomplete guess." textFill="WHITE" visible="false">
+         <font>
+            <Font name="System Italic" size="16.0" />
+         </font>
+      </Label>
       <TextArea fx:id="txtAreaReason" editable="false" layoutX="38.0" layoutY="401.0" prefHeight="144.0" prefWidth="713.0" style="-fx-background-color: #263440; -fx-control-inner-background: #263440;" wrapText="true">
          <font>
             <Font size="15.0" />
          </font>
       </TextArea>
+      <Text fx:id="noInfo" fill="#e53935" layoutX="181.0" layoutY="468.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You didn't select a thief or give a reason. Consider playing again to give it another go." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Text>
+      <Text fx:id="noReasonCorrect" fill="#e53935" layoutX="181.0" layoutY="452.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You selected the right thief but didn't give a reason. Please try again and look for clues so you can justify your choice." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Text>
+      <Text fx:id="noReasonIncorrect" fill="#e53935" layoutX="181.0" layoutY="452.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You selected the wrong thief and didn't give a reason. Please try again and look for clues so you can find the right thief and justify your choice." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Text>
+      <Text fx:id="noSuspect" fill="#e53935" layoutX="181.0" layoutY="468.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You didn't select a thief. Consider playing again to give it another go." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Text>
    </children>
 </Pane>
