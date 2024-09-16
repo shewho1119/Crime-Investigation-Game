@@ -90,6 +90,10 @@ public class ChatController {
             }
           }
         });
+
+    String guessRequirementsString = context.checkGuessRequirements();
+    btnMakeGuess.setDisable(
+        guessRequirementsString.isEmpty() || guessRequirementsString.contains("false"));
   }
 
   /**

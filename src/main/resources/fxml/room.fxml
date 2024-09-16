@@ -34,7 +34,7 @@
             <Font name="System Bold" size="37.0" />
          </font>
       </Label>
-      <Button fx:id="btnGuess" layoutX="650.0" layoutY="455.0" mnemonicParsing="false" onAction="#handleGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Make a Guess">
+      <Button fx:id="btnGuess" disable="true" layoutX="650.0" layoutY="455.0" mnemonicParsing="false" onAction="#handleGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Make a Guess">
          <font>
             <Font name="System Bold" size="12.0" />
          </font></Button>

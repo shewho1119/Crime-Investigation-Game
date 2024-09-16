@@ -64,7 +64,6 @@ public class GameStarted implements GameState {
         App.setRoot("server");
         return;
     }
-    // App.openChat(event, context.getProfession(rectangleId));
   }
 
   /**
@@ -75,12 +74,10 @@ public class GameStarted implements GameState {
    */
   @Override
   public void handleGuessClick() throws IOException {
-    if (interactedCleaner && interactedManager && interactedNewEmployee && interactedObject) {
-      TimeManager.stopTimer();
-      App.setRoot("makingGuess");
-      context.setState(context.getGuessingState());
-      playMedia("src\\main\\resources\\sounds\\makeGuess.mp3");
-    }
+    TimeManager.stopTimer();
+    App.setRoot("makingGuess");
+    context.setState(context.getGuessingState());
+    playMedia("src\\main\\resources\\sounds\\makeGuess.mp3");
   }
 
   @Override
@@ -109,6 +106,17 @@ public class GameStarted implements GameState {
     interactedNewEmployee = false;
     interactedCleaner = false;
     interactedObject = false;
+  }
+
+  @Override
+  public String checkGuessRequirements() {
+    return (interactedManager.toString()
+        + " "
+        + interactedNewEmployee.toString()
+        + " "
+        + interactedCleaner.toString()
+        + ""
+        + interactedObject.toString());
   }
 
   @FXML

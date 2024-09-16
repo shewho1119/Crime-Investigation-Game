@@ -10,6 +10,8 @@ import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
  */
 public interface GameState {
 
+  String checkGuessRequirements();
+
   /**
    * Handles the event when a rectangle is clicked.
    *

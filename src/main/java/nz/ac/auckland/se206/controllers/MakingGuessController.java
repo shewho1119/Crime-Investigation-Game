@@ -75,12 +75,14 @@ public class MakingGuessController {
     context.setState(context.getGuessingState());
     GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
     GuessTimeLimitManager.setLabel(guessTimerLabel);
+
     thiefDropDown
         .getItems()
         .addAll(
             "Timothy Cooke - Manager (Left)",
             "Amy Moore - Cleaner (Middle)",
             "David Brown - New Employee (Right)");
+
     btnSubmitGuess
         .disableProperty()
         .bind(
@@ -89,6 +91,7 @@ public class MakingGuessController {
                     thiefDropDown.getValue() == null || evidenceTextArea.getText().trim().isEmpty(),
                 thiefDropDown.valueProperty(),
                 evidenceTextArea.textProperty()));
+
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
@@ -144,14 +147,18 @@ public class MakingGuessController {
   @FXML
   public void showSubmitRequirements(MouseEvent event) {
     submitRequirements.setVisible(true);
-    evidenceTextArea.setPrefHeight(50);
     if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
       submitRequirements.setText(
           "Please select a suspect and provide reasoning before submitting.");
+      evidenceTextArea.setPrefHeight(50);
     } else if (thiefDropDown.getValue() == null) {
       submitRequirements.setText("Please select a suspect before submitting.");
-    } else {
+      evidenceTextArea.setPrefHeight(50);
+    } else if (evidenceTextArea.getText().isEmpty()) {
       submitRequirements.setText("Please provide reasoning before submitting.");
+      evidenceTextArea.setPrefHeight(50);
+    } else {
+      submitRequirements.setText("");
     }
   }
 

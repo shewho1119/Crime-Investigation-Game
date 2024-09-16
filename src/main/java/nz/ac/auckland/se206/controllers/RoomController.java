@@ -46,6 +46,10 @@ public class RoomController {
       TimeManager.startTimer(300, context); // Start the timer if it's not already running
     }
     TimeManager.setLabel(timerLabel2);
+
+    String guessRequirementsString = context.checkGuessRequirements();
+    btnGuess.setDisable(
+        guessRequirementsString.isEmpty() || guessRequirementsString.contains("false"));
   }
 
   /**
