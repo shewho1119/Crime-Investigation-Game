@@ -3,8 +3,12 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
+import javafx.animation.ParallelTransition;
+import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
@@ -53,6 +57,7 @@ public class ChatController {
   @FXML private Label lblPerson;
   @FXML private ImageView cleanerImage;
   @FXML private ImageView managerImage;
+  @FXML private ImageView manager_noface;
   @FXML private ImageView rivalImage;
 
   private ChatCompletionRequest chatCompletionRequest;
@@ -213,6 +218,7 @@ public class ChatController {
       case "Cleaner":
         cleanerImage.setVisible(true);
         managerImage.setVisible(false);
+        manager_noface.setVisible(false);
         rivalImage.setVisible(false);
         appendChatHistory(cleanerChatHistory);
         if (!cleanerChatHistory.equals(cleanerStartMessage)) {
@@ -222,6 +228,8 @@ public class ChatController {
       case "Manager":
         cleanerImage.setVisible(false);
         managerImage.setVisible(true);
+        manager_noface.setVisible(true);
+        playPopOutAnimation(manager_noface);
         rivalImage.setVisible(false);
         appendChatHistory(managerChatHistory);
         if (!managerChatHistory.equals(managerStartMessage)) {
@@ -231,6 +239,7 @@ public class ChatController {
       case "Rival":
         cleanerImage.setVisible(false);
         managerImage.setVisible(false);
+        manager_noface.setVisible(false);
         rivalImage.setVisible(true);
         appendChatHistory(rivalChatHistory);
         if (!rivalChatHistory.equals(rivalStartMessage)) {
@@ -271,6 +280,47 @@ public class ChatController {
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
+  }
+
+  /**
+   * Plays a pop-out animation on the given ImageView.
+   *
+   * @param imageView the ImageView to animate
+   */
+  private void playPopOutAnimation(ImageView imageView) {
+    // Set the image to start from below the screen (adjust based on layout)
+    imageView.setTranslateY(600); // Assume 600 is below the screen. Adjust based on layout.
+
+    // Create a TranslateTransition to move the image upwards
+    TranslateTransition translateTransition =
+        new TranslateTransition(Duration.millis(1000), imageView);
+    translateTransition.setFromY(600); // Starting from below the screen
+    translateTransition.setToY(0); // Ending at its original position
+
+    // Create a scale transition for the image
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(1000), imageView);
+
+    // Set the starting and ending scale values (0 to 1 for pop-out effect)
+    scaleTransition.setFromX(0);
+    scaleTransition.setFromY(0);
+    scaleTransition.setToX(1);
+    scaleTransition.setToY(1);
+
+    // Set the easing effect (slightly slower at the end)
+    scaleTransition.setCycleCount(1);
+    scaleTransition.setAutoReverse(false);
+
+    // Create a fade transition for the image
+    FadeTransition fadeTransition = new FadeTransition(Duration.millis(1000), imageView);
+    fadeTransition.setFromValue(0);
+    fadeTransition.setToValue(1);
+
+    // Combine all transitions to play together
+    ParallelTransition parallelTransition =
+        new ParallelTransition(translateTransition, scaleTransition, fadeTransition);
+
+    // Start the combined animation
+    parallelTransition.play();
   }
 
   /**

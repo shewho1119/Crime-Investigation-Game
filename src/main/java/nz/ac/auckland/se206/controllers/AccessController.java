@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
 import javafx.collections.FXCollections;
@@ -22,6 +24,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
@@ -48,12 +51,12 @@ public class AccessController {
   private ObservableList<AccessLog> accessLogList;
 
   // Predefined date for the game (26th December 2024)
-  private static final LocalDate GAME_DATE = LocalDate.of(2024, 12, 26);
-  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 19th December 2024
+  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 30);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 23th June 2007
 
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
-    new AccessLog("Amy", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
+    new AccessLog("Amy Moore", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2024, 12, 19),
@@ -176,7 +179,6 @@ public class AccessController {
           "System Monitoring",
           "Network Maintenance",
           "Power System Checks",
-          "Cleaning Routine",
           "Inventory Management",
           "Cabling Management",
           "Rack Management",
@@ -184,6 +186,9 @@ public class AccessController {
           "Incident Response");
 
   private Random random = new Random();
+
+  // Map to store name-to-department mapping
+  private Map<String, String> nameDepartmentMap = new HashMap<>();
 
   @FXML
   public void initialize() {
@@ -196,6 +201,33 @@ public class AccessController {
     departmentColumn.setCellValueFactory(new PropertyValueFactory<>("department"));
     actionColumn.setCellValueFactory(new PropertyValueFactory<>("action"));
 
+    // Set the prompt text
+    dateFilter.setPromptText("Filter By Date");
+
+    // Add a listener to adjust the calendar display when the DatePicker is shown
+    dateFilter
+        .showingProperty()
+        .addListener(
+            (obs, wasShowing, isShowing) -> {
+              if (isShowing) {
+                // Get the DatePicker's content and force it to display June 2007
+                dateFilter.getEditor().clear(); // Ensure the text box is empty
+                dateFilter.setChronology(
+                    java.time.chrono.IsoChronology.INSTANCE); // Set standard chronology
+                // Open the popup, and programmatically set the calendar to June 2007
+                dateFilter.setValue(LocalDate.of(2007, 6, 1)); // Show June 2007
+                dateFilter.getEditor().clear(); // Keep prompt text visible
+              }
+            });
+
+    // Add event listener for the Enter key in the nameSearch TextField
+    nameSearch.setOnKeyPressed(
+        event -> {
+          if (event.getCode() == KeyCode.ENTER) {
+            handleSearch(); // Trigger the search when Enter is pressed
+          }
+        });
+
     // Load the predefined and random data
     accessLogList = FXCollections.observableArrayList(predefinedLogs);
     generateRandomLogs(30);
@@ -207,7 +239,16 @@ public class AccessController {
   private void generateRandomLogs(int count) {
     for (int i = 0; i < count; i++) {
       String randomName = names.get(random.nextInt(names.size()));
-      String randomDepartment = departments.get(random.nextInt(departments.size()));
+
+      // String randomDepartment = departments.get(random.nextInt(departments.size()));
+      // Check if the person already has a department assigned
+      String randomDepartment =
+          nameDepartmentMap.computeIfAbsent(
+              randomName,
+              key -> {
+                return departments.get(random.nextInt(departments.size()));
+              });
+
       String randomAction = actions.get(random.nextInt(actions.size()));
 
       // Generate multiple logs for each person
@@ -224,56 +265,83 @@ public class AccessController {
     }
   }
 
-  // Search by name (existing method)
-  @FXML
-  private void handleSearch() {
+  // Method to filter logs based on both name and date
+  private void filterLogs() {
     String searchName = nameSearch.getText().trim().toLowerCase();
-    if (searchName.isEmpty()) {
-      tableView.setItems(accessLogList);
-      nameSearch.setStyle(null);
-    } else {
-      ObservableList<AccessLog> filteredList =
-          accessLogList.stream()
+    LocalDate selectedDate = dateFilter.getValue();
+
+    // Start with the full list of logs
+    ObservableList<AccessLog> filteredList = FXCollections.observableArrayList(accessLogList);
+
+    // Apply name filter if a name is provided
+    if (!searchName.isEmpty()) {
+      filteredList =
+          filteredList.stream()
               .filter(log -> log.getUser().toLowerCase().contains(searchName))
               .collect(Collectors.toCollection(FXCollections::observableArrayList));
 
+      // If the name filter results in an empty list, show no matching alert
       if (filteredList.isEmpty()) {
-        // Show an alert when no matching name is found
         nameSearch.setStyle("-fx-border-color: red; -fx-border-width: 2;");
-        showNoMatchAlert();
+        showNoMatchAlert("No Matching Name", "No matching name found. Please try again.");
+        return; // No need to apply date filter if no matching name is found
       } else {
         nameSearch.setStyle(null);
-        tableView.setItems(filteredList);
       }
     }
+
+    // Apply date filter if a date is selected
+    if (selectedDate != null) {
+      dateFilter.setStyle(null);
+      if (!selectedDate.isAfter(GAME_DATE) && !selectedDate.isBefore(START_DATE)) {
+        filteredList =
+            filteredList.stream()
+                .filter(log -> log.getDate().isEqual(selectedDate))
+                .collect(Collectors.toCollection(FXCollections::observableArrayList));
+
+      } else {
+        dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
+        showNoMatchAlert(
+            "Invalid date or no match",
+            "Only previous 7 days of log data are viewable. Please select a date within 30/06/2007"
+                + " and 23/06/2007.");
+      }
+    }
+
+    /**
+     * // Apply date filter if a date is selected if (selectedDate != null &&
+     * !selectedDate.isAfter(GAME_DATE) && !selectedDate.isBefore(START_DATE)) { filteredList =
+     * filteredList.stream() .filter(log -> log.getDate().isEqual(selectedDate))
+     * .collect(Collectors.toCollection(FXCollections::observableArrayList));
+     *
+     * <p>} else if (selectedDate.isAfter(GAME_DATE) || selectedDate.isBefore(START_DATE)) {
+     * dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;"); showNoMatchAlert(
+     * "Invalid date or no match", "Only previous 7 days of log datas are viewable. Please select a
+     * date within 30/06/2007" + " and 27/06/2007."); } else { nameSearch.setStyle(null); }
+     */
+    // Update the table with the filtered list
+    tableView.setItems(filteredList);
+  }
+
+  // Existing method for searching by name, now calling the combined filter method
+  @FXML
+  private void handleSearch() {
+    filterLogs();
+  }
+
+  // Existing method for filtering by date, now calling the combined filter method
+  @FXML
+  private void handleFilter() {
+    filterLogs();
   }
 
   // Method to show a pop-up alert when no matching name is found
-  private void showNoMatchAlert() {
+  private void showNoMatchAlert(String title, String content) {
     Alert alert = new Alert(AlertType.INFORMATION);
-    alert.setTitle("No Matching Name");
+    alert.setTitle(title);
     alert.setHeaderText(null);
-    alert.setContentText("No matching name found. Please try again.");
+    alert.setContentText(content);
     alert.showAndWait();
-  }
-
-  // Filter by date (existing method)
-  @FXML
-  private void handleFilter() {
-    errorDialogPane.setVisible(false);
-    LocalDate selectedDate = dateFilter.getValue();
-    if (selectedDate != null
-        && !selectedDate.isAfter(GAME_DATE)
-        && !selectedDate.isBefore(START_DATE)) {
-      ObservableList<AccessLog> filteredList =
-          accessLogList.stream()
-              .filter(log -> log.getDate().isEqual(selectedDate))
-              .collect(Collectors.toCollection(FXCollections::observableArrayList));
-      tableView.setItems(filteredList);
-    } else {
-      errorDialogPane.setVisible(true);
-      errorDialogPane.setContentText("No matching name found. Please try again.");
-    }
   }
 
   /**
