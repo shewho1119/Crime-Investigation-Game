@@ -33,13 +33,17 @@
             <Font size="21.0" />
          </font>
       </Label>
-      <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="255.0" />
-      <Button fx:id="btnSubmitGuess" disable="true" layoutX="701.0" layoutY="517.0" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="66.0" text="Submit">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <Label alignment="CENTER" layoutX="23.0" layoutY="517.0" text="Who do you think the thief is?" textFill="WHITE">
+      <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="256.0" />
+      <Pane layoutX="694.0" layoutY="516.0" onMouseEntered="#showSubmitRequirements" onMouseExited="#hideSubmitRequirements">
+         <children>
+            <Button fx:id="btnSubmitGuess" disable="true" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="82.0" stylesheets="@../css/buttons.css" text="Submit">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </Pane>
+      <Label alignment="CENTER" layoutX="23.0" layoutY="516.0" prefHeight="27.0" prefWidth="256.0" text="Who do you think the thief is?" textFill="WHITE">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
@@ -48,7 +52,7 @@
       <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="326.0" layoutY="98.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="186.0" />
       <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="525.0" layoutY="102.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
       <TextArea fx:id="chatLog" editable="false" layoutX="10.0" layoutY="365.0" prefHeight="112.0" prefWidth="769.0" visible="false" wrapText="true" />
-      <Label alignment="CENTER" layoutX="180.0" layoutY="483.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
+      <Label alignment="CENTER" layoutX="10.0" layoutY="484.0" prefHeight="20.0" prefWidth="769.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
          <font>
             <Font name="System Italic" size="14.0" />
          </font>
@@ -64,6 +68,11 @@
          <font>
             <Font name="System Bold Italic" size="24.0" />
          </font></Label>
-      <TextArea fx:id="evidenceTextArea" layoutX="304.0" layoutY="517.0" prefHeight="62.0" prefWidth="386.0" promptText="What is your evidence?" wrapText="true" />
+      <TextArea fx:id="evidenceTextArea" layoutX="294.0" layoutY="516.0" prefHeight="62.0" prefWidth="389.0" promptText="What is your evidence?" wrapText="true" />
+      <Label fx:id="submitRequirements" alignment="CENTER" layoutX="293.0" layoutY="570.0" prefHeight="20.0" prefWidth="389.0" textAlignment="CENTER" textFill="WHITE" visible="false">
+         <font>
+            <Font name="System Italic" size="14.0" />
+         </font>
+      </Label>
    </children>
 </Pane>

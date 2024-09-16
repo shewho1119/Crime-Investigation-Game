@@ -8,7 +8,7 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="room" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
+<Pane fx:id="room" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #263440;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
       <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
          <image>
@@ -29,29 +29,24 @@
       <Rectangle fx:id="rectDoor" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="208.0" layoutX="398.0" layoutY="130.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="103.0" />
       <Rectangle fx:id="rectServer" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="48.0" layoutX="625.0" layoutY="216.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="67.0" />
       <Rectangle fx:id="rectAccess" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="55.0" layoutX="502.0" layoutY="198.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="31.0" />
-      <Label alignment="CENTER" layoutX="151.0" layoutY="462.0" text="SOFTENG206 - Guess Who?">
+      <Label alignment="CENTER" layoutX="158.0" layoutY="453.0" prefHeight="40.0" prefWidth="474.0" text="SOFTENG206 - Guess Who?" textFill="WHITE">
          <font>
-            <Font name="System Bold" size="38.0" />
+            <Font name="System Bold" size="37.0" />
          </font>
       </Label>
-      <Button fx:id="btnGuess" layoutX="650.0" layoutY="465.0" mnemonicParsing="false" onAction="#handleGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" text="Make a Guess">
+      <Button fx:id="btnGuess" layoutX="650.0" layoutY="455.0" mnemonicParsing="false" onAction="#handleGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Make a Guess">
          <font>
             <Font name="System Bold" size="12.0" />
          </font></Button>
-      <Label layoutX="19.0" layoutY="523.0" text="Interview the 3 suspects and analyse the scene to figure out who stole the watch.">
+      <Label layoutX="14.0" layoutY="512.0" prefHeight="78.0" prefWidth="761.0" text="Abble has created a revolutionary prototype for a new piece of technology. This prototype has been stolen, with 3 key suspects identified. Please search the crime scene for clues and interrogate each of the suspects to identify the thief." textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
-            <Font size="21.0" />
+            <Font name="System Italic" size="16.0" />
          </font>
       </Label>
-      <Button fx:id="btnExit" layoutX="14.0" layoutY="465.0" mnemonicParsing="false" onAction="#onExitClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" text="Exit">
+      <Button fx:id="btnExit" layoutX="14.0" layoutY="455.0" mnemonicParsing="false" onAction="#onExitClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <Label fx:id="lblProfession" layoutX="14.0" layoutY="547.0" prefHeight="37.0" prefWidth="289.0" wrapText="true">
-         <font>
-            <Font size="21.0" />
-         </font>
-      </Label>
    </children>
 </Pane>

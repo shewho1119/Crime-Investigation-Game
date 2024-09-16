@@ -56,6 +56,7 @@ public class MakingGuessController {
   @FXML private Button btnSubmitGuess;
   @FXML private ProgressIndicator loadingWheel;
   @FXML private Label loadingText;
+  @FXML private Label submitRequirements;
   @FXML private Rectangle loadingBackground;
 
   private List<String> loadingMessages = new ArrayList<>();
@@ -138,6 +139,26 @@ public class MakingGuessController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  @FXML
+  public void showSubmitRequirements(MouseEvent event) {
+    submitRequirements.setVisible(true);
+    evidenceTextArea.setPrefHeight(50);
+    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+      submitRequirements.setText(
+          "Please select a suspect and provide reasoning before submitting.");
+    } else if (thiefDropDown.getValue() == null) {
+      submitRequirements.setText("Please select a suspect before submitting.");
+    } else {
+      submitRequirements.setText("Please provide reasoning before submitting.");
+    }
+  }
+
+  @FXML
+  public void hideSubmitRequirements(MouseEvent event) {
+    submitRequirements.setVisible(false);
+    evidenceTextArea.setPrefHeight(62);
   }
 
   /**
