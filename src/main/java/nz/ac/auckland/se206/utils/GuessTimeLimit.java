@@ -1,12 +1,9 @@
 package nz.ac.auckland.se206.utils;
 
-import java.io.File;
 import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.controllers.MakingGuessController;
@@ -14,9 +11,7 @@ import nz.ac.auckland.se206.controllers.MakingGuessController;
 /** A timer class for the guessing stage of the game. */
 public class GuessTimeLimit {
 
-  private GameStateContext context;
   private int timeRemaining;
-  private MediaPlayer mediaPlayer;
   private Timeline timeline;
 
   /**
@@ -27,7 +22,6 @@ public class GuessTimeLimit {
    */
   public GuessTimeLimit(int seconds, GameStateContext context) {
     this.timeRemaining = seconds;
-    this.context = context;
     timeline =
         new Timeline(
             new KeyFrame(
@@ -80,17 +74,6 @@ public class GuessTimeLimit {
     int minutes = totalSeconds / 60;
     int seconds = totalSeconds % 60;
     return String.format("%02d:%02d", minutes, seconds);
-  }
-
-  /**
-   * Plays the media file at the given path.
-   *
-   * @param path the path of the media file
-   */
-  private void playMedia(String path) {
-    Media media = new Media(new File(path).toURI().toString());
-    mediaPlayer = new MediaPlayer(media);
-    mediaPlayer.play();
   }
 
   /** Stops the timer. */

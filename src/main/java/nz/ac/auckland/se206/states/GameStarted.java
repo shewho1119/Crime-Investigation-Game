@@ -75,10 +75,6 @@ public class GameStarted implements GameState {
    */
   @Override
   public void handleGuessClick() throws IOException {
-    // TODO
-    TimeManager.stopTimer();
-    App.setRoot("makingGuess");
-    context.setState(context.getGuessingState());
     if (interactedCleaner && interactedManager && interactedNewEmployee && interactedObject) {
       TimeManager.stopTimer();
       App.setRoot("makingGuess");

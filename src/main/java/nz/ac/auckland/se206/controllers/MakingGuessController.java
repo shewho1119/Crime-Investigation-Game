@@ -72,8 +72,7 @@ public class MakingGuessController {
     instance = this;
     int timeRemaining = TimeManager.getTimeRemaining();
     context.setState(context.getGuessingState());
-    // GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
-    GuessTimeLimitManager.startTimer(1, context); // TODO: Remove this line
+    GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
     GuessTimeLimitManager.setLabel(guessTimerLabel);
     thiefDropDown
         .getItems()
