@@ -30,6 +30,11 @@ public class RoomController {
   @FXML private Rectangle rectServer;
   @FXML private Rectangle rectAccess;
   @FXML private Label timerLabel2;
+  @FXML private Label introductoryInfo;
+  @FXML private Label guessRequirementsLabel;
+
+  private boolean readyToGuess = false;
+  private String guessRequirementsTextToDisplay;
 
   public static void setIsFirstTimeInit(boolean isFirstTime) {
     isFirstTimeInit = isFirstTime;
@@ -43,13 +48,59 @@ public class RoomController {
   public void initialize() {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
-      TimeManager.startTimer(300, context); // Start the timer if it's not already running
+      TimeManager.startTimer(300, context);
     }
     TimeManager.setLabel(timerLabel2);
 
     String guessRequirementsString = context.checkGuessRequirements();
-    btnGuess.setDisable(
-        guessRequirementsString.isEmpty() || guessRequirementsString.contains("false"));
+    readyToGuess = !guessRequirementsString.contains("false");
+
+    btnGuess.setDisable(!readyToGuess);
+
+    String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");
+    if (splitGuessRequirements.length == 4) {
+      int numSuspectInteractionsNeeded = 0;
+      for (int i = 0; i < 3; i++) {
+        if (splitGuessRequirements[i].equals("false")) {
+          numSuspectInteractionsNeeded++;
+        }
+      }
+      if (numSuspectInteractionsNeeded == 0) {
+        guessRequirementsTextToDisplay =
+            ("You still need to interact with a clue in the crime scene before you can make a"
+                + " guess.");
+      } else if (splitGuessRequirements[3].equals("false")) {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with one more suspect and a clue before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects and a clue before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects and a clue before you can make a guess.";
+        }
+      } else {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with 1 more suspect before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects before you can make a guess.";
+        }
+      }
+    }
   }
 
   /**
@@ -92,6 +143,22 @@ public class RoomController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  @FXML
+  private void hoverGuessButton(MouseEvent event) {
+    if (!readyToGuess) {
+      introductoryInfo.setVisible(false);
+      guessRequirementsLabel.setVisible(true);
+      guessRequirementsLabel.setText(guessRequirementsTextToDisplay);
+    }
+  }
+
+  @FXML
+  private void unhoverGuessButton(MouseEvent event) {
+    introductoryInfo.setVisible(true);
+    guessRequirementsLabel.setVisible(false);
+    guessRequirementsLabel.setText("");
   }
 
   /**

@@ -59,11 +59,14 @@ public class ChatController {
   @FXML private ImageView managerImage;
   @FXML private ImageView manager_noface;
   @FXML private ImageView rivalImage;
+  @FXML private Label guessRequirementsLabel;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
+  private String guessRequirementsTextToDisplay;
+  private boolean readyToGuess = false;
 
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;
@@ -92,8 +95,54 @@ public class ChatController {
         });
 
     String guessRequirementsString = context.checkGuessRequirements();
-    btnMakeGuess.setDisable(
-        guessRequirementsString.isEmpty() || guessRequirementsString.contains("false"));
+    readyToGuess = !guessRequirementsString.contains("false");
+
+    btnMakeGuess.setDisable(!readyToGuess);
+
+    String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");
+    if (splitGuessRequirements.length == 4) {
+      int numSuspectInteractionsNeeded = 0;
+      for (int i = 0; i < 3; i++) {
+        if (splitGuessRequirements[i].equals("false")) {
+          numSuspectInteractionsNeeded++;
+        }
+      }
+      if (numSuspectInteractionsNeeded == 0) {
+        guessRequirementsTextToDisplay =
+            ("You still need to interact with a clue in the crime scene before you can make a"
+                + " guess.");
+      } else if (splitGuessRequirements[3].equals("false")) {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with one more suspect and a clue before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects and a clue before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects and a clue before you can make a guess.";
+        }
+      } else {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with 1 more suspect before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects before you can make a guess.";
+        }
+      }
+    }
   }
 
   /**
@@ -185,6 +234,20 @@ public class ChatController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  @FXML
+  private void hoverGuessButton(MouseEvent event) {
+    if (!readyToGuess) {
+      guessRequirementsLabel.setVisible(true);
+      guessRequirementsLabel.setText(guessRequirementsTextToDisplay);
+    }
+  }
+
+  @FXML
+  private void unhoverGuessButton(MouseEvent event) {
+    guessRequirementsLabel.setVisible(false);
+    guessRequirementsLabel.setText("");
   }
 
   /**

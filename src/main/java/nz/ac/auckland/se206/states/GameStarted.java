@@ -115,7 +115,7 @@ public class GameStarted implements GameState {
         + interactedNewEmployee.toString()
         + " "
         + interactedCleaner.toString()
-        + ""
+        + " "
         + interactedObject.toString());
   }
 
