@@ -43,7 +43,7 @@
             <Font name="System Italic" size="16.0" />
          </font>
       </Label>
-      <Label fx:id="txtCorrectSuspect" alignment="CENTER" contentDisplay="CENTER" layoutX="151.0" layoutY="86.0" prefHeight="25.0" prefWidth="487.0" text="You arrested the correct suspect but you reason wasn't good enough." textFill="WHITE" visible="false">
+      <Label fx:id="txtCorrectSuspect" alignment="CENTER" contentDisplay="CENTER" layoutX="151.0" layoutY="86.0" prefHeight="25.0" prefWidth="487.0" text="You arrested the correct suspect but your reason wasn't good enough." textFill="WHITE" visible="false">
          <font>
             <Font name="System Italic" size="16.0" />
          </font>

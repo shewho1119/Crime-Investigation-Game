@@ -19,7 +19,6 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class MapController {
   private static GameStateContext context = GameStateContext.getInstance();
-  private static boolean isFirstTimeInit = true;
 
   @FXML private Button btnPlay;
   @FXML private Button btnExit;
@@ -31,20 +30,12 @@ public class MapController {
   @FXML private ImageView mapImage;
   @FXML private Label timerLabel1;
 
-  public static void setIsFirstTimeInit(boolean isFirstTime) {
-    isFirstTimeInit = isFirstTime;
-  }
-
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
    * required setup when the menu is first displayed.
    */
   @FXML
   public void initialize() {
-    if (isFirstTimeInit) {
-      isFirstTimeInit = false;
-      TimeManager.startTimer(300, context); // Start the timer if it's not already running
-    }
     TimeManager.setLabel(timerLabel1);
   }
 

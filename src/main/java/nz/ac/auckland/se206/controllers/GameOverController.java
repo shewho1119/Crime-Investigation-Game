@@ -90,9 +90,9 @@ public class GameOverController {
     // Reset make a guess requirements
     context.resetInteractions();
     // Fix the timer
-    MapController.setIsFirstTimeInit(true);
+    RoomController.setIsFirstTimeInit(true);
 
-    App.setRoot("map");
+    App.setRoot("room");
   }
 
   public static void setText(String text) {
