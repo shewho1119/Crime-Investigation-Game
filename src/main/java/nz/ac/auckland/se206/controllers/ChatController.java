@@ -34,12 +34,15 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ChatController {
 
   private static GameStateContext context = GameStateContext.getInstance();
-  private static String cleanerChatHistory =
+  private static String cleanerStartMessage =
       "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n";
-  private static String managerChatHistory =
+  private static String cleanerChatHistory = cleanerStartMessage;
+  private static String managerStartMessage =
       "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n";
-  private static String rivalChatHistory =
+  private static String managerChatHistory = managerStartMessage;
+  private static String rivalStartMessage =
       "You: A watch has gone missing from this store, I just need to ask you a few questions.\n\n";
+  private static String rivalChatHistory = rivalStartMessage;
 
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
@@ -56,6 +59,12 @@ public class ChatController {
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
+
+  public static void clearChatHistory() {
+    cleanerChatHistory = cleanerStartMessage;
+    managerChatHistory = managerStartMessage;
+    rivalChatHistory = rivalStartMessage;
+  }
 
   /**
    * Initializes the chat controller. Sets the label for the timer.
@@ -206,8 +215,7 @@ public class ChatController {
         managerImage.setVisible(false);
         rivalImage.setVisible(false);
         appendChatHistory(cleanerChatHistory);
-        if (!cleanerChatHistory.equals(
-            "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n")) {
+        if (!cleanerChatHistory.equals(cleanerStartMessage)) {
           firstInteraction = false;
         }
         break;
@@ -216,8 +224,7 @@ public class ChatController {
         managerImage.setVisible(true);
         rivalImage.setVisible(false);
         appendChatHistory(managerChatHistory);
-        if (!managerChatHistory.equals(
-            "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n")) {
+        if (!managerChatHistory.equals(managerStartMessage)) {
           firstInteraction = false;
         }
         break;
@@ -226,9 +233,7 @@ public class ChatController {
         managerImage.setVisible(false);
         rivalImage.setVisible(true);
         appendChatHistory(rivalChatHistory);
-        if (!rivalChatHistory.equals(
-            "You: A watch has gone missing from this store, I just need to ask you a few"
-                + " questions.\n\n")) {
+        if (!rivalChatHistory.equals(rivalStartMessage)) {
           firstInteraction = false;
         }
         break;
@@ -422,6 +427,19 @@ public class ChatController {
       }
 
       isThinking = false;
+    }
+  }
+
+  public String getChatHistory(String profession) {
+    switch (profession) {
+      case "Cleaner":
+        return cleanerChatHistory;
+      case "Manager":
+        return managerChatHistory;
+      case "Rival":
+        return rivalChatHistory;
+      default:
+        return "";
     }
   }
 }
