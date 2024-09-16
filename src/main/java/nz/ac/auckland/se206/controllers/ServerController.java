@@ -1,13 +1,15 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-import javafx.event.ActionEvent;
+import javafx.beans.binding.Bindings;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -22,18 +24,23 @@ public class ServerController {
 
   @FXML private Label timerLabel5;
 
-  @FXML private Button idbtn; // Button to reveal the ID card
-  @FXML private ImageView IdCard; // The ID card image view
+  @FXML private ImageView IdCard, interactableIdCard; // The ID card image view
   @FXML private ImageView cord1, cord2, cord3; // The cord images
+  @FXML private ImageView leoServerRoom; // Background image
 
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
-    idbtn.setDisable(true); // Disable idbtn by default
     IdCard.setVisible(false); // Hide the IdCard by default
+    interactableIdCard.setVisible(false); // Make the interactable IdCard invisible initially
+
+    // Bind only leoServerRoom to the scene's width and height, so it resizes dynamically
+    addSceneListener(leoServerRoom);
+
+    // Restore the state of clicked cords and make interactableIdCard visible if cord1 was clicked
     if (isCord1Clicked) {
       cord1.setVisible(false); // Cord 1 was clicked, keep it hidden
-      idbtn.setDisable(false); // Enable the idbtn
+      interactableIdCard.setVisible(true); // Enable and show interactableIdCard
     }
     if (isCord2Clicked) {
       cord2.setVisible(false); // Cord 2 was clicked, keep it hidden
@@ -41,6 +48,51 @@ public class ServerController {
     if (isCord3Clicked) {
       cord3.setVisible(false); // Cord 3 was clicked, keep it hidden
     }
+  }
+
+  /**
+   * Add a listener to the scene property of an ImageView. Once the ImageView is added to the scene,
+   * dynamically bind its width and height properties to the scene's dimensions.
+   *
+   * @param imageView the ImageView to bind
+   */
+  private void addSceneListener(ImageView imageView) {
+    imageView
+        .sceneProperty()
+        .addListener(
+            new ChangeListener<>() {
+              @Override
+              public void changed(
+                  ObservableValue<? extends javafx.scene.Scene> observable,
+                  javafx.scene.Scene oldScene,
+                  javafx.scene.Scene newScene) {
+                if (newScene != null) {
+                  bindImageViewToScene(imageView);
+                }
+              }
+            });
+  }
+
+  /**
+   * Dynamically binds the fitWidth and fitHeight properties of an ImageView to match the size of
+   * the scene.
+   *
+   * @param imageView the ImageView to be resized dynamically (only applies to leoServerRoom)
+   */
+  private void bindImageViewToScene(ImageView imageView) {
+    imageView.fitWidthProperty().bind(Bindings.selectDouble(imageView.getScene().widthProperty()));
+    imageView
+        .fitHeightProperty()
+        .bind(Bindings.selectDouble(imageView.getScene().heightProperty()));
+  }
+
+  /**
+   * Set the application to full-screen mode.
+   *
+   * @param stage the primary stage
+   */
+  public void setFullScreen(Stage stage) {
+    stage.setFullScreen(true);
   }
 
   /**
@@ -93,7 +145,7 @@ public class ServerController {
 
     if (clickedCord == cord1) {
       isCord1Clicked = true; // Mark cord 1 as clicked
-      idbtn.setDisable(false); // Enable idbtn after cord1 is gone
+      interactableIdCard.setVisible(true); // Show interactableIdCard after cord1 is clicked
     } else if (clickedCord == cord2) {
       isCord2Clicked = true; // Mark cord 2 as clicked
     } else if (clickedCord == cord3) {
@@ -101,10 +153,12 @@ public class ServerController {
     }
   }
 
-  // Handles the action when idbtn is clicked
+  // Handles the action when interactableIdCard is clicked
   @FXML
-  private void handleButtonClick1(ActionEvent event) {
-    IdCard.setVisible(true); // Make the ID card visible
-    IdCard.toFront(); // Bring the ID card to the front
+  private void forward(MouseEvent event) {
+    if (isCord1Clicked) { // Ensure that cord1 is clicked before allowing this interaction
+      IdCard.setVisible(true); // Make the ID card visible
+      IdCard.toFront(); // Bring the ID card to the front
+    }
   }
 }
