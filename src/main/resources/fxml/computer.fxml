@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
@@ -79,5 +80,30 @@
         <Image url="@../images/CrimesceneLogo.png" />
       </image>
     </ImageView>
+      <Group fx:id="fileErrorGroup" layoutX="175.0" layoutY="161.0" visible="false">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e53935" height="189.0" stroke="BLACK" strokeType="INSIDE" width="470.0" />
+            <Label alignment="CENTER" layoutX="101.0" layoutY="52.0" prefHeight="17.0" prefWidth="268.0" text="Error 404: File not found!" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutY="95.0" prefHeight="27.0" prefWidth="470.0" text="This file has been deleted remotely from the security room." textFill="WHITE" wrapText="true">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Label>
+            <ImageView fx:id="errorGroupX" fitHeight="24.0" fitWidth="40.0" layoutX="442.0" layoutY="4.0" onMouseClicked="#closeErrorGroup" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/xIcon.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Group>
+      <Label fx:id="wrongUserOrPassLabel" alignment="CENTER" layoutX="308.0" layoutY="264.0" prefHeight="17.0" prefWidth="197.0" textFill="#e53935">
+         <font>
+            <Font name="System Bold Italic" size="12.0" />
+         </font>
+      </Label>
    </children>
 </Pane>
