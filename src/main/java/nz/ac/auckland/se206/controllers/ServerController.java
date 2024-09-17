@@ -9,7 +9,6 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-import javafx.stage.Stage;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -18,6 +17,7 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ServerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
+  // Boolean variables to track the state of each cord
   private static boolean isCord1Clicked = false;
   private static boolean isCord2Clicked = false;
   private static boolean isCord3Clicked = false;
@@ -34,7 +34,7 @@ public class ServerController {
     IdCard.setVisible(false); // Hide the IdCard by default
     interactableIdCard.setVisible(false); // Make the interactable IdCard invisible initially
 
-    // Bind only leoServerRoom to the scene's width and height, so it resizes dynamically
+    // Bind the background image to the scene's width and height
     addSceneListener(leoServerRoom);
 
     // Restore the state of clicked cords and make interactableIdCard visible if cord1 was clicked
@@ -77,22 +77,13 @@ public class ServerController {
    * Dynamically binds the fitWidth and fitHeight properties of an ImageView to match the size of
    * the scene.
    *
-   * @param imageView the ImageView to be resized dynamically (only applies to leoServerRoom)
+   * @param imageView the ImageView to be resized dynamically
    */
   private void bindImageViewToScene(ImageView imageView) {
     imageView.fitWidthProperty().bind(Bindings.selectDouble(imageView.getScene().widthProperty()));
     imageView
         .fitHeightProperty()
         .bind(Bindings.selectDouble(imageView.getScene().heightProperty()));
-  }
-
-  /**
-   * Set the application to full-screen mode.
-   *
-   * @param stage the primary stage
-   */
-  public void setFullScreen(Stage stage) {
-    stage.setFullScreen(true);
   }
 
   /**
@@ -107,21 +98,11 @@ public class ServerController {
     App.setRoot("map");
   }
 
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
   @FXML
   public void onKeyPressed(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " pressed");
   }
 
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
   @FXML
   public void onKeyReleased(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " released");
@@ -143,6 +124,7 @@ public class ServerController {
     ImageView clickedCord = (ImageView) event.getSource();
     clickedCord.setVisible(false); // Hide the clicked cord
 
+    // Update the boolean variables to mark cords as clicked
     if (clickedCord == cord1) {
       isCord1Clicked = true; // Mark cord 1 as clicked
       interactableIdCard.setVisible(true); // Show interactableIdCard after cord1 is clicked
@@ -160,5 +142,10 @@ public class ServerController {
       IdCard.setVisible(true); // Make the ID card visible
       IdCard.toFront(); // Bring the ID card to the front
     }
+  }
+
+  @FXML
+  private void handleCrimesceneReturn(MouseEvent event) throws IOException {
+    App.setRoot("room"); // Switches to room.fxml
   }
 }

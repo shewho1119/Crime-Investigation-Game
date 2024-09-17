@@ -3,70 +3,75 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="573.0" prefWidth="1046.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
+<Pane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="443.0" prefWidth="783.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
+
   <children>
-    <ImageView fx:id="IdCard" fitHeight="393.0" fitWidth="414.0" layoutX="144.0" layoutY="59.0" pickOnBounds="true" preserveRatio="true" AnchorPane.leftAnchor="50.0" AnchorPane.topAnchor="50.0">
+
+    <!-- ID Card, initially hidden -->
+    <ImageView fx:id="IdCard" fitHeight="209.0" fitWidth="262.0" layoutX="251.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/IdCard.png" />
       </image>
     </ImageView>
 
-    <Label fx:id="timerLabel5" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE" AnchorPane.bottomAnchor="10.0" AnchorPane.rightAnchor="10.0">
-      <font>
-        <Font name="System Bold" size="18.0" />
-      </font>
-    </Label>
-
-    <!-- Resizable LeoServerRoom Image -->
-    <ImageView fx:id="leoServerRoom" fitHeight="600.0" fitWidth="1530.0" preserveRatio="true" AnchorPane.bottomAnchor="-27.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-484.0" AnchorPane.topAnchor="0.0">
+    <!-- Background Image (LeoServerRoom) -->
+    <ImageView fx:id="leoServerRoom" fitHeight="496.0" fitWidth="783.0" layoutX="0.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/LeoServerRoom.png" />
       </image>
     </ImageView>
 
-    <ImageView fx:id="cord2" fitHeight="190.0" fitWidth="290.0" layoutX="190.0" layoutY="428.0" onMouseClicked="#dissapear" AnchorPane.bottomAnchor="-45.0" AnchorPane.leftAnchor="190.0">
+    <!-- Cord 1 -->
+    <ImageView fx:id="cord1" fitHeight="112.0" fitWidth="174.0" layoutX="14.0" layoutY="332.0" onMouseClicked="#dissapear" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@../images/cord1.png" />
+      </image>
+    </ImageView>
+
+    <!-- Cord 2 -->
+    <ImageView fx:id="cord2" fitHeight="143.0" fitWidth="266.0" layoutX="251.0" layoutY="323.0" onMouseClicked="#dissapear" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/cord3.png" />
       </image>
     </ImageView>
 
-    <ImageView fx:id="cord3" fitHeight="110.0" fitWidth="211.0" layoutX="747.0" layoutY="478.0" onMouseClicked="#dissapear" AnchorPane.bottomAnchor="-15.0" AnchorPane.leftAnchor="747.0">
+    <!-- Cord 3 -->
+    <ImageView fx:id="cord3" fitHeight="112.0" fitWidth="216.0" layoutX="480.0" layoutY="315.0" onMouseClicked="#dissapear" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/cord2.png" />
       </image>
     </ImageView>
 
-    <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="941.0" layoutY="478.0" onMouseClicked="#openMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" preserveRatio="true" AnchorPane.bottomAnchor="20.0" AnchorPane.rightAnchor="30.0">
+    <!-- Map Icon -->
+    <ImageView fx:id="mapIcon" fitHeight="63.0" fitWidth="75.0" layoutX="706.0" layoutY="363.0" onMouseClicked="#openMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" preserveRatio="true">
       <image>
         <Image url="@../images/mapIcon.png" />
       </image>
     </ImageView>
-<<<<<<< Updated upstream
-
-    <Button fx:id="idbtn" layoutY="469.0" onAction="#handleButtonClick1" opacity="0.7" prefHeight="95.0" prefWidth="108.0" style="-fx-background-color: transparent;" />
-
-=======
     
-    <ImageView fx:id="crimesceneReturn" fitHeight="75.0" fitWidth="84.0" layoutX="941.0" layoutY="391.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" AnchorPane.rightAnchor="30.0" AnchorPane.topAnchor="391.0">
+    <!-- Interactable ID Card -->
+    <ImageView fx:id="interactableIdCard" fitHeight="80.0" fitWidth="75.0" layoutX="51.0" layoutY="368.0" onMouseClicked="#forward" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@../images/IdCard.png" />
+      </image>
+    </ImageView>
+
+    <!-- Crimescene Return -->
+    <ImageView fx:id="crimesceneReturn" fitHeight="63.0" fitWidth="75.0" layoutX="706.0" layoutY="292.0" onMouseClicked="#handleCrimesceneReturn" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/CrimesceneLogo.png" />
       </image>
     </ImageView>
-      <ImageView fx:id="interactableIdCard" fitHeight="75.0" fitWidth="89.0" layoutX="48.0" layoutY="495.0" onMouseClicked="#forward" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/IdCard.png" />
-         </image>
-      </ImageView>
 
-    <!-- Cords with onMouseClicked event -->
-    <ImageView fx:id="cord1" fitHeight="152.0" fitWidth="205.0" layoutY="447.0" onMouseClicked="#dissapear" AnchorPane.bottomAnchor="-26.0" AnchorPane.leftAnchor="0.0">
-      <image>
-        <Image url="@../images/cord1.png" />
-      </image>
-    </ImageView>
->>>>>>> Stashed changes
+    <!-- Timer Label -->
+    <Label fx:id="timerLabel5" layoutX="1649.0" layoutY="644.0" prefHeight="91.0" prefWidth="151.0" textFill="WHITE">
+      <font>
+        <Font name="System Bold" size="18.0" />
+      </font>
+    </Label>
+
   </children>
-</AnchorPane>
+</Pane>
