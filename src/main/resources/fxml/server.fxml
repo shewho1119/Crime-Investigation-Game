@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Arc?>
 <?import javafx.scene.text.Font?>
 
 <Pane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
@@ -14,12 +16,6 @@
         <Image url="@../images/IdCard.png" />
       </image>
     </ImageView>
-
-    <Label fx:id="timerLabel5" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
-      <font>
-        <Font name="System Bold" size="18.0" />
-      </font>
-    </Label>
 
     <ImageView fitHeight="708.0" fitWidth="1050.0" layoutX="-123.0" layoutY="-15.0" pickOnBounds="true" preserveRatio="true">
       <image>
@@ -58,5 +54,20 @@
         <Image url="@../images/CrimesceneLogo.png" />
       </image>
     </ImageView>
+      <Group layoutX="744.0" layoutY="44.0">
+         <children>
+            <Arc length="360.0" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="TRANSPARENT" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer51" fill="TRANSPARENT" radiusX="30.0" radiusY="30.0" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer52" fill="TRANSPARENT" radiusX="31.0" radiusY="31.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer53" fill="TRANSPARENT" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer54" fill="TRANSPARENT" radiusX="33.0" radiusY="33.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer55" fill="TRANSPARENT" radiusX="34.0" radiusY="34.0" startAngle="90.0" stroke="#51ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Label fx:id="timerLabel5" alignment="CENTER" layoutX="-30.0" layoutY="-13.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </Group>
   </children>
 </Pane>

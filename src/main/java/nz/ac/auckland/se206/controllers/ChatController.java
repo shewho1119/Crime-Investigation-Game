@@ -21,6 +21,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -60,6 +61,11 @@ public class ChatController {
   @FXML private ImageView manager_noface;
   @FXML private ImageView rivalImage;
   @FXML private Label guessRequirementsLabel;
+  @FXML private Arc arcTimer31;
+  @FXML private Arc arcTimer32;
+  @FXML private Arc arcTimer33;
+  @FXML private Arc arcTimer34;
+  @FXML private Arc arcTimer35;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
@@ -82,6 +88,7 @@ public class ChatController {
   @FXML
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
+    TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
     txtInput.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER && !btnSend.isDisabled()) {

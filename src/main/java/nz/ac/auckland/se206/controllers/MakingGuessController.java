@@ -26,6 +26,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -51,6 +52,11 @@ public class MakingGuessController {
   @FXML public ChoiceBox<String> thiefDropDown;
   @FXML public TextArea evidenceTextArea;
   @FXML private Label guessTimerLabel;
+  @FXML private Arc guessArcTimer1;
+  @FXML private Arc guessArcTimer2;
+  @FXML private Arc guessArcTimer3;
+  @FXML private Arc guessArcTimer4;
+  @FXML private Arc guessArcTimer5;
   @FXML private TextArea chatLog;
   @FXML private ImageView btnCloseChat;
   @FXML private Button btnSubmitGuess;
@@ -75,6 +81,8 @@ public class MakingGuessController {
     context.setState(context.getGuessingState());
     GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
     GuessTimeLimitManager.setLabel(guessTimerLabel);
+    GuessTimeLimitManager.setArcs(
+        guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
 
     thiefDropDown
         .getItems()

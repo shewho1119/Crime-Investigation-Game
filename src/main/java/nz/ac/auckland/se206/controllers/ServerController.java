@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -20,6 +21,11 @@ public class ServerController {
   private static boolean isCord2Clicked = false;
   private static boolean isCord3Clicked = false;
 
+  @FXML private Arc arcTimer51;
+  @FXML private Arc arcTimer52;
+  @FXML private Arc arcTimer53;
+  @FXML private Arc arcTimer54;
+  @FXML private Arc arcTimer55;
   @FXML private Label timerLabel5;
 
   @FXML private Button idbtn; // Button to reveal the ID card
@@ -29,6 +35,7 @@ public class ServerController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
+    TimeManager.setArcs(arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55);
     idbtn.setDisable(true); // Disable idbtn by default
     IdCard.setVisible(false); // Hide the IdCard by default
     if (isCord1Clicked) {

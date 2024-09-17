@@ -8,6 +8,7 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -29,6 +30,11 @@ public class MapController {
   @FXML private ImageView menuImage;
   @FXML private ImageView mapImage;
   @FXML private Label timerLabel1;
+  @FXML private Arc arcTimer11;
+  @FXML private Arc arcTimer12;
+  @FXML private Arc arcTimer13;
+  @FXML private Arc arcTimer14;
+  @FXML private Arc arcTimer15;
 
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
@@ -37,6 +43,7 @@ public class MapController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel1);
+    TimeManager.setArcs(arcTimer11, arcTimer12, arcTimer13, arcTimer14, arcTimer15);
   }
 
   /**

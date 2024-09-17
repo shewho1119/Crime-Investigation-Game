@@ -12,6 +12,7 @@ import nz.ac.auckland.se206.controllers.MakingGuessController;
 public class GuessTimeLimit {
 
   private int timeRemaining;
+  private final int totalTime;
   private Timeline timeline;
 
   /**
@@ -22,6 +23,7 @@ public class GuessTimeLimit {
    */
   public GuessTimeLimit(int seconds, GameStateContext context) {
     this.timeRemaining = seconds;
+    this.totalTime = seconds;
     timeline =
         new Timeline(
             new KeyFrame(
@@ -83,5 +85,9 @@ public class GuessTimeLimit {
 
   public int getTimeRemaining() {
     return timeRemaining;
+  }
+
+  public int getTotalTime() {
+    return totalTime;
   }
 }
