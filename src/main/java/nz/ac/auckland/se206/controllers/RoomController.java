@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -29,7 +30,17 @@ public class RoomController {
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectServer;
   @FXML private Rectangle rectAccess;
+  @FXML private Arc arcTimer21;
+  @FXML private Arc arcTimer22;
+  @FXML private Arc arcTimer23;
+  @FXML private Arc arcTimer24;
+  @FXML private Arc arcTimer25;
   @FXML private Label timerLabel2;
+  @FXML private Label introductoryInfo;
+  @FXML private Label guessRequirementsLabel;
+
+  private boolean readyToGuess = false;
+  private String guessRequirementsTextToDisplay;
 
   public static void setIsFirstTimeInit(boolean isFirstTime) {
     isFirstTimeInit = isFirstTime;
@@ -43,9 +54,60 @@ public class RoomController {
   public void initialize() {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
-      TimeManager.startTimer(300, context); // Start the timer if it's not already running
+      TimeManager.startTimer(300, context);
     }
     TimeManager.setLabel(timerLabel2);
+    TimeManager.setArcs(arcTimer21, arcTimer22, arcTimer23, arcTimer24, arcTimer25);
+
+    String guessRequirementsString = context.checkGuessRequirements();
+    readyToGuess = !guessRequirementsString.contains("false");
+
+    btnGuess.setDisable(!readyToGuess);
+
+    String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");
+    if (splitGuessRequirements.length == 4) {
+      int numSuspectInteractionsNeeded = 0;
+      for (int i = 0; i < 3; i++) {
+        if (splitGuessRequirements[i].equals("false")) {
+          numSuspectInteractionsNeeded++;
+        }
+      }
+      if (numSuspectInteractionsNeeded == 0) {
+        guessRequirementsTextToDisplay =
+            ("You still need to interact with a clue in the crime scene before you can make a"
+                + " guess.");
+      } else if (splitGuessRequirements[3].equals("false")) {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with one more suspect and a clue before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects and a clue before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects and a clue before you can make a guess.";
+        }
+      } else {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with 1 more suspect before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects before you can make a guess.";
+        }
+      }
+    }
   }
 
   /**
@@ -88,6 +150,22 @@ public class RoomController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  @FXML
+  private void hoverGuessButton(MouseEvent event) {
+    if (!readyToGuess) {
+      introductoryInfo.setVisible(false);
+      guessRequirementsLabel.setVisible(true);
+      guessRequirementsLabel.setText(guessRequirementsTextToDisplay);
+    }
+  }
+
+  @FXML
+  private void unhoverGuessButton(MouseEvent event) {
+    introductoryInfo.setVisible(true);
+    guessRequirementsLabel.setVisible(false);
+    guessRequirementsLabel.setText("");
   }
 
   /**

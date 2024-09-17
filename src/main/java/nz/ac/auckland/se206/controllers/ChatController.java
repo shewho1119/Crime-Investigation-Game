@@ -21,6 +21,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -59,12 +60,21 @@ public class ChatController {
   @FXML private ImageView managerImage;
   @FXML private ImageView manager_noface;
   @FXML private ImageView rivalImage;
+  @FXML private Label guessRequirementsLabel;
+  @FXML private Arc arcTimer31;
+  @FXML private Arc arcTimer32;
+  @FXML private Arc arcTimer33;
+  @FXML private Arc arcTimer34;
+  @FXML private Arc arcTimer35;
   @FXML private ImageView mapIcon;
+
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
+  private String guessRequirementsTextToDisplay;
+  private boolean readyToGuess = false;
 
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;
@@ -81,8 +91,12 @@ public class ChatController {
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
 
+    TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
+
+
     // Add hover effect for mapIcon
     addHoverEffect(mapIcon);
+
 
     txtInput.setOnKeyPressed(
         event -> {
@@ -96,7 +110,59 @@ public class ChatController {
           }
         });
 
+
+    String guessRequirementsString = context.checkGuessRequirements();
+    readyToGuess = !guessRequirementsString.contains("false");
+
+    btnMakeGuess.setDisable(!readyToGuess);
+
+    String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");
+    if (splitGuessRequirements.length == 4) {
+      int numSuspectInteractionsNeeded = 0;
+      for (int i = 0; i < 3; i++) {
+        if (splitGuessRequirements[i].equals("false")) {
+          numSuspectInteractionsNeeded++;
+        }
+      }
+      if (numSuspectInteractionsNeeded == 0) {
+        guessRequirementsTextToDisplay =
+            ("You still need to interact with a clue in the crime scene before you can make a"
+                + " guess.");
+      } else if (splitGuessRequirements[3].equals("false")) {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with one more suspect and a clue before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects and a clue before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects and a clue before you can make a guess.";
+        }
+      } else {
+        if (numSuspectInteractionsNeeded == 1) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with 1 more suspect before you can make a guess.";
+        } else if (numSuspectInteractionsNeeded == 2) {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " more suspects before you can make a guess.";
+        } else {
+          guessRequirementsTextToDisplay =
+              "You need to interact with "
+                  + numSuspectInteractionsNeeded
+                  + " suspects before you can make a guess.";
+        }
+      }
+    }
+
     txtaChat.setStyle("-fx-background-color: white;");
+
   }
 
   /**
@@ -188,6 +254,20 @@ public class ChatController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  @FXML
+  private void hoverGuessButton(MouseEvent event) {
+    if (!readyToGuess) {
+      guessRequirementsLabel.setVisible(true);
+      guessRequirementsLabel.setText(guessRequirementsTextToDisplay);
+    }
+  }
+
+  @FXML
+  private void unhoverGuessButton(MouseEvent event) {
+    guessRequirementsLabel.setVisible(false);
+    guessRequirementsLabel.setText("");
   }
 
   /**

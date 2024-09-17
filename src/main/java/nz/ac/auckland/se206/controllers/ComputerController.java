@@ -3,6 +3,8 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -10,6 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -22,8 +25,10 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -38,12 +43,12 @@ public class ComputerController {
   @FXML private Button btnLogOut1;
   @FXML private Button btnCalendarTab;
   @FXML private Button btnEmailTab;
-  @FXML private Button btnReturn;
   @FXML private Button btnOpenMap;
   @FXML private ImageView closedBook;
   @FXML private ImageView openBook;
   @FXML private ImageView emailView;
   @FXML private ImageView calendarView;
+  @FXML private ImageView errorGroupX;
   @FXML private Rectangle securityLogBanner;
   @FXML private Text txtUser;
   @FXML private Text txtPass;
@@ -55,7 +60,16 @@ public class ComputerController {
   @FXML private TableColumn<VideoLog, String> timeColumn;
   @FXML private TableColumn<VideoLog, String> fileColumn;
   @FXML private TableColumn<VideoLog, String> statusColumn;
+  @FXML private Arc arcTimer41;
+  @FXML private Arc arcTimer42;
+  @FXML private Arc arcTimer43;
+  @FXML private Arc arcTimer44;
+  @FXML private Arc arcTimer45;
   @FXML private Label timerLabel4;
+  @FXML private Label wrongUserOrPassLabel;
+  @FXML private Group fileErrorGroup;
+
+  private Timeline loginAttemptTimeline;
 
   @FXML
   public void initialize() {
@@ -105,25 +119,33 @@ public class ComputerController {
             @Override
             protected void updateItem(String item, boolean empty) {
               super.updateItem(item, empty);
+
               if (empty || item == null) {
                 setGraphic(null);
               } else {
-                btn.setText(item);
-                btn.setPrefHeight(20);
-                btn.setStyle("-fx-padding: 2 4 2 4;");
-                btn.setOnAction(
-                    event -> {
-                      if (item.equals("video20.mp4")) {
-                        System.out.println("Corrupted video: " + item);
-                      } else {
-                        System.out.println("Opening video: " + item);
-                      }
-                    });
+                VideoLog log = getTableView().getItems().get(getIndex());
+                setAlignment(Pos.CENTER);
 
-                StackPane stackPane = new StackPane();
-                stackPane.getChildren().add(btn);
-                StackPane.setAlignment(btn, Pos.CENTER);
-                setGraphic(stackPane);
+                if ("Corrupted".equals(log.getStatus())) {
+                  btn.setText(item);
+                  btn.setPrefHeight(20);
+                  btn.setStyle("-fx-padding: 2 4 2 4;");
+
+                  btn.setOnAction(
+                      event -> {
+                        System.out.println("Corrupted video: " + item);
+                        fileErrorGroup.setVisible(true);
+                      });
+
+                  StackPane stackPane = new StackPane();
+                  stackPane.getChildren().add(btn);
+                  StackPane.setAlignment(btn, Pos.CENTER);
+                  setText(null);
+                  setGraphic(stackPane);
+                } else {
+                  setText(item);
+                  setGraphic(null);
+                }
               }
             }
           };
@@ -144,18 +166,15 @@ public class ComputerController {
         });
 
     TimeManager.setLabel(timerLabel4);
+    TimeManager.setArcs(arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45);
 
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
-            if ((txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123"))
-                || (txtFieldUser.getText().equals("Manager")
-                    && txtFieldPass.getText().equals("123"))) {
-              try {
-                onLogIn(null);
-              } catch (IOException e) {
-                e.printStackTrace();
-              }
+            try {
+              onLogIn(null);
+            } catch (IOException e) {
+              e.printStackTrace();
             }
           }
         };
@@ -164,33 +183,16 @@ public class ComputerController {
     txtFieldPass.setOnKeyPressed(enterKeyHandler);
   }
 
-  /**
-   * Handles the action of navigating back to the map.
-   *
-   * @param event the action event triggered by the open map button
-   * @throws ApiProxyException if there is an error communicating with the API proxy
-   * @throws IOException if there is an I/O error
-   */
   @FXML
   private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
   }
 
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
   @FXML
   public void onKeyPressed(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " pressed");
   }
 
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
   @FXML
   public void onKeyReleased(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " released");
@@ -223,6 +225,10 @@ public class ComputerController {
 
   @FXML
   private void onLogIn(ActionEvent event) throws IOException {
+    if (loginAttemptTimeline != null) {
+      loginAttemptTimeline.stop();
+    }
+    wrongUserOrPassLabel.setVisible(false);
     if (txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123")) {
       System.out.println("Logged in: Security");
       txtFieldUser.clear();
@@ -230,7 +236,6 @@ public class ComputerController {
       txtFieldUser.setVisible(false);
       txtFieldPass.setVisible(false);
       btnLogIn.setVisible(false);
-      btnReturn.setVisible(false);
       securityLogBanner.setVisible(true);
       btnLogOut.setVisible(true);
       txtSecurity.setVisible(true);
@@ -273,21 +278,39 @@ public class ComputerController {
       txtFieldUser.setVisible(false);
       txtFieldPass.setVisible(false);
       btnLogIn.setVisible(false);
-      btnReturn.setVisible(false);
       emailView.setVisible(true);
       btnCalendarTab.setVisible(true);
       btnEmailTab.setVisible(true);
       btnLogOut1.setVisible(true);
-    } else if (txtFieldUser.getText().equals("Security")) {
-      System.out.println("Incorrect password");
+    } else if (txtFieldUser.getText().equals("Security")
+        || txtFieldUser.getText().equals("Manager")) {
+      wrongUserOrPassLabel.setVisible(true);
+      wrongUserOrPassLabel.setText("Incorrect password");
       txtFieldPass.clear();
+      loginAttemptTimeline =
+          new Timeline(
+              new KeyFrame(Duration.seconds(3), ae -> wrongUserOrPassLabel.setVisible(false)));
+      loginAttemptTimeline.setCycleCount(1);
+      loginAttemptTimeline.play();
     } else if (txtFieldPass.getText().equals("123")) {
-      System.out.println("Incorrect username");
+      wrongUserOrPassLabel.setVisible(true);
+      wrongUserOrPassLabel.setText("Incorrect username");
       txtFieldUser.clear();
+      loginAttemptTimeline =
+          new Timeline(
+              new KeyFrame(Duration.seconds(3), ae -> wrongUserOrPassLabel.setVisible(false)));
+      loginAttemptTimeline.setCycleCount(1);
+      loginAttemptTimeline.play();
     } else {
-      System.out.println("Incorrect username and password");
+      wrongUserOrPassLabel.setVisible(true);
+      wrongUserOrPassLabel.setText("Incorrect username and password");
       txtFieldUser.clear();
       txtFieldPass.clear();
+      loginAttemptTimeline =
+          new Timeline(
+              new KeyFrame(Duration.seconds(3), ae -> wrongUserOrPassLabel.setVisible(false)));
+      loginAttemptTimeline.setCycleCount(1);
+      loginAttemptTimeline.play();
     }
   }
 
@@ -327,7 +350,6 @@ public class ComputerController {
     txtFieldUser.setVisible(true);
     txtFieldPass.setVisible(true);
     btnLogIn.setVisible(true);
-    btnReturn.setVisible(true);
     btnLogOut.setVisible(false);
     securityLogBanner.setVisible(false);
     txtSecurity.setVisible(false);
@@ -337,6 +359,7 @@ public class ComputerController {
     btnLogOut1.setVisible(false);
     btnCalendarTab.setVisible(false);
     btnEmailTab.setVisible(false);
+    fileErrorGroup.setVisible(false);
   }
 
   @FXML
@@ -352,7 +375,12 @@ public class ComputerController {
   }
 
   @FXML
+  private void closeErrorGroup(MouseEvent event) {
+    fileErrorGroup.setVisible(false);
+  }
+
+  @FXML
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
-    App.setRoot("room"); // Switches to room.fxml
+    App.setRoot("room");
   }
 }

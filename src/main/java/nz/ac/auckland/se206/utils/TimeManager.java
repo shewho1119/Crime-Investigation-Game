@@ -1,11 +1,17 @@
 package nz.ac.auckland.se206.utils;
 
 import javafx.scene.control.Label;
+import javafx.scene.shape.Arc;
 import nz.ac.auckland.se206.GameStateContext;
 
 /** A time manager class for the game. This class is responsible for managing the game timer. */
 public class TimeManager {
 
+  private static Arc localArc1;
+  private static Arc localArc2;
+  private static Arc localArc3;
+  private static Arc localArc4;
+  private static Arc localArc5;
   private static Label label;
   private static Timer timer;
 
@@ -31,6 +37,21 @@ public class TimeManager {
     }
   }
 
+  public static void setArcs(Arc arc1, Arc arc2, Arc arc3, Arc arc4, Arc arc5) {
+    localArc1 = arc1;
+    localArc2 = arc2;
+    localArc3 = arc3;
+    localArc4 = arc4;
+    localArc5 = arc5;
+    int timeRemaining = timer.getTimeRemaining();
+    double totalTime = timer.getTotalTime();
+    double angle = (timeRemaining / totalTime) * 360;
+    Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};
+    for (Arc arc : arcs) {
+      arc.setLength(angle);
+    }
+  }
+
   /**
    * Gets the time remaining on the timer.
    *
@@ -47,6 +68,13 @@ public class TimeManager {
   public static void updateLabel() {
     if (timer != null) {
       label.setText(timer.formatTime(timer.getTimeRemaining()));
+      int timeRemaining = timer.getTimeRemaining();
+      double totalTime = timer.getTotalTime();
+      double angle = (timeRemaining / totalTime) * 360;
+      Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};
+      for (Arc arc : arcs) {
+        arc.setLength(angle);
+      }
     }
   }
 

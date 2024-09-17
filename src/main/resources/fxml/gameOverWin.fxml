@@ -21,18 +21,18 @@
             <Font name="System Bold" size="47.0" />
          </font>
       </Label>
-      <Button fx:id="btnExit" layoutX="422.0" layoutY="553.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="125.0" text="Exit">
+      <Button fx:id="btnExit" layoutX="422.0" layoutY="553.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <Button fx:id="btnPlayAgain" layoutX="242.0" layoutY="553.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="125.0" text="Play Again">
+      <Button fx:id="btnPlayAgain" layoutX="242.0" layoutY="553.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Play Again">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="-20.0" startX="634.0" startY="43.49998474121094" stroke="WHITE" strokeWidth="4.0" />
-      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="36.0" startX="634.0" startY="43.49998474121094" stroke="WHITE" strokeWidth="4.0" />
+      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="-20.0" startX="634.0" startY="43.49998474121094" stroke="#11bb22" strokeWidth="4.0" />
+      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="36.0" startX="634.0" startY="43.49998474121094" stroke="#11bb22" strokeWidth="4.0" />
       <Label alignment="CENTER" layoutX="152.0" layoutY="98.0" prefHeight="40.0" prefWidth="487.0" text="You were able to recover the prototype and it was a huge success when released." textFill="WHITE">
          <font>
             <Font name="System Italic" size="14.0" />
@@ -43,7 +43,7 @@
             <Font name="System Italic" size="14.0" />
          </font>
       </Label>
-      <TextArea fx:id="txtAreaReason" editable="false" layoutX="38.0" layoutY="401.0" prefHeight="144.0" prefWidth="713.0" style="-fx-background-color: #263440; -fx-control-inner-background: #263440;" wrapText="true">
+      <TextArea fx:id="txtAreaReason" editable="false" focusTraversable="false" layoutX="38.0" layoutY="401.0" pickOnBounds="false" prefHeight="144.0" prefWidth="713.0" style="-fx-background-color: #263440; -fx-control-inner-background: #263440;" wrapText="true">
          <font>
             <Font size="15.0" />
          </font>

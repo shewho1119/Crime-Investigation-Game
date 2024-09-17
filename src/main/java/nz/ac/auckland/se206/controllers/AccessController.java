@@ -27,6 +27,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -36,6 +37,11 @@ public class AccessController {
   private static GameStateContext context = GameStateContext.getInstance();
 
   @FXML private Label timerLabel6;
+  @FXML private Arc arcTimer61;
+  @FXML private Arc arcTimer62;
+  @FXML private Arc arcTimer63;
+  @FXML private Arc arcTimer64;
+  @FXML private Arc arcTimer65;
   @FXML private Button btnOpenMap;
   @FXML private ImageView mapIcon;
   @FXML private TableView<AccessLog> tableView;
@@ -193,6 +199,7 @@ public class AccessController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel6);
+    TimeManager.setArcs(arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65);
     errorDialogPane.setVisible(false);
 
     userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));

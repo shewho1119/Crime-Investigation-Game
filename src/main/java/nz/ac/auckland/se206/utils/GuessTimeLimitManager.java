@@ -1,6 +1,7 @@
 package nz.ac.auckland.se206.utils;
 
 import javafx.scene.control.Label;
+import javafx.scene.shape.Arc;
 import nz.ac.auckland.se206.GameStateContext;
 
 /**
@@ -9,6 +10,11 @@ import nz.ac.auckland.se206.GameStateContext;
  */
 public class GuessTimeLimitManager {
 
+  private static Arc localArc1;
+  private static Arc localArc2;
+  private static Arc localArc3;
+  private static Arc localArc4;
+  private static Arc localArc5;
   private static GuessTimeLimit timer;
   private static Label label;
 
@@ -34,10 +40,32 @@ public class GuessTimeLimitManager {
     }
   }
 
+  public static void setArcs(Arc arc1, Arc arc2, Arc arc3, Arc arc4, Arc arc5) {
+    localArc1 = arc1;
+    localArc2 = arc2;
+    localArc3 = arc3;
+    localArc4 = arc4;
+    localArc5 = arc5;
+    int timeRemaining = timer.getTimeRemaining();
+    double totalTime = timer.getTotalTime();
+    double angle = (timeRemaining / totalTime) * 360;
+    Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};
+    for (Arc arc : arcs) {
+      arc.setLength(angle);
+    }
+  }
+
   /** Updates the label with the time remaining on the timer. */
   public static void updateLabel() {
     if (timer != null) {
       label.setText(timer.formatTime(timer.getTimeRemaining()));
+      int timeRemaining = timer.getTimeRemaining();
+      double totalTime = timer.getTotalTime();
+      double angle = (timeRemaining / totalTime) * 360;
+      Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};
+      for (Arc arc : arcs) {
+        arc.setLength(angle);
+      }
     }
   }
 

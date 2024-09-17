@@ -8,7 +8,11 @@ import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+
+import javafx.scene.shape.Arc;
+
 import javafx.util.Duration;
+
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -16,6 +20,13 @@ import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ServerController {
   private static GameStateContext context = GameStateContext.getInstance();
+
+  @FXML private Arc arcTimer51;
+  @FXML private Arc arcTimer52;
+  @FXML private Arc arcTimer53;
+  @FXML private Arc arcTimer54;
+  @FXML private Arc arcTimer55;
+
 
   @FXML private Label timerLabel5;
   @FXML private ImageView cord2, leoServerRoom, IdCard, idNumber;
@@ -37,8 +48,12 @@ public class ServerController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
+
+    TimeManager.setArcs(arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55);
+  
     IdCard.setVisible(false); // Hide ID card initially
     idNumber.setVisible(true); // Ensure idNumber is visible initially
+
   }
 
   @FXML

@@ -30,6 +30,11 @@ public class Guessing implements GameState {
     this.context = context;
   }
 
+  @Override
+  public String checkGuessRequirements() {
+    return null;
+  }
+
   /**
    * Handles the event when a rectangle is clicked if the game state is guessing. Checks if the
    * clicked rectangle is an object or person and handles it accordingly.

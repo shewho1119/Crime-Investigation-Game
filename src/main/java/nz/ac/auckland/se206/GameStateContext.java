@@ -109,6 +109,10 @@ public class GameStateContext {
     return rectIdToProfessionMap.get(rectangleId);
   }
 
+  public String checkGuessRequirements() {
+    return gameState.checkGuessRequirements();
+  }
+
   /**
    * Handles the event when a rectangle is clicked.
    *

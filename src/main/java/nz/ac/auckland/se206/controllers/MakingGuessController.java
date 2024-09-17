@@ -26,6 +26,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -51,11 +52,17 @@ public class MakingGuessController {
   @FXML public ChoiceBox<String> thiefDropDown;
   @FXML public TextArea evidenceTextArea;
   @FXML private Label guessTimerLabel;
+  @FXML private Arc guessArcTimer1;
+  @FXML private Arc guessArcTimer2;
+  @FXML private Arc guessArcTimer3;
+  @FXML private Arc guessArcTimer4;
+  @FXML private Arc guessArcTimer5;
   @FXML private TextArea chatLog;
   @FXML private ImageView btnCloseChat;
   @FXML private Button btnSubmitGuess;
   @FXML private ProgressIndicator loadingWheel;
   @FXML private Label loadingText;
+  @FXML private Label submitRequirements;
   @FXML private Rectangle loadingBackground;
 
   private List<String> loadingMessages = new ArrayList<>();
@@ -74,12 +81,16 @@ public class MakingGuessController {
     context.setState(context.getGuessingState());
     GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
     GuessTimeLimitManager.setLabel(guessTimerLabel);
+    GuessTimeLimitManager.setArcs(
+        guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
+
     thiefDropDown
         .getItems()
         .addAll(
             "Timothy Cooke - Manager (Left)",
             "Amy Moore - Cleaner (Middle)",
             "David Brown - New Employee (Right)");
+
     btnSubmitGuess
         .disableProperty()
         .bind(
@@ -88,6 +99,7 @@ public class MakingGuessController {
                     thiefDropDown.getValue() == null || evidenceTextArea.getText().trim().isEmpty(),
                 thiefDropDown.valueProperty(),
                 evidenceTextArea.textProperty()));
+
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
@@ -140,6 +152,30 @@ public class MakingGuessController {
     context.handleMouseExited(event);
   }
 
+  @FXML
+  public void showSubmitRequirements(MouseEvent event) {
+    submitRequirements.setVisible(true);
+    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+      submitRequirements.setText(
+          "Please select a suspect and provide reasoning before submitting.");
+      evidenceTextArea.setPrefHeight(50);
+    } else if (thiefDropDown.getValue() == null) {
+      submitRequirements.setText("Please select a suspect before submitting.");
+      evidenceTextArea.setPrefHeight(50);
+    } else if (evidenceTextArea.getText().isEmpty()) {
+      submitRequirements.setText("Please provide reasoning before submitting.");
+      evidenceTextArea.setPrefHeight(50);
+    } else {
+      submitRequirements.setText("");
+    }
+  }
+
+  @FXML
+  public void hideSubmitRequirements(MouseEvent event) {
+    submitRequirements.setVisible(false);
+    evidenceTextArea.setPrefHeight(62);
+  }
+
   /**
    * Handles mouse clicks on rectangles representing people in the room.
    *
@@ -180,9 +216,31 @@ public class MakingGuessController {
   @FXML
   public void onSubmitGuess() throws IOException {
     String selectedThief = "";
-    if (thiefDropDown.getItems().isEmpty() || evidenceTextArea.getText().isEmpty()) {
+    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+      GameOverController.setReasonGiven(false);
+      GameOverController.setSelectedSuspect(false);
+      App.setRoot("gameOverLoss");
       return;
+    } else if (thiefDropDown.getValue() == null) {
+      GameOverController.setSelectedSuspect(false);
+      GameOverController.setReasonGiven(true);
+      App.setRoot("gameOverLoss");
+      return;
+    } else if (evidenceTextArea.getText().isEmpty()) {
+      GameOverController.setReasonGiven(false);
+      GameOverController.setSelectedSuspect(true);
+      if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
+        GameOverController.setCorrectSuspect(true);
+        App.setRoot("gameOverLoss");
+        return;
+      } else {
+        GameOverController.setCorrectSuspect(false);
+        App.setRoot("gameOverLoss");
+        return;
+      }
     } else {
+      GameOverController.setReasonGiven(true);
+      GameOverController.setSelectedSuspect(true);
       selectedThief = thiefDropDown.getValue();
     }
 
@@ -199,6 +257,7 @@ public class MakingGuessController {
 
                 String[] split = reasoningValid.trim().split(" ");
                 boolean validityBool = split[0].toLowerCase().contains("yes");
+                GameOverController.setReasonValidity(validityBool);
 
                 Platform.runLater(
                     () -> {
@@ -291,6 +350,7 @@ public class MakingGuessController {
 
       ChatCompletionResult result = request.execute();
       String response = result.getChoices().iterator().next().getChatMessage().getContent().trim();
+
       return response;
     } catch (IOException | ApiProxyException e) {
       e.printStackTrace();
