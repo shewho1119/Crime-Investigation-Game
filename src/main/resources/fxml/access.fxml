@@ -34,11 +34,11 @@
             <Font name="System Bold" size="12.0" />
          </font>
       </Button>
-      <TextField fx:id="nameSearch" layoutX="161.0" layoutY="164.0" promptText="Search By Name" />
-      <Button fx:id="btnSearch" layoutX="318.0" layoutY="164.0" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
-      <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="164.0" promptText="Filter By Date" />
-      <Button fx:id="btnFilter" layoutX="561.0" layoutY="164.0" mnemonicParsing="false" onAction="#handleFilter" text="Filter" />
-      <TableView fx:id="tableView" layoutX="141.0" layoutY="210.0" prefHeight="239.0" prefWidth="505.0">
+      <TextField fx:id="nameSearch" layoutX="161.0" layoutY="176.0" promptText="Search By Name" />
+      <Button fx:id="btnSearch" layoutX="318.0" layoutY="176.0" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+      <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="176.0" promptText="Filter By Date" />
+      <Button fx:id="btnFilter" layoutX="561.0" layoutY="176.0" mnemonicParsing="false" onAction="#handleFilter" text="Filter" />
+      <TableView fx:id="tableView" layoutX="141.0" layoutY="228.0" prefHeight="239.0" prefWidth="505.0">
         <columns>
           <TableColumn fx:id="userColumn" prefWidth="97.33338928222656" text="USER" />
           <TableColumn fx:id="dateColumn" prefWidth="71.33331298828125" text="DATE" />
@@ -47,11 +47,22 @@
             <TableColumn fx:id="actionColumn" prefWidth="147.66668701171875" text="ACTION" />
         </columns>
       </TableView>
-      <Text layoutX="160.0" layoutY="143.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">
+      <Text layoutX="160.0" layoutY="155.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">
          <font>
             <Font name="Arial Bold" size="18.0" />
          </font>
       </Text>
       <DialogPane fx:id="errorDialogPane" contentText="Only previous 7 days of log datas are viewable" headerText="Invalid date or no match" layoutX="215.0" layoutY="210.0" prefHeight="75.0" prefWidth="360.0" visible="false" />
+  <ImageView fx:id="crimesceneReturn" fitHeight="75.0" fitWidth="84.0" layoutX="14.0" layoutY="433.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
+      <image>
+        <Image url="@../images/CrimesceneLogo.png" />
+      </image>
+    </ImageView>
+      <Pane fx:id="datepane" layoutX="133.0" layoutY="101.0" prefHeight="25.0" prefWidth="518.5" style="-fx-background-color: #cecece;">
+         <children>
+            <Text layoutX="405.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sat Jun 30 " />
+            <Text fx:id="time" layoutX="473.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
+         </children>
+      </Pane>
    </children>
 </Pane>

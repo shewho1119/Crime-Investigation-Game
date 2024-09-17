@@ -20,6 +20,7 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class RoomController {
   private static GameStateContext context = GameStateContext.getInstance();
+  private static boolean isFirstTimeInit = true;
 
   @FXML private Button btnGuess;
   @FXML private Button btnExit;
@@ -30,12 +31,20 @@ public class RoomController {
   @FXML private Rectangle rectAccess;
   @FXML private Label timerLabel2;
 
+  public static void setIsFirstTimeInit(boolean isFirstTime) {
+    isFirstTimeInit = isFirstTime;
+  }
+
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
    * via text-to-speech.
    */
   @FXML
   public void initialize() {
+    if (isFirstTimeInit) {
+      isFirstTimeInit = false;
+      TimeManager.startTimer(300, context); // Start the timer if it's not already running
+    }
     TimeManager.setLabel(timerLabel2);
   }
 

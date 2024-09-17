@@ -75,7 +75,7 @@ public class MenuController {
    */
   @FXML
   private void onPlayClick(ActionEvent event) throws ApiProxyException, IOException {
-    App.setRoot("map");
+    App.setRoot("room");
   }
 
   /**

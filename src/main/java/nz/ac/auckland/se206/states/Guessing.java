@@ -3,6 +3,8 @@ package nz.ac.auckland.se206.states;
 import java.io.File;
 import java.io.IOException;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
@@ -71,11 +73,23 @@ public class Guessing implements GameState {
   @Override
   public void handleGuessClick() throws IOException {}
 
-  @FXML
-  public void handleMouseEntered(MouseEvent event) {}
+  @Override
+  public void interactWithPerson(MouseEvent event) {}
+
+  @Override
+  public void resetInteractions() {}
 
   @FXML
-  public void handleMouseExited(MouseEvent event) {}
+  public void handleMouseEntered(MouseEvent event) {
+    Node node = (Node) event.getSource();
+    node.setCursor(Cursor.HAND);
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    Node node = (Node) event.getSource();
+    node.setCursor(Cursor.DEFAULT);
+  }
 
   /**
    * Plays the media file at the given path.

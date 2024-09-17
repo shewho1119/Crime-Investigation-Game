@@ -148,4 +148,9 @@ public class ServerController {
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
     App.setRoot("room"); // Switches to room.fxml
   }
+
+  @FXML
+  private void handleCrimesceneReturn(MouseEvent event) throws IOException {
+    App.setRoot("room"); // Switches to room.fxml
+  }
 }

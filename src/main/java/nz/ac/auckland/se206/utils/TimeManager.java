@@ -16,9 +16,7 @@ public class TimeManager {
    * @param context the context of the game state
    */
   public static void startTimer(int seconds, GameStateContext context) {
-    if (timer == null) {
-      timer = new Timer(seconds, context);
-    }
+    timer = new Timer(seconds, context);
   }
 
   /**

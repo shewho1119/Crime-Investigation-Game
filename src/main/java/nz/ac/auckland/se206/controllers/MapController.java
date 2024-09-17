@@ -19,7 +19,6 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class MapController {
   private static GameStateContext context = GameStateContext.getInstance();
-  private static boolean isFirstTimeInit = true;
 
   @FXML private Button btnPlay;
   @FXML private Button btnExit;
@@ -37,10 +36,6 @@ public class MapController {
    */
   @FXML
   public void initialize() {
-    if (isFirstTimeInit) {
-      isFirstTimeInit = false;
-      TimeManager.startTimer(300, context); // Start the timer if it's not already running
-    }
     TimeManager.setLabel(timerLabel1);
   }
 
@@ -81,18 +76,6 @@ public class MapController {
 
   @FXML
   private void onPerson(MouseEvent event) throws ApiProxyException, IOException {
-    String buttonId = ((Button) event.getSource()).getId();
-
-    switch (buttonId) {
-      case "btnManager":
-        App.openChat(event, "Manager");
-        break;
-      case "btnCleaner":
-        App.openChat(event, "Cleaner");
-        break;
-      case "btnRival":
-        App.openChat(event, "Rival");
-        break;
-    }
+    context.interactWithPerson(event);
   }
 }

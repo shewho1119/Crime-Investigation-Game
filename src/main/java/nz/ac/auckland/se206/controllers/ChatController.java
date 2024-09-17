@@ -3,8 +3,12 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
+import javafx.animation.ParallelTransition;
+import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
+import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
@@ -34,12 +38,15 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ChatController {
 
   private static GameStateContext context = GameStateContext.getInstance();
-  private static String cleanerChatHistory =
+  private static String cleanerStartMessage =
       "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n";
-  private static String managerChatHistory =
+  private static String cleanerChatHistory = cleanerStartMessage;
+  private static String managerStartMessage =
       "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n";
-  private static String rivalChatHistory =
+  private static String managerChatHistory = managerStartMessage;
+  private static String rivalStartMessage =
       "You: A watch has gone missing from this store, I just need to ask you a few questions.\n\n";
+  private static String rivalChatHistory = rivalStartMessage;
 
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
@@ -50,12 +57,20 @@ public class ChatController {
   @FXML private Label lblPerson;
   @FXML private ImageView cleanerImage;
   @FXML private ImageView managerImage;
+  @FXML private ImageView manager_noface;
   @FXML private ImageView rivalImage;
+  @FXML private ImageView mapIcon;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
+
+  public static void clearChatHistory() {
+    cleanerChatHistory = cleanerStartMessage;
+    managerChatHistory = managerStartMessage;
+    rivalChatHistory = rivalStartMessage;
+  }
 
   /**
    * Initializes the chat controller. Sets the label for the timer.
@@ -65,6 +80,10 @@ public class ChatController {
   @FXML
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
+
+    // Add hover effect for mapIcon
+    addHoverEffect(mapIcon);
+
     txtInput.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER && !btnSend.isDisabled()) {
@@ -76,6 +95,8 @@ public class ChatController {
             }
           }
         });
+
+    txtaChat.setStyle("-fx-background-color: white;");
   }
 
   /**
@@ -135,7 +156,7 @@ public class ChatController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
+  private void onOpenMap(MouseEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
   }
 
@@ -204,31 +225,31 @@ public class ChatController {
       case "Cleaner":
         cleanerImage.setVisible(true);
         managerImage.setVisible(false);
+        manager_noface.setVisible(false);
         rivalImage.setVisible(false);
         appendChatHistory(cleanerChatHistory);
-        if (!cleanerChatHistory.equals(
-            "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n")) {
+        if (!cleanerChatHistory.equals(cleanerStartMessage)) {
           firstInteraction = false;
         }
         break;
       case "Manager":
         cleanerImage.setVisible(false);
         managerImage.setVisible(true);
+        manager_noface.setVisible(true);
+        playPopOutAnimation(manager_noface);
         rivalImage.setVisible(false);
         appendChatHistory(managerChatHistory);
-        if (!managerChatHistory.equals(
-            "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n")) {
+        if (!managerChatHistory.equals(managerStartMessage)) {
           firstInteraction = false;
         }
         break;
       case "Rival":
         cleanerImage.setVisible(false);
         managerImage.setVisible(false);
+        manager_noface.setVisible(false);
         rivalImage.setVisible(true);
         appendChatHistory(rivalChatHistory);
-        if (!rivalChatHistory.equals(
-            "You: A watch has gone missing from this store, I just need to ask you a few"
-                + " questions.\n\n")) {
+        if (!rivalChatHistory.equals(rivalStartMessage)) {
           firstInteraction = false;
         }
         break;
@@ -266,6 +287,77 @@ public class ChatController {
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
+  }
+
+  /**
+   * Plays a pop-out animation on the given ImageView.
+   *
+   * @param imageView the ImageView to animate
+   */
+  private void playPopOutAnimation(ImageView imageView) {
+    // Set the image to start from below the screen (adjust based on layout)
+    imageView.setTranslateY(600); // Assume 600 is below the screen. Adjust based on layout.
+
+    // Create a TranslateTransition to move the image upwards
+    TranslateTransition translateTransition =
+        new TranslateTransition(Duration.millis(1000), imageView);
+    translateTransition.setFromY(600); // Starting from below the screen
+    translateTransition.setToY(0); // Ending at its original position
+
+    // Create a scale transition for the image
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(1000), imageView);
+
+    // Set the starting and ending scale values (0 to 1 for pop-out effect)
+    scaleTransition.setFromX(0);
+    scaleTransition.setFromY(0);
+    scaleTransition.setToX(1);
+    scaleTransition.setToY(1);
+
+    // Set the easing effect (slightly slower at the end)
+    scaleTransition.setCycleCount(1);
+    scaleTransition.setAutoReverse(false);
+
+    // Create a fade transition for the image
+    FadeTransition fadeTransition = new FadeTransition(Duration.millis(1000), imageView);
+    fadeTransition.setFromValue(0);
+    fadeTransition.setToValue(1);
+
+    // Combine all transitions to play together
+    ParallelTransition parallelTransition =
+        new ParallelTransition(translateTransition, scaleTransition, fadeTransition);
+
+    // Start the combined animation
+    parallelTransition.play();
+  }
+
+  /**
+   * Adds a pop-out hover effect to a button.
+   *
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addHoverEffect(ImageView imageView) {
+    // Create ScaleTransition for hovering (popping out)
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(200), imageView);
+
+    // Set default scale for the ImageView
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    imageView.setOnMouseEntered(
+        event -> {
+          // When the mouse enters, slightly increase the scale
+          scaleTransition.setToX(1.05); // Slightly larger size
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+        });
+
+    imageView.setOnMouseExited(
+        event -> {
+          // When the mouse exits, scale it back to normal size
+          scaleTransition.setToX(1.0); // Normal size
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+        });
   }
 
   /**
@@ -422,6 +514,19 @@ public class ChatController {
       }
 
       isThinking = false;
+    }
+  }
+
+  public String getChatHistory(String profession) {
+    switch (profession) {
+      case "Cleaner":
+        return cleanerChatHistory;
+      case "Manager":
+        return managerChatHistory;
+      case "Rival":
+        return rivalChatHistory;
+      default:
+        return "";
     }
   }
 }
