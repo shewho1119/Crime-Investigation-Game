@@ -8,6 +8,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -29,6 +30,11 @@ public class RoomController {
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectServer;
   @FXML private Rectangle rectAccess;
+  @FXML private Arc arcTimer21;
+  @FXML private Arc arcTimer22;
+  @FXML private Arc arcTimer23;
+  @FXML private Arc arcTimer24;
+  @FXML private Arc arcTimer25;
   @FXML private Label timerLabel2;
   @FXML private Label introductoryInfo;
   @FXML private Label guessRequirementsLabel;
@@ -51,6 +57,7 @@ public class RoomController {
       TimeManager.startTimer(300, context);
     }
     TimeManager.setLabel(timerLabel2);
+    TimeManager.setArcs(arcTimer21, arcTimer22, arcTimer23, arcTimer24, arcTimer25);
 
     String guessRequirementsString = context.checkGuessRequirements();
     readyToGuess = !guessRequirementsString.contains("false");

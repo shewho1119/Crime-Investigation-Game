@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Arc?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
@@ -20,11 +22,6 @@
             <Image url="@../images/mapIcon.png" />
          </image>
       </ImageView>
-      <Label fx:id="timerLabel2" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
-        <font>
-          <Font name="System Bold" size="18.0" />
-        </font>
-      </Label>
       <Rectangle fx:id="rectComputer" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="180.0" layoutX="169.0" layoutY="228.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="125.0" />
       <Rectangle fx:id="rectDoor" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="208.0" layoutX="398.0" layoutY="130.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="103.0" />
       <Rectangle fx:id="rectServer" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="48.0" layoutX="625.0" layoutY="216.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="67.0" />
@@ -58,5 +55,20 @@
             <Font name="System Italic" size="16.0" />
          </font>
       </Label>
+      <Group layoutX="744.0" layoutY="44.0">
+         <children>
+            <Arc length="360.0" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="TRANSPARENT" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer21" fill="TRANSPARENT" radiusX="30.0" radiusY="30.0" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer22" fill="TRANSPARENT" radiusX="31.0" radiusY="31.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer23" fill="TRANSPARENT" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer24" fill="TRANSPARENT" radiusX="33.0" radiusY="33.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer25" fill="TRANSPARENT" radiusX="34.0" radiusY="34.0" startAngle="90.0" stroke="#51ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Label fx:id="timerLabel2" alignment="CENTER" layoutX="-30.0" layoutY="-13.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
+              <font>
+                <Font name="System Bold" size="18.0" />
+              </font>
+            </Label>
+         </children>
+      </Group>
    </children>
 </Pane>

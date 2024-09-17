@@ -16,6 +16,7 @@ public class Timer {
 
   private GameStateContext context;
   private int timeRemaining;
+  private final int totalTime;
   private MediaPlayer mediaPlayer;
   private Timeline timeline;
 
@@ -27,6 +28,7 @@ public class Timer {
    */
   public Timer(int seconds, GameStateContext context) {
     this.timeRemaining = seconds;
+    this.totalTime = seconds;
     this.context = context;
     timeline =
         new Timeline(
@@ -47,7 +49,7 @@ public class Timer {
   private void updateTimer() {
     if (timeRemaining > 0) {
       timeRemaining--;
-      Platform.runLater(TimeManager::updateLabel); // Update all labels via TimerManager
+      Platform.runLater(TimeManager::updateLabel);
     } else {
       timeline.stop();
       onTimerFinished();
@@ -75,6 +77,10 @@ public class Timer {
    */
   public int getTimeRemaining() {
     return timeRemaining;
+  }
+
+  public int getTotalTime() {
+    return totalTime;
   }
 
   /**

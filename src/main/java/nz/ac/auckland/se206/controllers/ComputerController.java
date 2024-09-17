@@ -25,6 +25,7 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
@@ -59,9 +60,16 @@ public class ComputerController {
   @FXML private TableColumn<VideoLog, String> timeColumn;
   @FXML private TableColumn<VideoLog, String> fileColumn;
   @FXML private TableColumn<VideoLog, String> statusColumn;
+  @FXML private Arc arcTimer41;
+  @FXML private Arc arcTimer42;
+  @FXML private Arc arcTimer43;
+  @FXML private Arc arcTimer44;
+  @FXML private Arc arcTimer45;
   @FXML private Label timerLabel4;
   @FXML private Label wrongUserOrPassLabel;
   @FXML private Group fileErrorGroup;
+
+  private Timeline loginAttemptTimeline;
 
   @FXML
   public void initialize() {
@@ -158,6 +166,7 @@ public class ComputerController {
         });
 
     TimeManager.setLabel(timerLabel4);
+    TimeManager.setArcs(arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45);
 
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
@@ -216,8 +225,11 @@ public class ComputerController {
 
   @FXML
   private void onLogIn(ActionEvent event) throws IOException {
+    if (loginAttemptTimeline != null) {
+      loginAttemptTimeline.stop();
+    }
+    wrongUserOrPassLabel.setVisible(false);
     if (txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123")) {
-      wrongUserOrPassLabel.setVisible(false);
       System.out.println("Logged in: Security");
       txtFieldUser.clear();
       txtFieldPass.clear();
@@ -260,7 +272,6 @@ public class ComputerController {
 
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals("Manager") && txtFieldPass.getText().equals("123")) {
-      wrongUserOrPassLabel.setVisible(false);
       System.out.println("Logged in: Manager");
       txtFieldUser.clear();
       txtFieldPass.clear();
@@ -276,30 +287,30 @@ public class ComputerController {
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect password");
       txtFieldPass.clear();
-      Timeline timeline =
+      loginAttemptTimeline =
           new Timeline(
               new KeyFrame(Duration.seconds(3), ae -> wrongUserOrPassLabel.setVisible(false)));
-      timeline.setCycleCount(1);
-      timeline.play();
+      loginAttemptTimeline.setCycleCount(1);
+      loginAttemptTimeline.play();
     } else if (txtFieldPass.getText().equals("123")) {
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect username");
       txtFieldUser.clear();
-      Timeline timeline =
+      loginAttemptTimeline =
           new Timeline(
               new KeyFrame(Duration.seconds(3), ae -> wrongUserOrPassLabel.setVisible(false)));
-      timeline.setCycleCount(1);
-      timeline.play();
+      loginAttemptTimeline.setCycleCount(1);
+      loginAttemptTimeline.play();
     } else {
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect username and password");
       txtFieldUser.clear();
       txtFieldPass.clear();
-      Timeline timeline =
+      loginAttemptTimeline =
           new Timeline(
               new KeyFrame(Duration.seconds(3), ae -> wrongUserOrPassLabel.setVisible(false)));
-      timeline.setCycleCount(1);
-      timeline.play();
+      loginAttemptTimeline.setCycleCount(1);
+      loginAttemptTimeline.play();
     }
   }
 
