@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Arc?>
+<?import javafx.scene.shape.Line?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ChatController">
@@ -34,12 +35,23 @@
             <Image url="@../images/manager_noface.png" />
          </image>
       </ImageView>
-    <TextArea fx:id="txtaChat" editable="false" layoutX="21.0" layoutY="81.0" prefHeight="331.0" prefWidth="473.0" wrapText="true" />
-    <TextField fx:id="txtInput" layoutX="25.0" layoutY="429.0" prefHeight="26.0" prefWidth="397.0" />
-    <Button fx:id="btnSend" layoutX="425.0" layoutY="429.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="25.0" prefWidth="69.0" text="Send">
+      <ImageView fitHeight="482.0" fitWidth="653.0" layoutX="-3.0" layoutY="50.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/speechbubble.png" />
+         </image>
+      </ImageView>
+    <TextArea fx:id="txtaChat" editable="false" layoutX="26.0" layoutY="69.0" prefHeight="331.0" prefWidth="473.0" stylesheets="@../../java/nz/ac/auckland/se206/controllers/styles.css" wrapText="true" />
+    <TextField fx:id="txtInput" layoutX="26.0" layoutY="428.0" prefHeight="27.0" prefWidth="395.0" />
+      <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="507.0" mnemonicParsing="false" onAction="#onOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
+         <font>
+            <Font name="System Bold" size="12.0" />
+         </font>
+      </Button>
+    <Button fx:id="btnSend" layoutX="429.0" layoutY="427.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="27.0" prefWidth="69.0" text="Send">
          <font>
             <Font name="System Bold" size="12.0" />
          </font></Button>
+
       <Pane layoutX="110.0" layoutY="536.0" onMouseEntered="#hoverGuessButton" onMouseExited="#unhoverGuessButton">
          <children>
             <Button fx:id="btnMakeGuess" disable="true" mnemonicParsing="false" onAction="#onMakeGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="40.0" prefWidth="123.0" stylesheets="@../css/buttons.css" text="Make a Guess">
@@ -50,25 +62,27 @@
          </children>
       </Pane>
       <Label alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="451.0" prefHeight="25.0" prefWidth="100.0" text="You are talking" textOverrun="CLIP">
+
+         <font>
+            <Font name="Georgia Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="149.0" layoutY="12.0" prefHeight="25.0" prefWidth="100.0" text="to the:" textAlignment="CENTER" textFill="WHITE" textOverrun="CLIP">
+         <font>
+            <Font name="Arial" size="14.0" />
+         </font>
+      </Label>
+      <Label fx:id="lblPerson" alignment="CENTER" contentDisplay="CENTER" layoutX="249.0" layoutY="12.0" prefHeight="25.0" prefWidth="100.0" textAlignment="CENTER" textOverrun="CLIP">
          <font>
             <Font name="Georgia" size="14.0" />
          </font>
       </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="469.0" prefHeight="25.0" prefWidth="100.0" text="to the:" textAlignment="CENTER" textOverrun="CLIP">
-         <font>
-            <Font name="Georgia" size="14.0" />
-         </font>
-      </Label>
-      <Label fx:id="lblPerson" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="487.0" prefHeight="25.0" prefWidth="100.0" textAlignment="CENTER" textOverrun="CLIP">
-         <font>
-            <Font name="Georgia" size="14.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" preserveRatio="true">
+      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="7.0" layoutY="519.0" onMouseClicked="#onOpenMap" preserveRatio="true">
          <image>
             <Image url="@../images/mapIcon.png" />
          </image>
       </ImageView>
+
       <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="507.0" mnemonicParsing="false" onAction="#onOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
          <font>
             <Font name="System Bold" size="12.0" />
@@ -90,5 +104,6 @@
             </Label>
          </children>
       </Group>
+
   </children>
 </AnchorPane>

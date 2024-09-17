@@ -66,6 +66,8 @@ public class ChatController {
   @FXML private Arc arcTimer33;
   @FXML private Arc arcTimer34;
   @FXML private Arc arcTimer35;
+  @FXML private ImageView mapIcon;
+
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
@@ -88,7 +90,14 @@ public class ChatController {
   @FXML
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
+
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
+
+
+    // Add hover effect for mapIcon
+    addHoverEffect(mapIcon);
+
+
     txtInput.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER && !btnSend.isDisabled()) {
@@ -100,6 +109,7 @@ public class ChatController {
             }
           }
         });
+
 
     String guessRequirementsString = context.checkGuessRequirements();
     readyToGuess = !guessRequirementsString.contains("false");
@@ -150,6 +160,9 @@ public class ChatController {
         }
       }
     }
+
+    txtaChat.setStyle("-fx-background-color: white;");
+
   }
 
   /**
@@ -209,7 +222,7 @@ public class ChatController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
+  private void onOpenMap(MouseEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
   }
 
@@ -395,6 +408,36 @@ public class ChatController {
 
     // Start the combined animation
     parallelTransition.play();
+  }
+
+  /**
+   * Adds a pop-out hover effect to a button.
+   *
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addHoverEffect(ImageView imageView) {
+    // Create ScaleTransition for hovering (popping out)
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(200), imageView);
+
+    // Set default scale for the ImageView
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    imageView.setOnMouseEntered(
+        event -> {
+          // When the mouse enters, slightly increase the scale
+          scaleTransition.setToX(1.05); // Slightly larger size
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+        });
+
+    imageView.setOnMouseExited(
+        event -> {
+          // When the mouse exits, scale it back to normal size
+          scaleTransition.setToX(1.0); // Normal size
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+        });
   }
 
   /**
