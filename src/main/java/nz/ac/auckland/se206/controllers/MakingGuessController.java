@@ -257,6 +257,7 @@ public class MakingGuessController {
 
                 String[] split = reasoningValid.trim().split(" ");
                 boolean validityBool = split[0].toLowerCase().contains("yes");
+                GameOverController.setReasonValidity(validityBool);
 
                 Platform.runLater(
                     () -> {
@@ -349,6 +350,7 @@ public class MakingGuessController {
 
       ChatCompletionResult result = request.execute();
       String response = result.getChoices().iterator().next().getChatMessage().getContent().trim();
+
       return response;
     } catch (IOException | ApiProxyException e) {
       e.printStackTrace();
