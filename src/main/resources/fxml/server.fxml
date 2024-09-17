@@ -4,73 +4,65 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="443.0" prefWidth="783.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
+<Pane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
 
   <children>
-
-    <!-- ID Card, initially hidden -->
-    <ImageView fx:id="IdCard" fitHeight="209.0" fitWidth="262.0" layoutX="251.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
-      <image>
-        <Image url="@../images/IdCard.png" />
-      </image>
-    </ImageView>
+      <ImageView fx:id="idNumber" fitHeight="261.0" fitWidth="424.0" layoutX="38.0" layoutY="97.0" onMouseClicked="#backwards" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/IdNumber.png" />
+         </image>
+      </ImageView>
 
     <!-- Background Image (LeoServerRoom) -->
-    <ImageView fx:id="leoServerRoom" fitHeight="496.0" fitWidth="783.0" layoutX="0.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true">
+    <ImageView fx:id="leoServerRoom" fitHeight="614.0" fitWidth="1069.0" layoutX="-120.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/LeoServerRoom.png" />
       </image>
     </ImageView>
 
-    <!-- Cord 1 -->
-    <ImageView fx:id="cord1" fitHeight="112.0" fitWidth="174.0" layoutX="14.0" layoutY="332.0" onMouseClicked="#dissapear" pickOnBounds="true" preserveRatio="true">
-      <image>
-        <Image url="@../images/cord1.png" />
-      </image>
-    </ImageView>
-
-    <!-- Cord 2 -->
-    <ImageView fx:id="cord2" fitHeight="143.0" fitWidth="266.0" layoutX="251.0" layoutY="323.0" onMouseClicked="#dissapear" pickOnBounds="true" preserveRatio="true">
+    <!-- Cord 2 (draggable, dropped with animation outside boundary) -->
+    <ImageView fx:id="cord2" fitHeight="63.0" fitWidth="106.0" layoutX="280.0" layoutY="239.0" onMouseDragged="#drag" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" onMousePressed="#startDrag" onMouseReleased="#drop" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/cord3.png" />
       </image>
     </ImageView>
 
-    <!-- Cord 3 -->
-    <ImageView fx:id="cord3" fitHeight="112.0" fitWidth="216.0" layoutX="480.0" layoutY="315.0" onMouseClicked="#dissapear" pickOnBounds="true" preserveRatio="true">
-      <image>
-        <Image url="@../images/cord2.png" />
-      </image>
-    </ImageView>
-
-    <!-- Map Icon -->
-    <ImageView fx:id="mapIcon" fitHeight="63.0" fitWidth="75.0" layoutX="706.0" layoutY="363.0" onMouseClicked="#openMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" preserveRatio="true">
-      <image>
-        <Image url="@../images/mapIcon.png" />
-      </image>
-    </ImageView>
+    <!-- Timer Label -->
+    <Label fx:id="timerLabel5" layoutX="709.0" layoutY="312.0" prefHeight="55.0" prefWidth="94.0" textFill="WHITE">
+      <font>
+        <Font name="System Bold" size="18.0" />
+      </font>
+    </Label>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="606.0" layoutY="51.0" stroke="BLACK" strokeType="INSIDE" width="129.0" />
     
-    <!-- Interactable ID Card -->
-    <ImageView fx:id="interactableIdCard" fitHeight="80.0" fitWidth="75.0" layoutX="51.0" layoutY="368.0" onMouseClicked="#forward" pickOnBounds="true" preserveRatio="true">
+    <!-- ID Card, initially hidden -->
+    <ImageView fx:id="IdCard" fitHeight="63.0" fitWidth="71.0" layoutX="300.0" layoutY="235.0" onMouseClicked="#reveal" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
         <Image url="@../images/IdCard.png" />
       </image>
     </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="264.0" layoutY="114.0" stroke="BLACK" strokeType="INSIDE" width="129.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="432.0" layoutY="227.0" stroke="BLACK" strokeType="INSIDE" width="129.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="93.0" layoutY="389.0" stroke="BLACK" strokeType="INSIDE" width="123.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="614.0" layoutY="172.0" stroke="BLACK" strokeType="INSIDE" width="129.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="432.0" layoutY="446.0" stroke="BLACK" strokeType="INSIDE" width="135.0" />
 
     <!-- Crimescene Return -->
-    <ImageView fx:id="crimesceneReturn" fitHeight="63.0" fitWidth="75.0" layoutX="706.0" layoutY="292.0" onMouseClicked="#handleCrimesceneReturn" pickOnBounds="true" preserveRatio="true">
+    <ImageView fx:id="crimesceneReturn" fitHeight="63.0" fitWidth="75.0" layoutX="726.0" layoutY="383.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/CrimesceneLogo.png" />
       </image>
     </ImageView>
 
-    <!-- Timer Label -->
-    <Label fx:id="timerLabel5" layoutX="1649.0" layoutY="644.0" prefHeight="91.0" prefWidth="151.0" textFill="WHITE">
-      <font>
-        <Font name="System Bold" size="18.0" />
-      </font>
-    </Label>
+    <!-- Map Icon -->
+    <ImageView fx:id="mapIcon" fitHeight="63.0" fitWidth="75.0" layoutX="726.0" layoutY="458.0" onMouseClicked="#openMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" preserveRatio="true">
+      <image>
+        <Image url="@../images/mapIcon.png" />
+      </image>
+    </ImageView>
+
   </children>
 </Pane>
