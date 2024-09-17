@@ -1,14 +1,9 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-<<<<<<< Updated upstream
-import javafx.event.ActionEvent;
-=======
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
->>>>>>> Stashed changes
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
@@ -22,21 +17,9 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ServerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-<<<<<<< Updated upstream
-  private static boolean isCord1Clicked = false;
-  private static boolean isCord2Clicked = false;
-  private static boolean isCord3Clicked = false;
-
-=======
->>>>>>> Stashed changes
   @FXML private Label timerLabel5;
   @FXML private ImageView cord2, leoServerRoom, IdCard, idNumber;
 
-<<<<<<< Updated upstream
-  @FXML private Button idbtn; // Button to reveal the ID card
-  @FXML private ImageView IdCard; // The ID card image view
-  @FXML private ImageView cord1, cord2, cord3; // The cord images
-=======
   // Variables to track drag status
   private double initialX;
   private double initialY;
@@ -50,56 +33,19 @@ public class ServerController {
   private final double boxRightX = 385;
   private final double boxTopY = 235;
   private final double boxBottomY = 275;
->>>>>>> Stashed changes
 
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
-<<<<<<< Updated upstream
-    idbtn.setDisable(true); // Disable idbtn by default
-    IdCard.setVisible(false); // Hide the IdCard by default
-    if (isCord1Clicked) {
-      cord1.setVisible(false); // Cord 1 was clicked, keep it hidden
-      idbtn.setDisable(false); // Enable the idbtn
-    }
-    if (isCord2Clicked) {
-      cord2.setVisible(false); // Cord 2 was clicked, keep it hidden
-    }
-    if (isCord3Clicked) {
-      cord3.setVisible(false); // Cord 3 was clicked, keep it hidden
-    }
-  }
-
-  /**
-   * Handles the action of navigating back to the map.
-   *
-   * @param event the action event triggered by the open map button
-   * @throws ApiProxyException if there is an error communicating with the API proxy
-   * @throws IOException if there is an I/O error
-   */
-  @FXML
-  private void openMap(MouseEvent event) throws ApiProxyException, IOException {
-    App.setRoot("map");
-=======
     IdCard.setVisible(false); // Hide ID card initially
->>>>>>> Stashed changes
+    idNumber.setVisible(true); // Ensure idNumber is visible initially
   }
 
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
   @FXML
   public void onKeyPressed(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " pressed");
   }
 
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
   @FXML
   public void onKeyReleased(KeyEvent event) {
     System.out.println("Key " + event.getCode() + " released");
@@ -202,38 +148,17 @@ public class ServerController {
 
   // Reveals the ID card
   @FXML
-<<<<<<< Updated upstream
-  private void dissapear(MouseEvent event) {
-    ImageView clickedCord = (ImageView) event.getSource();
-    clickedCord.setVisible(false); // Hide the clicked cord
-
-    if (clickedCord == cord1) {
-      isCord1Clicked = true; // Mark cord 1 as clicked
-      idbtn.setDisable(false); // Enable idbtn after cord1 is gone
-    } else if (clickedCord == cord2) {
-      isCord2Clicked = true; // Mark cord 2 as clicked
-    } else if (clickedCord == cord3) {
-      isCord3Clicked = true; // Mark cord 3 as clicked
-    }
-  }
-
-  // Handles the action when idbtn is clicked
-  @FXML
-  private void handleButtonClick1(ActionEvent event) {
-    IdCard.setVisible(true); // Make the ID card visible
-    IdCard.toFront(); // Bring the ID card to the front
-=======
   private void reveal(MouseEvent event) {
-    idNumber.setVisible(true); // Show the ID card when it's clicked
-    idNumber.toFront(); // Bring it to the front
     IdCard.setVisible(false); // Hide the ID card
->>>>>>> Stashed changes
+    idNumber.setVisible(true); // Show the idNumber
+    idNumber.toFront(); // Bring idNumber to the front
   }
 
+  // Goes back to ID card when clicked
   @FXML
   private void backwards(MouseEvent event) {
-    idNumber.setVisible(false); // Show the ID card when it's clicked
-    idNumber.toBack(); // Bring it to the front
-    IdCard.setVisible(true);
+    idNumber.setVisible(false); // Hide the idNumber
+    IdCard.setVisible(true); // Show the ID card
+    IdCard.toFront(); // Bring ID card to the front
   }
 }
