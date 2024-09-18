@@ -8,6 +8,7 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Arc?>
 <?import javafx.scene.shape.Rectangle?>
@@ -61,21 +62,6 @@
       <Button fx:id="btnEmailTab" layoutX="54.0" layoutY="42.0" mnemonicParsing="false" onAction="#onEmailTab" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
       <Button fx:id="btnCalendarTab" layoutX="258.0" layoutY="41.0" mnemonicParsing="false" onAction="#onCalendarTab" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="32.0" prefWidth="197.0" visible="false" />
       <Button fx:id="btnLogOut1" layoutX="657.0" layoutY="540.0" mnemonicParsing="false" onAction="#onLogOut" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="32.0" prefWidth="107.0" stylesheets="@../css/buttons.css" text="Log Out" visible="false" />
-      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" preserveRatio="true">
-         <image>
-            <Image url="@../images/mapIcon.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="518.0" mnemonicParsing="false" onAction="#onOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Button>
-      <ImageView fx:id="crimesceneReturn" fitHeight="75.0" fitWidth="84.0" layoutX="21.0" layoutY="435.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
-      <image>
-        <Image url="@../images/CrimesceneLogo.png" />
-      </image>
-    </ImageView>
       <Group fx:id="fileErrorGroup" layoutX="175.0" layoutY="161.0" visible="false">
          <children>
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#e53935" height="189.0" stroke="BLACK" strokeType="INSIDE" width="470.0" />
@@ -116,5 +102,19 @@
             </Label>
          </children>
       </Group>
+      <AnchorPane fx:id="crimeSceneButtonPane" layoutX="11.0" layoutY="515.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="75.0" prefWidth="120.0" style="-fx-border-color: black; -fx-border-width: 3;">
+         <children>
+            <ImageView fx:id="crimeSceneButtonImage" fitHeight="67.0" fitWidth="120.0" layoutX="6.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/crimeSceneButtonImage.png" />
+               </image>
+            </ImageView>
+            <Text fill="WHITE" layoutX="23.0" layoutY="43.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="3.0" text="Crime Scene">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
    </children>
 </Pane>

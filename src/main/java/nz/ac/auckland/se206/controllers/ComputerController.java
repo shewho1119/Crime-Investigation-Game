@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import javafx.animation.KeyFrame;
+import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -20,10 +21,12 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
@@ -37,42 +40,46 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ComputerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Button btnNotePad;
-  @FXML private Button btnLogIn;
-  @FXML private Button btnLogOut;
-  @FXML private Button btnLogOut1;
-  @FXML private Button btnCalendarTab;
-  @FXML private Button btnEmailTab;
-  @FXML private Button btnOpenMap;
-  @FXML private ImageView closedBook;
-  @FXML private ImageView openBook;
-  @FXML private ImageView emailView;
-  @FXML private ImageView calendarView;
-  @FXML private ImageView errorGroupX;
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45;
+  @FXML
+  private Button btnNotePad,
+      btnLogIn,
+      btnLogOut,
+      btnLogOut1,
+      btnCalendarTab,
+      btnEmailTab,
+      btnOpenMap;
+  @FXML private Group fileErrorGroup;
+  @FXML
+  private ImageView closedBook,
+      openBook,
+      emailView,
+      calendarView,
+      errorGroupX,
+      crimeSceneButtonImage;
+  @FXML private Label timerLabel4, wrongUserOrPassLabel;
   @FXML private Rectangle securityLogBanner;
-  @FXML private Text txtUser;
-  @FXML private Text txtPass;
-  @FXML private Text txtSecurity;
-  @FXML private TextField txtFieldUser;
-  @FXML private TextField txtFieldPass;
   @FXML private TableView<VideoLog> tableView;
   @FXML private TableColumn<VideoLog, String> dateColumn;
   @FXML private TableColumn<VideoLog, String> timeColumn;
   @FXML private TableColumn<VideoLog, String> fileColumn;
   @FXML private TableColumn<VideoLog, String> statusColumn;
-  @FXML private Arc arcTimer41;
-  @FXML private Arc arcTimer42;
-  @FXML private Arc arcTimer43;
-  @FXML private Arc arcTimer44;
-  @FXML private Arc arcTimer45;
-  @FXML private Label timerLabel4;
-  @FXML private Label wrongUserOrPassLabel;
-  @FXML private Group fileErrorGroup;
+  @FXML private Text txtUser, txtPass, txtSecurity;
+  @FXML private TextField txtFieldUser, txtFieldPass;
 
   private Timeline loginAttemptTimeline;
 
   @FXML
   public void initialize() {
+    TimeManager.setLabel(timerLabel4);
+    TimeManager.setArcs(arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45);
+
+    ColorAdjust colorAdjust = new ColorAdjust();
+    colorAdjust.setSaturation(-1);
+    crimeSceneButtonImage.setEffect(colorAdjust);
+    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+
     dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate()));
     timeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTime()));
     fileColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFileName()));
@@ -165,9 +172,6 @@ public class ComputerController {
           return cell;
         });
 
-    TimeManager.setLabel(timerLabel4);
-    TimeManager.setArcs(arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45);
-
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
@@ -206,6 +210,38 @@ public class ComputerController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  /**
+   * Adds a pop-out hover effect to an anchor pane.
+   *
+   * @param anchorPane The anchor pane to apply the hover effect.
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
+
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    anchorPane.setOnMouseEntered(
+        event -> {
+          scaleTransition.setToX(1.05);
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+        });
+
+    anchorPane.setOnMouseExited(
+        event -> {
+          scaleTransition.setToX(1.0);
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+        });
   }
 
   @FXML
