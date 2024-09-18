@@ -46,7 +46,7 @@
             <Image url="@../images/managerpop.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="crimescene_pop" fitHeight="244.0" fitWidth="252.0" layoutX="14.0" layoutY="270.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="crimescene_pop" fitHeight="244.0" fitWidth="252.0" layoutX="83.0" layoutY="270.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/crimescenepop.png" />
          </image>
