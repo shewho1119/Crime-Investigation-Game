@@ -41,6 +41,11 @@ public class MapController {
   @FXML private ImageView serverglow;
   @FXML private ImageView securityglow;
 
+  @FXML private ImageView rivalpop;
+  @FXML private ImageView crimescene_pop;
+  @FXML private ImageView managerpop;
+  @FXML private ImageView cleanerpop;
+
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
    * required setup when the menu is first displayed.
@@ -50,6 +55,7 @@ public class MapController {
     TimeManager.setLabel(timerLabel1);
     TimeManager.setArcs(arcTimer11, arcTimer12, arcTimer13, arcTimer14, arcTimer15);
     hideAllGlows();
+    hideAllPops();
   }
 
   private void hideAllGlows() {
@@ -57,6 +63,13 @@ public class MapController {
     sunsangglow.setVisible(false);
     serverglow.setVisible(false);
     securityglow.setVisible(false);
+  }
+
+  private void hideAllPops() {
+    cleanerpop.setVisible(false);
+    crimescene_pop.setVisible(false);
+    managerpop.setVisible(false);
+    rivalpop.setVisible(false);
   }
 
   /**
@@ -85,12 +98,16 @@ public class MapController {
     hideAllGlows(); // Hide all glows first
     if (event.getSource() == btnCleaner) {
       bankglow.setVisible(true); // Show bankglow when hovering over Cleaner button
+      cleanerpop.setVisible(true); // Show cleanerpop when hovering over Cleaner button
     } else if (event.getSource() == btnRival) {
       sunsangglow.setVisible(true); // Show sunsangglow when hovering over Rival button
+      rivalpop.setVisible(true); // Show rivalpop when hovering over Rival button
     } else if (event.getSource() == btnManager) {
       securityglow.setVisible(true); // Show securityglow when hovering over Manager button
+      managerpop.setVisible(true); // Show managerpop when hovering over Manager button
     } else if (event.getSource() == btnCrimeScene) {
       serverglow.setVisible(true); // Show serverglow when hovering over Crime Scene button
+      crimescene_pop.setVisible(true); // Show crimescene_pop when hovering over Crime Scene button
     }
   }
 
@@ -98,6 +115,7 @@ public class MapController {
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
     hideAllGlows();
+    hideAllPops();
   }
 
   @FXML
