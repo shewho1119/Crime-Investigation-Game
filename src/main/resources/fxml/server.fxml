@@ -1,20 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-
 <?import javafx.scene.Group?>
-<?import javafx.scene.control.Button?>
-
-
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
-
 <?import javafx.scene.shape.Arc?>
-
 <?import javafx.scene.shape.Rectangle?>
-
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <Pane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
 
@@ -40,13 +35,6 @@
         <Image url="@../images/cord3.png" />
       </image>
     </ImageView>
-
-    <!-- Timer Label -->
-    <Label fx:id="timerLabel5" layoutX="709.0" layoutY="312.0" prefHeight="55.0" prefWidth="94.0" textFill="WHITE">
-      <font>
-        <Font name="System Bold" size="18.0" />
-      </font>
-    </Label>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="606.0" layoutY="51.0" stroke="BLACK" strokeType="INSIDE" width="129.0" />
     
     <!-- ID Card, initially hidden -->
@@ -60,20 +48,6 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="93.0" layoutY="389.0" stroke="BLACK" strokeType="INSIDE" width="123.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="614.0" layoutY="172.0" stroke="BLACK" strokeType="INSIDE" width="129.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="63.0" layoutX="432.0" layoutY="446.0" stroke="BLACK" strokeType="INSIDE" width="135.0" />
-
-    <!-- Crimescene Return -->
-    <ImageView fx:id="crimesceneReturn" fitHeight="63.0" fitWidth="75.0" layoutX="726.0" layoutY="383.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
-      <image>
-        <Image url="@../images/CrimesceneLogo.png" />
-      </image>
-    </ImageView>
-
-    <!-- Map Icon -->
-    <ImageView fx:id="mapIcon" fitHeight="63.0" fitWidth="75.0" layoutX="726.0" layoutY="458.0" onMouseClicked="#openMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" preserveRatio="true">
-      <image>
-        <Image url="@../images/mapIcon.png" />
-      </image>
-    </ImageView>
 
    
       <Group layoutX="744.0" layoutY="44.0">
@@ -91,6 +65,20 @@
             </Label>
          </children>
       </Group>
+      <AnchorPane fx:id="crimeSceneButtonPane" layoutX="11.0" layoutY="515.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="75.0" prefWidth="120.0" style="-fx-border-color: black; -fx-border-width: 3;">
+         <children>
+            <ImageView fx:id="crimeSceneButtonImage" fitHeight="67.0" fitWidth="120.0" layoutX="6.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/crimeSceneButtonImage.png" />
+               </image>
+            </ImageView>
+            <Text fill="WHITE" layoutX="23.0" layoutY="43.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="3.0" text="Crime Scene">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
 
   </children>
 </Pane>

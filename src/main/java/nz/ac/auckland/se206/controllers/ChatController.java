@@ -13,14 +13,18 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -49,32 +53,18 @@ public class ChatController {
       "You: A watch has gone missing from this store, I just need to ask you a few questions.\n\n";
   private static String rivalChatHistory = rivalStartMessage;
 
+  @FXML private AnchorPane mapButtonPane;
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
-  @FXML private Button btnOpenMap;
-  @FXML private Button btnMakeGuess;
   @FXML private Label timerLabel3;
-  @FXML private Label lblPerson;
-  @FXML private ImageView cleanerImage;
-  @FXML private ImageView managerImage;
-  @FXML private ImageView manager_noface;
-  @FXML private ImageView rivalImage;
-  @FXML private Label guessRequirementsLabel;
-  @FXML private Arc arcTimer31;
-  @FXML private Arc arcTimer32;
-  @FXML private Arc arcTimer33;
-  @FXML private Arc arcTimer34;
-  @FXML private Arc arcTimer35;
-  @FXML private ImageView mapIcon;
-
+  @FXML private ImageView cleanerImage, managerImage, manager_noface, rivalImage, mapButtonImage;
+  @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
-  private String guessRequirementsTextToDisplay;
-  private boolean readyToGuess = false;
 
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;
@@ -90,79 +80,25 @@ public class ChatController {
   @FXML
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
-
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
 
-
-    // Add hover effect for mapIcon
-    addHoverEffect(mapIcon);
-
+    ColorAdjust colorAdjust = new ColorAdjust();
+    colorAdjust.setSaturation(-1);
+    mapButtonImage.setEffect(colorAdjust);
+    addMapButtonHoverEffect(mapButtonPane, mapButtonImage);
 
     txtInput.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER && !btnSend.isDisabled()) {
             try {
-              onSendMessage(
-                  null); // Pass null because no ActionEvent is triggered by pressing Enter
+              onSendMessage(null);
             } catch (ApiProxyException | IOException e) {
               e.printStackTrace();
             }
           }
         });
 
-
-    String guessRequirementsString = context.checkGuessRequirements();
-    readyToGuess = !guessRequirementsString.contains("false");
-
-    btnMakeGuess.setDisable(!readyToGuess);
-
-    String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");
-    if (splitGuessRequirements.length == 4) {
-      int numSuspectInteractionsNeeded = 0;
-      for (int i = 0; i < 3; i++) {
-        if (splitGuessRequirements[i].equals("false")) {
-          numSuspectInteractionsNeeded++;
-        }
-      }
-      if (numSuspectInteractionsNeeded == 0) {
-        guessRequirementsTextToDisplay =
-            ("You still need to interact with a clue in the crime scene before you can make a"
-                + " guess.");
-      } else if (splitGuessRequirements[3].equals("false")) {
-        if (numSuspectInteractionsNeeded == 1) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with one more suspect and a clue before you can make a guess.";
-        } else if (numSuspectInteractionsNeeded == 2) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " more suspects and a clue before you can make a guess.";
-        } else {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " suspects and a clue before you can make a guess.";
-        }
-      } else {
-        if (numSuspectInteractionsNeeded == 1) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with 1 more suspect before you can make a guess.";
-        } else if (numSuspectInteractionsNeeded == 2) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " more suspects before you can make a guess.";
-        } else {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " suspects before you can make a guess.";
-        }
-      }
-    }
-
     txtaChat.setStyle("-fx-background-color: white;");
-
   }
 
   /**
@@ -222,7 +158,7 @@ public class ChatController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onOpenMap(MouseEvent event) throws ApiProxyException, IOException {
+  private void handleOpenMap(MouseEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
   }
 
@@ -256,20 +192,6 @@ public class ChatController {
     context.handleMouseExited(event);
   }
 
-  @FXML
-  private void hoverGuessButton(MouseEvent event) {
-    if (!readyToGuess) {
-      guessRequirementsLabel.setVisible(true);
-      guessRequirementsLabel.setText(guessRequirementsTextToDisplay);
-    }
-  }
-
-  @FXML
-  private void unhoverGuessButton(MouseEvent event) {
-    guessRequirementsLabel.setVisible(false);
-    guessRequirementsLabel.setText("");
-  }
-
   /**
    * Handles mouse clicks on rectangles representing people in the room.
    *
@@ -280,17 +202,6 @@ public class ChatController {
   private void handleRectangleClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
     context.handleRectangleClick(event, clickedRectangle.getId());
-  }
-
-  /**
-   * Handles the guess button click event.
-   *
-   * @param event the action event triggered by clicking the guess button
-   * @throws IOException if there is an I/O error
-   */
-  @FXML
-  private void onMakeGuessClick(ActionEvent event) throws IOException {
-    context.handleGuessClick();
   }
 
   /**
@@ -362,8 +273,6 @@ public class ChatController {
         startThinking(txtaChat);
         new Thread(task).start();
       }
-
-      lblPerson.setText(profession);
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
@@ -411,32 +320,38 @@ public class ChatController {
   }
 
   /**
-   * Adds a pop-out hover effect to a button.
+   * Adds a pop-out hover effect to an anchor pane.
    *
+   * @param anchorPane The anchor pane to apply the hover effect.
    * @param imageView The image view to apply the hover effect.
    */
-  private void addHoverEffect(ImageView imageView) {
-    // Create ScaleTransition for hovering (popping out)
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(200), imageView);
+  private void addMapButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
 
-    // Set default scale for the ImageView
     scaleTransition.setFromX(1.0);
     scaleTransition.setFromY(1.0);
 
-    imageView.setOnMouseEntered(
+    anchorPane.setOnMouseEntered(
         event -> {
-          // When the mouse enters, slightly increase the scale
-          scaleTransition.setToX(1.05); // Slightly larger size
+          scaleTransition.setToX(1.05);
           scaleTransition.setToY(1.05);
           scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
         });
 
-    imageView.setOnMouseExited(
+    anchorPane.setOnMouseExited(
         event -> {
-          // When the mouse exits, scale it back to normal size
-          scaleTransition.setToX(1.0); // Normal size
+          scaleTransition.setToX(1.0);
           scaleTransition.setToY(1.0);
           scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
         });
   }
 

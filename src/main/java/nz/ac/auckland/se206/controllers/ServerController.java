@@ -2,17 +2,19 @@ package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
 import javafx.animation.KeyFrame;
+import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
-
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Arc;
-
 import javafx.util.Duration;
-
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -21,15 +23,11 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ServerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Arc arcTimer51;
-  @FXML private Arc arcTimer52;
-  @FXML private Arc arcTimer53;
-  @FXML private Arc arcTimer54;
-  @FXML private Arc arcTimer55;
-
-
-  @FXML private Label timerLabel5;
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55;
   @FXML private ImageView cord2, leoServerRoom, IdCard, idNumber;
+  @FXML private ImageView crimeSceneButtonImage;
+  @FXML private Label timerLabel5;
 
   // Variables to track drag status
   private double initialX;
@@ -48,12 +46,15 @@ public class ServerController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
-
     TimeManager.setArcs(arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55);
-  
+
+    ColorAdjust colorAdjust = new ColorAdjust();
+    colorAdjust.setSaturation(-1);
+    crimeSceneButtonImage.setEffect(colorAdjust);
+    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+
     IdCard.setVisible(false); // Hide ID card initially
     idNumber.setVisible(true); // Ensure idNumber is visible initially
-
   }
 
   @FXML
@@ -159,6 +160,42 @@ public class ServerController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  /**
+   * Adds a pop-out hover effect to an anchor pane.
+   *
+   * @param anchorPane The anchor pane to apply the hover effect.
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
+
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    anchorPane.setOnMouseEntered(
+        event -> {
+          scaleTransition.setToX(1.05);
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
+        });
+
+    anchorPane.setOnMouseExited(
+        event -> {
+          scaleTransition.setToX(1.0);
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
+        });
   }
 
   // Reveals the ID card

@@ -1,6 +1,7 @@
 package nz.ac.auckland.se206.utils;
 
 import javafx.scene.control.Label;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Arc;
 import nz.ac.auckland.se206.GameStateContext;
 
@@ -14,6 +15,9 @@ public class TimeManager {
   private static Arc localArc5;
   private static Label label;
   private static Timer timer;
+  private static final double warningTime = 60;
+  private static final Color startColor = Color.web("#52ab2c");
+  private static final Color endColor = Color.RED;
 
   /**
    * Starts a new timer with the given number of seconds and game state context.
@@ -32,6 +36,7 @@ public class TimeManager {
    */
   public static void setLabel(Label label1) {
     label = label1;
+
     if (timer != null) {
       label1.setText(timer.formatTime(timer.getTimeRemaining()));
     }
@@ -43,13 +48,43 @@ public class TimeManager {
     localArc3 = arc3;
     localArc4 = arc4;
     localArc5 = arc5;
+
+    if (timer != null) {
+      updateArcs();
+    }
+  }
+
+  /** Updates the label with the time remaining on the timer. */
+  public static void updateLabel() {
+    if (timer != null) {
+      label.setText(timer.formatTime(timer.getTimeRemaining()));
+      updateArcs();
+    }
+  }
+
+  private static void updateArcs() {
     int timeRemaining = timer.getTimeRemaining();
     double totalTime = timer.getTotalTime();
     double angle = (timeRemaining / totalTime) * 360;
+
+    Color color = startColor;
+    if (timeRemaining <= warningTime) {
+      double fraction = timeRemaining / warningTime;
+      color = interpolateColor(endColor, startColor, fraction);
+    }
+
     Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};
     for (Arc arc : arcs) {
+      arc.setStroke(color);
       arc.setLength(angle);
     }
+  }
+
+  private static Color interpolateColor(Color start, Color end, double fraction) {
+    double r = start.getRed() + (end.getRed() - start.getRed()) * fraction;
+    double g = start.getGreen() + (end.getGreen() - start.getGreen()) * fraction;
+    double b = start.getBlue() + (end.getBlue() - start.getBlue()) * fraction;
+    return new Color(r, g, b, 1.0);
   }
 
   /**
@@ -61,21 +96,7 @@ public class TimeManager {
     if (timer != null) {
       return timer.getTimeRemaining();
     }
-    return 0; // Or throw an exception or handle appropriately
-  }
-
-  /** Updates the label with the time remaining on the timer. */
-  public static void updateLabel() {
-    if (timer != null) {
-      label.setText(timer.formatTime(timer.getTimeRemaining()));
-      int timeRemaining = timer.getTimeRemaining();
-      double totalTime = timer.getTotalTime();
-      double angle = (timeRemaining / totalTime) * 360;
-      Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};
-      for (Arc arc : arcs) {
-        arc.setLength(angle);
-      }
-    }
+    return 0;
   }
 
   /** Stops the timer. */

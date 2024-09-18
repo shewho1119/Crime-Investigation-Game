@@ -86,5 +86,10 @@
             </Label>
          </children>
       </Group>
+      <Button fx:id="btnExitGame" layoutX="10.0" layoutY="17.0" mnemonicParsing="false" onAction="#onExit" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="37.0" prefWidth="96.0" stylesheets="@../css/buttons.css" text="Exit Game">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
    </children>
 </Pane>
