@@ -44,13 +44,16 @@ public class ChatController {
 
   private static GameStateContext context = GameStateContext.getInstance();
   private static String cleanerStartMessage =
-      "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n";
+      "You: Hi, I need to ask you some questions about a recent theft involving a revolutionary"
+          + " prototype.\n\n";
   private static String cleanerChatHistory = cleanerStartMessage;
   private static String managerStartMessage =
-      "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n";
+      "You: Hi, I just need a moment of your time to ask about the missing prototype stolen from"
+          + " Abble.\n\n";
   private static String managerChatHistory = managerStartMessage;
   private static String rivalStartMessage =
-      "You: A watch has gone missing from this store, I just need to ask you a few questions.\n\n";
+      "You: We’re investigating the theft of a prototype, and I need to speak with you"
+          + " briefly.\n\n";
   private static String rivalChatHistory = rivalStartMessage;
 
   @FXML private AnchorPane mapButtonPane;
@@ -606,7 +609,7 @@ public class ChatController {
    */
   private void playPopOutAnimation(ImageView imageView) {
     // Set the image to start from below the screen (adjust based on layout)
-    imageView.setTranslateY(600); // Assume 600 is below the screen. Adjust based on layout.
+    imageView.setTranslateY(600);
 
     // Create a TranslateTransition to move the image upwards
     TranslateTransition translateTransition =
