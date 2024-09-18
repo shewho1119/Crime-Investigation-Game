@@ -52,8 +52,6 @@ public class ChatController {
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
-  @FXML private Button btnOpenMap;
-  @FXML private Button btnMakeGuess;
   @FXML private Label timerLabel3;
   @FXML private Label lblPerson;
   @FXML private ImageView cleanerImage;
@@ -68,13 +66,10 @@ public class ChatController {
   @FXML private Arc arcTimer35;
   @FXML private ImageView mapIcon;
 
-
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
-  private String guessRequirementsTextToDisplay;
-  private boolean readyToGuess = false;
 
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;
@@ -93,76 +88,20 @@ public class ChatController {
 
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
 
-
-    // Add hover effect for mapIcon
     addHoverEffect(mapIcon);
-
 
     txtInput.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER && !btnSend.isDisabled()) {
             try {
-              onSendMessage(
-                  null); // Pass null because no ActionEvent is triggered by pressing Enter
+              onSendMessage(null);
             } catch (ApiProxyException | IOException e) {
               e.printStackTrace();
             }
           }
         });
 
-
-    String guessRequirementsString = context.checkGuessRequirements();
-    readyToGuess = !guessRequirementsString.contains("false");
-
-    btnMakeGuess.setDisable(!readyToGuess);
-
-    String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");
-    if (splitGuessRequirements.length == 4) {
-      int numSuspectInteractionsNeeded = 0;
-      for (int i = 0; i < 3; i++) {
-        if (splitGuessRequirements[i].equals("false")) {
-          numSuspectInteractionsNeeded++;
-        }
-      }
-      if (numSuspectInteractionsNeeded == 0) {
-        guessRequirementsTextToDisplay =
-            ("You still need to interact with a clue in the crime scene before you can make a"
-                + " guess.");
-      } else if (splitGuessRequirements[3].equals("false")) {
-        if (numSuspectInteractionsNeeded == 1) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with one more suspect and a clue before you can make a guess.";
-        } else if (numSuspectInteractionsNeeded == 2) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " more suspects and a clue before you can make a guess.";
-        } else {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " suspects and a clue before you can make a guess.";
-        }
-      } else {
-        if (numSuspectInteractionsNeeded == 1) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with 1 more suspect before you can make a guess.";
-        } else if (numSuspectInteractionsNeeded == 2) {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " more suspects before you can make a guess.";
-        } else {
-          guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " suspects before you can make a guess.";
-        }
-      }
-    }
-
     txtaChat.setStyle("-fx-background-color: white;");
-
   }
 
   /**
@@ -256,20 +195,6 @@ public class ChatController {
     context.handleMouseExited(event);
   }
 
-  @FXML
-  private void hoverGuessButton(MouseEvent event) {
-    if (!readyToGuess) {
-      guessRequirementsLabel.setVisible(true);
-      guessRequirementsLabel.setText(guessRequirementsTextToDisplay);
-    }
-  }
-
-  @FXML
-  private void unhoverGuessButton(MouseEvent event) {
-    guessRequirementsLabel.setVisible(false);
-    guessRequirementsLabel.setText("");
-  }
-
   /**
    * Handles mouse clicks on rectangles representing people in the room.
    *
@@ -280,17 +205,6 @@ public class ChatController {
   private void handleRectangleClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
     context.handleRectangleClick(event, clickedRectangle.getId());
-  }
-
-  /**
-   * Handles the guess button click event.
-   *
-   * @param event the action event triggered by clicking the guess button
-   * @throws IOException if there is an I/O error
-   */
-  @FXML
-  private void onMakeGuessClick(ActionEvent event) throws IOException {
-    context.handleGuessClick();
   }
 
   /**
