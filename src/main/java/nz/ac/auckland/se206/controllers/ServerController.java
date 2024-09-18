@@ -1,10 +1,19 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Random;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -19,11 +28,15 @@ public class ServerController {
 
   @FXML private Label timerLabel5;
   @FXML private ImageView cord2, leoServerRoom, IdCard, idNumber;
+  @FXML private TableView<User> tableView;
+  @FXML private TableColumn<User, String> nameColumn;
+  @FXML private TableColumn<User, String> idColumn;
+  @FXML private TableColumn<User, String> passwordColumn;
+  @FXML private Button btnExitTable;
 
   // Variables to track drag status
   private double initialX;
   private double initialY;
-
   private boolean isDragging = false; // Track if the cord is being dragged
   private boolean isDropping = false; // Track if drop animation is active
   private Timeline dropAnimation; // Declare dropAnimation as a class-level field
@@ -34,11 +47,73 @@ public class ServerController {
   private final double boxTopY = 235;
   private final double boxBottomY = 275;
 
+  // Boolean flag to check if cord has been moved
+  private boolean hasCordMoved = false; // Track if cord has been moved
+
+  // User list for TableView
+  private static final List<String> names =
+      Arrays.asList(
+          "Paityn Yates",
+          "Braylon Delgado",
+          "Alani Hawkins",
+          "Victor Harris",
+          "Penelope Woods",
+          "Zion Phillips",
+          "Naomi Gallegos",
+          "Jonas Quintana",
+          "Kenia Lucero",
+          "Felipe Farmer",
+          "Madelynn McKinney",
+          "Romeo Vance",
+          "Maxine Christensen",
+          "Gregory Gaines",
+          "Aya Becker",
+          "Lawson Walter",
+          "Penny Velazquez",
+          "Drew Matthews",
+          "Lila Bryant",
+          "Jonah Lozano",
+          "Cecelia Alvarez",
+          "Xavier Gregory",
+          "Alaya Copeland",
+          "Timothy Cooke",
+          "Axton Lopez",
+          "Gianna Roth",
+          "Roy Todd",
+          "Zariah Simon",
+          "Zayne Evans",
+          "Eliana Blackwell",
+          "Marcellus Davis");
+
+  private ObservableList<User> users = FXCollections.observableArrayList();
+
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
     IdCard.setVisible(false); // Hide ID card initially
-    idNumber.setVisible(true); // Ensure idNumber is visible initially
+    idNumber.setVisible(false); // Hide idNumber initially
+
+    // Initialize the table columns
+    nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
+    idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+    passwordColumn.setCellValueFactory(new PropertyValueFactory<>("password"));
+
+    populateUserList(); // Populate the table with user data
+  }
+
+  // Method to populate the user list
+  private void populateUserList() {
+    Random random = new Random();
+    for (String name : names) {
+      String id;
+      if (name.equals("Timothy Cooke")) {
+        id = "02496"; // Fixed ID for Timothy Cooke
+      } else {
+        id = String.format("%05d", random.nextInt(99999)); // Random 5-digit ID
+      }
+      users.add(new User(name, id, "***")); // Password set as ***
+    }
+    tableView.setItems(users); // Set the user data in the table
   }
 
   @FXML
@@ -51,35 +126,26 @@ public class ServerController {
     System.out.println("Key " + event.getCode() + " released");
   }
 
-  /**
-   * Called when the drag is detected on cord2. Start the drag and store the initial mouse
-   * coordinates.
-   */
   @FXML
   private void startDrag(MouseEvent event) {
     initialX = event.getSceneX() - cord2.getLayoutX();
     initialY = event.getSceneY() - cord2.getLayoutY();
-    isDragging = true; // Drag has started, prevent drop animation
+    isDragging = true;
     if (dropAnimation != null) {
       dropAnimation.stop(); // Stop any active drop animation when dragging begins
     }
   }
 
-  /** Handle drag event for cord2 */
   @FXML
   private void drag(MouseEvent event) {
     double newX = event.getSceneX() - initialX;
     double newY = event.getSceneY() - initialY;
 
-    // Move cord2 to new position
     cord2.setLayoutX(newX);
     cord2.setLayoutY(newY);
+    hasCordMoved = true; // Mark cord as moved
   }
 
-  /**
-   * Called when the drag is completed (mouse released). If cord2 is outside the boundary box, it
-   * will drop slowly downwards with an animation.
-   */
   @FXML
   private void drop(MouseEvent event) {
     isDragging = false; // Dragging has stopped
@@ -87,42 +153,63 @@ public class ServerController {
     double currentX = cord2.getLayoutX();
     double currentY = cord2.getLayoutY();
 
+    // Check if the cord has already reached Y=600
+    if (cord2.getLayoutY() >= 600) {
+      cord2.setVisible(false); // Hide the cord for the rest of the game
+      return;
+    }
+
     // Check if cord2 is outside the boundary box
     if (currentX < boxLeftX
         || currentX > boxRightX
         || currentY < boxTopY
         || currentY > boxBottomY) {
-
       // Show the ID card when the cord exits the box
       IdCard.setVisible(true);
       IdCard.toFront(); // Bring ID card to the front
 
-      // Prevent multiple animations from running at the same time
-      if (!isDropping) {
-        isDropping = true;
+      // Create a new Timeline to animate the drop
+      Timeline dropAnimation = new Timeline();
+      KeyFrame keyFrame =
+          new KeyFrame(
+              Duration.millis(100),
+              e -> {
+                if (!isDragging) { // Prevent animation if dragging starts again
+                  double newY = cord2.getLayoutY() + 30; // Increase Y by 30 each frame
 
-        // Initialize the Timeline to animate the drop
-        dropAnimation =
-            new Timeline(
-                new KeyFrame(
-                    Duration.millis(100),
-                    e -> {
-                      if (!isDragging) { // Only drop if not dragging
-                        double newY = cord2.getLayoutY() + 30; // Increase Y by 30 each frame
+                  // Stop the animation if cord reaches the bottom Y of the scene (600)
+                  if (newY >= 600) {
+                    cord2.setLayoutY(600); // Set the final Y position
+                    cord2.setVisible(false); // Hide the cord for the rest of the game
+                    dropAnimation.stop(); // Stop the animation properly
+                  } else {
+                    cord2.setLayoutY(newY); // Continue moving the cord down
+                  }
+                }
+              });
+      dropAnimation.getKeyFrames().add(keyFrame);
+      dropAnimation.setCycleCount(Timeline.INDEFINITE); // Keep running until we stop it
+      dropAnimation.play(); // Start the animation
+    }
+  }
 
-                        // Stop the animation if cord reaches the bottom Y of the scene (e.g., 514)
-                        if (newY >= 514) {
-                          cord2.setLayoutY(514); // Set the final Y position
-                          dropAnimation.stop(); // Stop the animation properly
-                          isDropping = false; // Reset dropping status
-                        } else {
-                          cord2.setLayoutY(newY); // Continue moving the cord down
-                        }
-                      }
-                    }));
-        dropAnimation.setCycleCount(Timeline.INDEFINITE); // Run until it stops
-        dropAnimation.play(); // Start the animation
-      }
+  @FXML
+  private void accessTable(MouseEvent event) {
+    tableView.setVisible(true);
+    btnExitTable.setVisible(true);
+    IdCard.setVisible(false);
+    idNumber.setVisible(false);
+  }
+
+  @FXML
+  private void hideTable(MouseEvent event) {
+    tableView.setVisible(false);
+    btnExitTable.setVisible(false);
+
+    // Only show idNumber if the cord has been moved
+    if (hasCordMoved) {
+      idNumber.setVisible(true);
+      idNumber.toFront();
     }
   }
 
@@ -146,19 +233,42 @@ public class ServerController {
     context.handleMouseExited(event);
   }
 
-  // Reveals the ID card
   @FXML
   private void reveal(MouseEvent event) {
-    IdCard.setVisible(false); // Hide the ID card
-    idNumber.setVisible(true); // Show the idNumber
-    idNumber.toFront(); // Bring idNumber to the front
+    IdCard.setVisible(false);
+    idNumber.setVisible(true);
+    idNumber.toFront();
   }
 
-  // Goes back to ID card when clicked
   @FXML
   private void backwards(MouseEvent event) {
-    idNumber.setVisible(false); // Hide the idNumber
-    IdCard.setVisible(true); // Show the ID card
-    IdCard.toFront(); // Bring ID card to the front
+    idNumber.setVisible(false);
+    IdCard.setVisible(true);
+    IdCard.toFront();
+  }
+
+  // User class to hold the name, id, and password
+  public static class User {
+    private String name;
+    private String id;
+    private String password;
+
+    public User(String name, String id, String password) {
+      this.name = name;
+      this.id = id;
+      this.password = password;
+    }
+
+    public String getName() {
+      return name;
+    }
+
+    public String getId() {
+      return id;
+    }
+
+    public String getPassword() {
+      return password;
+    }
   }
 }
