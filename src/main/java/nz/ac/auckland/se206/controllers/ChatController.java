@@ -179,28 +179,62 @@ public class ChatController {
 
   /// Method to cycle through the cleaner images
   private void updateCleanerImage() {
-    cleaner_initial.setVisible(false);
-    cleaner1.setVisible(false);
-    cleaner2.setVisible(false);
-    cleaner3.setVisible(false);
-    cleaner4.setVisible(false);
+    // Fade out the current image
+    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), getCleanerCurrentImage());
+    fadeOut.setFromValue(1.0);
+    fadeOut.setToValue(0.0);
 
+    fadeOut.setOnFinished(
+        event -> {
+          // Hide all cleaner images
+          cleaner_initial.setVisible(false);
+          cleaner1.setVisible(false);
+          cleaner2.setVisible(false);
+          cleaner3.setVisible(false);
+          cleaner4.setVisible(false);
+
+          // Show the next image based on index
+          switch (cleanerImageIndex) {
+            case 0:
+              cleaner1.setVisible(true);
+              break;
+            case 1:
+              cleaner2.setVisible(true);
+              break;
+            case 2:
+              cleaner3.setVisible(true);
+              break;
+            case 3:
+              cleaner4.setVisible(true);
+              break;
+          }
+
+          // Fade in the new image
+          FadeTransition fadeIn =
+              new FadeTransition(Duration.millis(100), getCleanerCurrentImage());
+          fadeIn.setFromValue(0.0);
+          fadeIn.setToValue(1.0);
+          fadeIn.play();
+        });
+
+    fadeOut.play();
+    cleanerImageIndex = (cleanerImageIndex + 1) % 4; // Cycle through 0-3
+  }
+
+  // Helper method to get the current cleaner ImageView based on the index
+  private ImageView getCleanerCurrentImage() {
     switch (cleanerImageIndex) {
       case 0:
-        cleaner1.setVisible(true);
-        break;
+        return cleaner1;
       case 1:
-        cleaner2.setVisible(true);
-        break;
+        return cleaner2;
       case 2:
-        cleaner3.setVisible(true);
-        break;
+        return cleaner3;
       case 3:
-        cleaner4.setVisible(true);
-        break;
+        return cleaner4;
+      default:
+        return cleaner_initial;
     }
-
-    cleanerImageIndex = (cleanerImageIndex + 1) % 4; // Cycle through 0-3
   }
 
   // Method to cycle through the manager images
