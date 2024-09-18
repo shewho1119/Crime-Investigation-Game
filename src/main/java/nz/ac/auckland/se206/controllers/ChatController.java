@@ -79,6 +79,8 @@ public class ChatController {
       rivalImage,
       mapButtonImage;
   @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
+  @FXML private Button startbtn; // Add the start button
+  @FXML private ImageView speechbubble;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
@@ -106,6 +108,12 @@ public class ChatController {
     TimeManager.setLabel(timerLabel3);
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
 
+    // Initially hide the conversation elements
+    txtaChat.setVisible(false);
+    speechbubble.setVisible(false);
+    txtInput.setVisible(false);
+    btnSend.setVisible(false);
+
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     mapButtonImage.setEffect(colorAdjust);
@@ -123,6 +131,23 @@ public class ChatController {
         });
 
     txtaChat.setStyle("-fx-background-color: white;");
+  }
+
+  /**
+   * Handles the start of the conversation.
+   *
+   * <p>This method makes the chat elements visible and hides the start button.
+   */
+  @FXML
+  private void onStart(ActionEvent event) {
+    // Make chat-related elements visible
+    txtaChat.setVisible(true);
+    speechbubble.setVisible(true);
+    txtInput.setVisible(true);
+    btnSend.setVisible(true);
+
+    // Hide the start button after it's clicked
+    startbtn.setVisible(false);
   }
 
   /**

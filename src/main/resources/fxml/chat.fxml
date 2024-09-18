@@ -29,7 +29,7 @@
             <Image url="@../images/manager_room.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="482.0" fitWidth="653.0" layoutX="-2.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="speechbubble" fitHeight="482.0" fitWidth="653.0" layoutX="-2.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/speechbubble.png" />
          </image>
@@ -109,7 +109,7 @@
             <Image url="@../images/cleaner5.png" />
          </image>
       </ImageView>
-    <TextArea fx:id="txtaChat" editable="false" layoutX="27.0" layoutY="32.0" prefHeight="331.0" prefWidth="473.0" stylesheets="@../css/styles.css" wrapText="true" />
+    <TextArea fx:id="txtaChat" editable="false" layoutX="27.0" layoutY="32.0" prefHeight="331.0" prefWidth="475.0" stylesheets="@../css/styles.css" wrapText="true" />
     <TextField fx:id="txtInput" layoutX="26.0" layoutY="394.0" prefHeight="27.0" prefWidth="378.0" />
     <Button fx:id="btnSend" layoutX="412.0" layoutY="393.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="27.0" prefWidth="69.0" stylesheets="@../css/buttons.css" text="Send">
          <font>
@@ -144,6 +144,7 @@
             </Text>
          </children>
       </AnchorPane>
+      <Button fx:id="startbtn" layoutX="186.0" layoutY="204.0" mnemonicParsing="false" onAction="#onStart" text="Start the Conversation!" />
 
   </children>
 </AnchorPane>
