@@ -15,6 +15,7 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.concurrent.Task;
+import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -438,5 +439,10 @@ public class MakingGuessController {
     loadingWheel.setVisible(false);
     loadingText.setVisible(false);
     loadingBackground.setVisible(false);
+  }
+
+  @FXML
+  private void onExit(ActionEvent event) {
+    Platform.exit();
   }
 }

@@ -44,14 +44,7 @@ public class ComputerController {
 
   @FXML private AnchorPane crimeSceneButtonPane;
   @FXML private Arc arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45;
-  @FXML
-  private Button btnNotePad,
-      btnLogIn,
-      btnLogOut,
-      btnLogOut1,
-      btnCalendarTab,
-      btnEmailTab,
-      btnOpenMap;
+  @FXML private Button btnNotePad, btnLogIn, btnLogOut, btnLogOut1, btnCalendarTab, btnEmailTab;
   @FXML private Group fileErrorGroup;
   @FXML
   private ImageView closedBook,

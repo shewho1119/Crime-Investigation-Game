@@ -13,14 +13,18 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -49,22 +53,13 @@ public class ChatController {
       "You: A watch has gone missing from this store, I just need to ask you a few questions.\n\n";
   private static String rivalChatHistory = rivalStartMessage;
 
+  @FXML private AnchorPane mapButtonPane;
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
   @FXML private Label timerLabel3;
-  @FXML private Label lblPerson;
-  @FXML private ImageView cleanerImage;
-  @FXML private ImageView managerImage;
-  @FXML private ImageView manager_noface;
-  @FXML private ImageView rivalImage;
-  @FXML private Label guessRequirementsLabel;
-  @FXML private Arc arcTimer31;
-  @FXML private Arc arcTimer32;
-  @FXML private Arc arcTimer33;
-  @FXML private Arc arcTimer34;
-  @FXML private Arc arcTimer35;
-  @FXML private ImageView mapIcon;
+  @FXML private ImageView cleanerImage, managerImage, manager_noface, rivalImage, mapButtonImage;
+  @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
@@ -85,10 +80,12 @@ public class ChatController {
   @FXML
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
-
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
 
-    addHoverEffect(mapIcon);
+    ColorAdjust colorAdjust = new ColorAdjust();
+    colorAdjust.setSaturation(-1);
+    mapButtonImage.setEffect(colorAdjust);
+    addMapButtonHoverEffect(mapButtonPane, mapButtonImage);
 
     txtInput.setOnKeyPressed(
         event -> {
@@ -161,7 +158,7 @@ public class ChatController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onOpenMap(MouseEvent event) throws ApiProxyException, IOException {
+  private void handleOpenMap(MouseEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
   }
 
@@ -276,8 +273,6 @@ public class ChatController {
         startThinking(txtaChat);
         new Thread(task).start();
       }
-
-      lblPerson.setText(profession);
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
@@ -325,32 +320,38 @@ public class ChatController {
   }
 
   /**
-   * Adds a pop-out hover effect to a button.
+   * Adds a pop-out hover effect to an anchor pane.
    *
+   * @param anchorPane The anchor pane to apply the hover effect.
    * @param imageView The image view to apply the hover effect.
    */
-  private void addHoverEffect(ImageView imageView) {
-    // Create ScaleTransition for hovering (popping out)
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(200), imageView);
+  private void addMapButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
 
-    // Set default scale for the ImageView
     scaleTransition.setFromX(1.0);
     scaleTransition.setFromY(1.0);
 
-    imageView.setOnMouseEntered(
+    anchorPane.setOnMouseEntered(
         event -> {
-          // When the mouse enters, slightly increase the scale
-          scaleTransition.setToX(1.05); // Slightly larger size
+          scaleTransition.setToX(1.05);
           scaleTransition.setToY(1.05);
           scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
         });
 
-    imageView.setOnMouseExited(
+    anchorPane.setOnMouseExited(
         event -> {
-          // When the mouse exits, scale it back to normal size
-          scaleTransition.setToX(1.0); // Normal size
+          scaleTransition.setToX(1.0);
           scaleTransition.setToY(1.0);
           scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
         });
   }
 
