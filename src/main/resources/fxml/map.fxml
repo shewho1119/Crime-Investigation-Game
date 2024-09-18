@@ -16,24 +16,44 @@
             <Image url="@../images/final_map.JPG" />
          </image>
       </ImageView>
-      <ImageView fx:id="bank" fitHeight="165.0" fitWidth="200.0" layoutX="209.0" layoutY="386.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="bankglow" fitHeight="165.0" fitWidth="200.0" layoutX="209.0" layoutY="386.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/bank.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="sunsang" fitHeight="305.0" fitWidth="216.0" layoutX="532.0" layoutY="53.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="sunsangglow" fitHeight="305.0" fitWidth="216.0" layoutX="532.0" layoutY="53.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/sunsang.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="168.0" fitWidth="200.0" layoutX="146.0" layoutY="116.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="serverglow" fitHeight="168.0" fitWidth="200.0" layoutX="146.0" layoutY="116.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/serverroom.png" />
          </image>
       </ImageView>
-      <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="320.0" layoutY="176.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="securityglow" fitHeight="150.0" fitWidth="200.0" layoutX="320.0" layoutY="176.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/sercurityroom.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleanerpop" fitHeight="211.0" fitWidth="252.0" layoutX="385.0" layoutY="374.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleanerpop.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="managerpop" fitHeight="251.0" fitWidth="252.0" layoutX="449.0" layoutY="299.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/managerpop.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="crimescene_pop" fitHeight="244.0" fitWidth="252.0" layoutX="14.0" layoutY="270.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/crimescenepop.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rivalpop" fitHeight="247.0" fitWidth="221.0" layoutX="516.0" layoutY="281.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/rivalpop.png" />
          </image>
       </ImageView>
       <Button fx:id="btnCleaner" layoutX="246.0" layoutY="428.0" mnemonicParsing="false" onMouseClicked="#onPerson" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="88.0" prefWidth="129.0" text="Button" />

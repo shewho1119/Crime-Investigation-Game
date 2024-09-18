@@ -36,6 +36,11 @@ public class MapController {
   @FXML private Arc arcTimer14;
   @FXML private Arc arcTimer15;
 
+  @FXML private ImageView bankglow;
+  @FXML private ImageView sunsangglow;
+  @FXML private ImageView serverglow;
+  @FXML private ImageView securityglow;
+
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
    * required setup when the menu is first displayed.
@@ -44,6 +49,14 @@ public class MapController {
   public void initialize() {
     TimeManager.setLabel(timerLabel1);
     TimeManager.setArcs(arcTimer11, arcTimer12, arcTimer13, arcTimer14, arcTimer15);
+    hideAllGlows();
+  }
+
+  private void hideAllGlows() {
+    bankglow.setVisible(false);
+    sunsangglow.setVisible(false);
+    serverglow.setVisible(false);
+    securityglow.setVisible(false);
   }
 
   /**
@@ -69,11 +82,22 @@ public class MapController {
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
+    hideAllGlows(); // Hide all glows first
+    if (event.getSource() == btnCleaner) {
+      bankglow.setVisible(true); // Show bankglow when hovering over Cleaner button
+    } else if (event.getSource() == btnRival) {
+      sunsangglow.setVisible(true); // Show sunsangglow when hovering over Rival button
+    } else if (event.getSource() == btnManager) {
+      securityglow.setVisible(true); // Show securityglow when hovering over Manager button
+    } else if (event.getSource() == btnCrimeScene) {
+      serverglow.setVisible(true); // Show serverglow when hovering over Crime Scene button
+    }
   }
 
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+    hideAllGlows();
   }
 
   @FXML
