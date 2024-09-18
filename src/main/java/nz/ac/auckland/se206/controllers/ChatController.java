@@ -239,28 +239,41 @@ public class ChatController {
 
   // Method to cycle through the manager images
   private void updateManagerImage() {
-    manager_initial.setVisible(false);
-    manager1.setVisible(false);
-    manager2.setVisible(false);
-    manager3.setVisible(false);
-    manager4.setVisible(false);
+    ImageView currentImage = getManagerCurrentImage();
+    managerImageIndex = (managerImageIndex + 1) % 4;
+    ImageView nextImage = getManagerCurrentImage();
 
+    nextImage.setVisible(true);
+    nextImage.setOpacity(0);
+
+    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
+    fadeOut.setFromValue(1.0);
+    fadeOut.setToValue(0.0);
+
+    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
+    fadeIn.setFromValue(0.0);
+    fadeIn.setToValue(1.0);
+
+    fadeOut.setOnFinished(event -> currentImage.setVisible(false));
+
+    fadeOut.play();
+    manager_initial.setVisible(false);
+    fadeIn.play();
+  }
+
+  private ImageView getManagerCurrentImage() {
     switch (managerImageIndex) {
       case 0:
-        manager1.setVisible(true);
-        break;
+        return manager1;
       case 1:
-        manager2.setVisible(true);
-        break;
+        return manager2;
       case 2:
-        manager3.setVisible(true);
-        break;
+        return manager3;
       case 3:
-        manager4.setVisible(true);
-        break;
+        return manager4;
+      default:
+        return manager_initial;
     }
-
-    managerImageIndex = (managerImageIndex + 1) % 4; // Cycle through 0-3
   }
 
   // Method to cycle through the rival images
