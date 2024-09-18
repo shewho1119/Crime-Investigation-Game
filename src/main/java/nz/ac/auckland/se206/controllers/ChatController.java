@@ -179,46 +179,34 @@ public class ChatController {
 
   /// Method to cycle through the cleaner images
   private void updateCleanerImage() {
-    // Fade out the current image
-    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), getCleanerCurrentImage());
+    ImageView currentImage = getCleanerCurrentImage();
+    cleanerImageIndex = (cleanerImageIndex + 1) % 4;
+    ImageView nextImage = getCleanerCurrentImage();
+
+    // Make sure the next image starts invisible
+    nextImage.setVisible(true);
+    nextImage.setOpacity(0);
+
+    // Create a fade-out transition for the current image
+    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
     fadeOut.setFromValue(1.0);
     fadeOut.setToValue(0.0);
 
+    // Create a fade-in transition for the next image
+    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
+    fadeIn.setFromValue(0.0);
+    fadeIn.setToValue(1.0);
+
+    // When the fade-out finishes, hide the current image to prevent glitching
     fadeOut.setOnFinished(
         event -> {
-          // Hide all cleaner images
-          cleaner_initial.setVisible(false);
-          cleaner1.setVisible(false);
-          cleaner2.setVisible(false);
-          cleaner3.setVisible(false);
-          cleaner4.setVisible(false);
-
-          // Show the next image based on index
-          switch (cleanerImageIndex) {
-            case 0:
-              cleaner1.setVisible(true);
-              break;
-            case 1:
-              cleaner2.setVisible(true);
-              break;
-            case 2:
-              cleaner3.setVisible(true);
-              break;
-            case 3:
-              cleaner4.setVisible(true);
-              break;
-          }
-
-          // Fade in the new image
-          FadeTransition fadeIn =
-              new FadeTransition(Duration.millis(100), getCleanerCurrentImage());
-          fadeIn.setFromValue(0.0);
-          fadeIn.setToValue(1.0);
-          fadeIn.play();
+          currentImage.setVisible(false);
         });
 
+    // Play both transitions simultaneously
     fadeOut.play();
-    cleanerImageIndex = (cleanerImageIndex + 1) % 4; // Cycle through 0-3
+    cleaner_initial.setVisible(false);
+    fadeIn.play();
   }
 
   // Helper method to get the current cleaner ImageView based on the index
@@ -278,28 +266,41 @@ public class ChatController {
 
   // Method to cycle through the rival images
   private void updateRivalImage() {
-    rival_initial.setVisible(false);
-    rival1.setVisible(false);
-    rival2.setVisible(false);
-    rival3.setVisible(false);
-    rival4.setVisible(false);
+    ImageView currentImage = getRivalCurrentImage();
+    rivalImageIndex = (rivalImageIndex + 1) % 4;
+    ImageView nextImage = getRivalCurrentImage();
 
+    nextImage.setVisible(true);
+    nextImage.setOpacity(0);
+
+    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
+    fadeOut.setFromValue(1.0);
+    fadeOut.setToValue(0.0);
+
+    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
+    fadeIn.setFromValue(0.0);
+    fadeIn.setToValue(1.0);
+
+    fadeOut.setOnFinished(event -> currentImage.setVisible(false));
+
+    fadeOut.play();
+    rival_initial.setVisible(false);
+    fadeIn.play();
+  }
+
+  private ImageView getRivalCurrentImage() {
     switch (rivalImageIndex) {
       case 0:
-        rival1.setVisible(true);
-        break;
+        return rival1;
       case 1:
-        rival2.setVisible(true);
-        break;
+        return rival2;
       case 2:
-        rival3.setVisible(true);
-        break;
+        return rival3;
       case 3:
-        rival4.setVisible(true);
-        break;
+        return rival4;
+      default:
+        return rival_initial;
     }
-
-    rivalImageIndex = (rivalImageIndex + 1) % 4; // Cycle through 0-3
   }
 
   /**
