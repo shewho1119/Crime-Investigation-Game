@@ -85,6 +85,11 @@ public class ChatController {
   private Timeline thinkingTimeline;
   private boolean isThinking;
 
+  // Counters to track the current image index for each suspect
+  private int cleanerImageIndex = 0;
+  private int managerImageIndex = 0;
+  private int rivalImageIndex = 0;
+
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;
     managerChatHistory = managerStartMessage;
@@ -138,6 +143,7 @@ public class ChatController {
     switch (profession) {
       case "Cleaner":
         cleanerChatHistory += message + "\n\n";
+        updateCleanerImage();
         break;
       case "Manager":
         managerChatHistory += message + "\n\n";
@@ -167,6 +173,32 @@ public class ChatController {
     btnSend.setDisable(true);
     startThinking(txtaChat);
     new Thread(task).start();
+  }
+
+  /// Method to cycle through the cleaner images
+  private void updateCleanerImage() {
+    cleaner_initial.setVisible(false);
+    cleaner1.setVisible(false);
+    cleaner2.setVisible(false);
+    cleaner3.setVisible(false);
+    cleaner4.setVisible(false);
+
+    switch (cleanerImageIndex) {
+      case 0:
+        cleaner1.setVisible(true);
+        break;
+      case 1:
+        cleaner2.setVisible(true);
+        break;
+      case 2:
+        cleaner3.setVisible(true);
+        break;
+      case 3:
+        cleaner4.setVisible(true);
+        break;
+    }
+
+    cleanerImageIndex = (cleanerImageIndex + 1) % 4; // Cycle through 0-3
   }
 
   /**
