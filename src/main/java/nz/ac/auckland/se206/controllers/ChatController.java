@@ -58,7 +58,26 @@ public class ChatController {
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
   @FXML private Label timerLabel3;
-  @FXML private ImageView cleanerImage, managerImage, manager_noface, rivalImage, mapButtonImage;
+  @FXML
+  private ImageView cleanerImage,
+      managerImage,
+      manager_initial,
+      manager1,
+      manager2,
+      manager3,
+      manager4,
+      rival_initial,
+      rival1,
+      rival2,
+      rival3,
+      rival4,
+      cleaner_initial,
+      cleaner1,
+      cleaner2,
+      cleaner3,
+      cleaner4,
+      rivalImage,
+      mapButtonImage;
   @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
 
   private ChatCompletionRequest chatCompletionRequest;
@@ -215,9 +234,24 @@ public class ChatController {
     switch (profession) {
       case "Cleaner":
         cleanerImage.setVisible(true);
+        cleaner_initial.setVisible(true);
+        playPopOutAnimation(cleaner_initial);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
         managerImage.setVisible(false);
-        manager_noface.setVisible(false);
+        manager_initial.setVisible(false);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
         rivalImage.setVisible(false);
+        rival_initial.setVisible(false);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
         appendChatHistory(cleanerChatHistory);
         if (!cleanerChatHistory.equals(cleanerStartMessage)) {
           firstInteraction = false;
@@ -225,10 +259,24 @@ public class ChatController {
         break;
       case "Manager":
         cleanerImage.setVisible(false);
+        cleaner_initial.setVisible(false);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
         managerImage.setVisible(true);
-        manager_noface.setVisible(true);
-        playPopOutAnimation(manager_noface);
+        manager_initial.setVisible(true);
+        playPopOutAnimation(manager_initial);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
         rivalImage.setVisible(false);
+        rival_initial.setVisible(false);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
         appendChatHistory(managerChatHistory);
         if (!managerChatHistory.equals(managerStartMessage)) {
           firstInteraction = false;
@@ -236,9 +284,24 @@ public class ChatController {
         break;
       case "Rival":
         cleanerImage.setVisible(false);
+        cleaner_initial.setVisible(false);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
         managerImage.setVisible(false);
-        manager_noface.setVisible(false);
+        manager_initial.setVisible(false);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
         rivalImage.setVisible(true);
+        rival_initial.setVisible(true);
+        playPopOutAnimation(rival_initial);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
         appendChatHistory(rivalChatHistory);
         if (!rivalChatHistory.equals(rivalStartMessage)) {
           firstInteraction = false;
