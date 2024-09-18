@@ -79,7 +79,8 @@ public class ChatController {
       rivalImage,
       mapButtonImage;
   @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
-  @FXML private Button startbtn; // Add the start button
+  @FXML private Button startbtn;
+  @FXML private Button contbtn;
   @FXML private ImageView speechbubble;
 
   private ChatCompletionRequest chatCompletionRequest;
@@ -91,6 +92,11 @@ public class ChatController {
   private int cleanerImageIndex = 0;
   private int managerImageIndex = 0;
   private int rivalImageIndex = 0;
+
+  // Variables to track if it's the first visit to each suspect
+  private boolean hasVisitedCleaner = false;
+  private boolean hasVisitedManager = false;
+  private boolean hasVisitedRival = false;
 
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;
@@ -113,6 +119,8 @@ public class ChatController {
     speechbubble.setVisible(false);
     txtInput.setVisible(false);
     btnSend.setVisible(false);
+    contbtn.setVisible(false);
+    startbtn.setVisible(false);
 
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
@@ -140,14 +148,29 @@ public class ChatController {
    */
   @FXML
   private void onStart(ActionEvent event) {
-    // Make chat-related elements visible
+    // Make chat-related elements visible and interactive
+    enableChatElements();
     txtaChat.setVisible(true);
     speechbubble.setVisible(true);
     txtInput.setVisible(true);
     btnSend.setVisible(true);
 
-    // Hide the start button after it's clicked
+    // Hide the start button
     startbtn.setVisible(false);
+  }
+
+  /**
+   * Handles the action of continuing the conversation after revisiting.
+   *
+   * @param event the action event triggered by the continue button
+   */
+  @FXML
+  private void onContinue(ActionEvent event) {
+    // Enable chat elements and allow the user to continue the conversation
+    enableChatElements();
+
+    // Hide the continue button
+    contbtn.setVisible(false);
   }
 
   /**
@@ -390,6 +413,7 @@ public class ChatController {
   public void setProfession(String profession) {
     this.profession = profession;
     boolean firstInteraction = true;
+
     switch (profession) {
       case "Cleaner":
         cleanerImage.setVisible(true);
@@ -414,6 +438,7 @@ public class ChatController {
         appendChatHistory(cleanerChatHistory);
         if (!cleanerChatHistory.equals(cleanerStartMessage)) {
           firstInteraction = false;
+          hasVisitedCleaner = true;
         }
         break;
       case "Manager":
@@ -439,6 +464,7 @@ public class ChatController {
         appendChatHistory(managerChatHistory);
         if (!managerChatHistory.equals(managerStartMessage)) {
           firstInteraction = false;
+          hasVisitedManager = true;
         }
         break;
       case "Rival":
@@ -464,6 +490,36 @@ public class ChatController {
         appendChatHistory(rivalChatHistory);
         if (!rivalChatHistory.equals(rivalStartMessage)) {
           firstInteraction = false;
+          hasVisitedRival = true;
+        }
+        break;
+    }
+
+    switch (profession) {
+      case "Cleaner":
+        if (!hasVisitedCleaner) {
+          showStartButton();
+          // hasVisitedCleaner = true;
+        } else {
+          showContinueButton();
+        }
+        break;
+
+      case "Manager":
+        if (!hasVisitedManager) {
+          showStartButton();
+          // hasVisitedManager = true;
+        } else {
+          showContinueButton();
+        }
+        break;
+
+      case "Rival":
+        if (!hasVisitedRival) {
+          showStartButton();
+          // hasVisitedRival = true;
+        } else {
+          showContinueButton();
         }
         break;
     }
@@ -498,6 +554,49 @@ public class ChatController {
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
+  }
+
+  /** Show the start button when the player is visiting the suspect for the first time. */
+  private void showStartButton() {
+    startbtn.setVisible(true);
+    contbtn.setVisible(false);
+    disableChatElements(); // Initially disable the chat elements
+  }
+
+  /** Show the continue button when the player is revisiting the suspect. */
+  private void showContinueButton() {
+    contbtn.setVisible(true);
+    startbtn.setVisible(false);
+    disableChatElements(); // Make chat elements slightly transparent and disabled
+  }
+
+  /** Disables the chat elements and makes them slightly transparent. */
+  private void disableChatElements() {
+    txtaChat.setOpacity(0.5);
+    txtInput.setOpacity(0.5);
+    btnSend.setOpacity(0.5);
+    speechbubble.setOpacity(0.5);
+    txtaChat.setDisable(true);
+    txtInput.setDisable(true);
+    btnSend.setDisable(true);
+  }
+
+  /** Enables the chat elements and makes them fully visible. */
+  private void enableChatElements() {
+    txtaChat.setOpacity(1.0);
+    txtInput.setOpacity(1.0);
+    btnSend.setOpacity(1.0);
+    speechbubble.setOpacity(1.0);
+
+    // Make sure they are visible
+    txtaChat.setVisible(true);
+    txtInput.setVisible(true);
+    btnSend.setVisible(true);
+    speechbubble.setVisible(true);
+
+    txtaChat.setDisable(false);
+    txtInput.setDisable(false);
+    btnSend.setDisable(false);
   }
 
   /**
