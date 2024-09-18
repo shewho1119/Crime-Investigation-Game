@@ -151,6 +151,7 @@ public class ChatController {
         break;
       case "Rival":
         rivalChatHistory += message + "\n\n";
+        updateRivalImage();
         break;
     }
 
@@ -226,6 +227,32 @@ public class ChatController {
     }
 
     managerImageIndex = (managerImageIndex + 1) % 4; // Cycle through 0-3
+  }
+
+  // Method to cycle through the rival images
+  private void updateRivalImage() {
+    rival_initial.setVisible(false);
+    rival1.setVisible(false);
+    rival2.setVisible(false);
+    rival3.setVisible(false);
+    rival4.setVisible(false);
+
+    switch (rivalImageIndex) {
+      case 0:
+        rival1.setVisible(true);
+        break;
+      case 1:
+        rival2.setVisible(true);
+        break;
+      case 2:
+        rival3.setVisible(true);
+        break;
+      case 3:
+        rival4.setVisible(true);
+        break;
+    }
+
+    rivalImageIndex = (rivalImageIndex + 1) % 4; // Cycle through 0-3
   }
 
   /**
