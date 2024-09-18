@@ -5,6 +5,8 @@ import javafx.animation.KeyFrame;
 import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
@@ -180,6 +182,8 @@ public class ServerController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(0);
           imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
         });
 
     anchorPane.setOnMouseExited(
@@ -189,6 +193,8 @@ public class ServerController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(-1);
           imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
         });
   }
 

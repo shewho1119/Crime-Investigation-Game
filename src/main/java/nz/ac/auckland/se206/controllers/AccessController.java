@@ -14,6 +14,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -420,6 +422,8 @@ public class AccessController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(0);
           imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
         });
 
     anchorPane.setOnMouseExited(
@@ -429,6 +433,8 @@ public class AccessController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(-1);
           imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
         });
   }
 

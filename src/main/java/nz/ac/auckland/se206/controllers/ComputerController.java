@@ -13,7 +13,9 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
+import javafx.scene.Cursor;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -232,6 +234,8 @@ public class ComputerController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(0);
           imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
         });
 
     anchorPane.setOnMouseExited(
@@ -241,6 +245,8 @@ public class ComputerController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(-1);
           imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
         });
   }
 
