@@ -36,7 +36,6 @@ import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ChatController {
@@ -769,7 +768,6 @@ public class ChatController {
       btnSend.setDisable(true);
       Platform.runLater(() -> appendChatMessage(result.getChatMessage()));
 
-      TextToSpeech.speakDiffVoice(result.getChatMessage().getContent(), profession);
       return result.getChatMessage();
     } catch (ApiProxyException e) {
       e.printStackTrace();

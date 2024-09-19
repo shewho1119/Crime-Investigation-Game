@@ -13,6 +13,7 @@ import javafx.scene.shape.Rectangle;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.utils.AudioManager;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 /**
@@ -55,6 +56,7 @@ public class RoomController {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
       TimeManager.startTimer(300, context);
+      AudioManager.playAudio("src/main/resources/sounds/introAudio.mp3");
     }
     TimeManager.setLabel(timerLabel2);
     TimeManager.setArcs(arcTimer21, arcTimer22, arcTimer23, arcTimer24, arcTimer25);
