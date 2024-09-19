@@ -52,6 +52,7 @@ public class ChatController {
   private static String rivalStartMessage =
       "You: We’re investigating the theft of a prototype, and I need to speak with you"
           + " briefly.\n\n";
+
   private static String rivalChatHistory = rivalStartMessage;
 
   @FXML private AnchorPane mapButtonPane;
