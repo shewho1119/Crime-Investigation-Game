@@ -1,6 +1,5 @@
 package nz.ac.auckland.se206.utils;
 
-import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -56,11 +55,7 @@ public class Timer {
   private void onTimerFinished() {
     Platform.runLater(
         () -> {
-          try {
-            App.setRoot("makingGuess");
-          } catch (IOException e) {
-            e.printStackTrace();
-          }
+          App.setRoot("makingGuess");
           context.setState(context.getGuessingState());
         });
   }

@@ -266,20 +266,12 @@ public class MakingGuessController {
                       GuessTimeLimitManager.stopTimer();
                       if (validityBool) {
                         context.setState(context.getGameOverState());
-                        try {
-                          GameOverController.setCorrectSuspect(true);
-                          App.setRoot("gameOverWin");
-                        } catch (IOException e) {
-                          e.printStackTrace();
-                        }
+                        GameOverController.setCorrectSuspect(true);
+                        App.setRoot("gameOverWin");
                       } else {
                         context.setState(context.getGameOverState());
-                        try {
-                          GameOverController.setCorrectSuspect(true);
-                          App.setRoot("gameOverLoss");
-                        } catch (IOException e) {
-                          e.printStackTrace();
-                        }
+                        GameOverController.setCorrectSuspect(true);
+                        App.setRoot("gameOverLoss");
                       }
                     });
               } catch (ApiProxyException e) {
@@ -308,11 +300,7 @@ public class MakingGuessController {
                       GameOverController.setCorrectSuspect(false);
                       GuessTimeLimitManager.stopTimer();
                       context.setState(context.getGameOverState());
-                      try {
-                        App.setRoot("gameOverLoss");
-                      } catch (IOException e) {
-                        e.printStackTrace();
-                      }
+                      App.setRoot("gameOverLoss");
                     });
               } catch (ApiProxyException e) {
                 e.printStackTrace();
