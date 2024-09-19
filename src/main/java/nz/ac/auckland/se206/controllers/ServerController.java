@@ -47,6 +47,7 @@ public class ServerController {
   private double initialX;
   private double initialY;
   private boolean isDragging = false; // Track if the cord is being dragged
+  private boolean idNumberVisible = false; // Track if idNumber is visible
   private Timeline dropAnimation; // Declare dropAnimation as a class-level field
 
   // Boundary box limits
@@ -55,8 +56,10 @@ public class ServerController {
   private final double boxTopY = 235;
   private final double boxBottomY = 275;
 
-  // Boolean flag to check if cord has been moved
+  // Boolean flags to check the state of the cord and ID card
   private boolean hasCordMoved = false; // Track if cord has been moved
+  private boolean cordDropped = false; // Static to persist across scenes
+  private boolean idCardShown = false; // Static to track if ID card is shown
 
   // User list for TableView
   private static final List<String> names =
@@ -105,8 +108,16 @@ public class ServerController {
     crimeSceneButtonImage.setEffect(colorAdjust);
     addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
-    IdCard.setVisible(false);
-    idNumber.setVisible(false);
+    IdCard.setVisible(false); // Hide ID card initially
+    idNumber.setVisible(false); // Hide idNumber initially
+
+    if (cordDropped) {
+      cord2.setVisible(false); // Hide the cord if it has been dropped
+      if (idCardShown) {
+        IdCard.setVisible(true); // Show the ID card if it was previously shown
+        IdCard.toFront(); // Bring ID card to the front
+      }
+    }
 
     // Initialize the table columns
     nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -141,15 +152,11 @@ public class ServerController {
     System.out.println("Key " + event.getCode() + " released");
   }
 
-  /**
-   * Called when the drag is detected on cord2. Start the drag and store the initial mouse
-   * coordinates.
-   */
   @FXML
   private void startDrag(MouseEvent event) {
     initialX = event.getSceneX() - cord2.getLayoutX();
     initialY = event.getSceneY() - cord2.getLayoutY();
-    isDragging = true; // Drag has started, prevent drop animation
+    isDragging = true;
     if (dropAnimation != null) {
       dropAnimation.stop(); // Stop any active drop animation when dragging begins
     }
@@ -162,7 +169,9 @@ public class ServerController {
 
     cord2.setLayoutX(newX);
     cord2.setLayoutY(newY);
-    hasCordMoved = true; // Mark cord as moved
+
+    // Set the flag to true when the cord is moved
+    hasCordMoved = true;
   }
 
   @FXML
@@ -175,6 +184,10 @@ public class ServerController {
     // Check if the cord has already reached Y=600
     if (cord2.getLayoutY() >= 600) {
       cord2.setVisible(false); // Hide the cord for the rest of the game
+      cordDropped = true; // Mark the cord as dropped
+      idCardShown = true; // Ensure the ID card is shown after the cord drops
+      IdCard.setVisible(true); // Show the ID card
+      IdCard.toFront(); // Bring ID card to the front
       return;
     }
 
@@ -186,9 +199,14 @@ public class ServerController {
       // Show the ID card when the cord exits the box
       IdCard.setVisible(true);
       IdCard.toFront(); // Bring ID card to the front
+      idCardShown = true; // Mark that the ID card should remain visible
+
+      if (dropAnimation != null) {
+        dropAnimation.stop(); // Stop any active drop animation
+      }
 
       // Create a new Timeline to animate the drop
-      Timeline dropAnimation = new Timeline();
+      dropAnimation = new Timeline();
       KeyFrame keyFrame =
           new KeyFrame(
               Duration.millis(100),
@@ -200,6 +218,8 @@ public class ServerController {
                   if (newY >= 600) {
                     cord2.setLayoutY(600); // Set the final Y position
                     cord2.setVisible(false); // Hide the cord for the rest of the game
+                    cordDropped = true; // Mark the cord as dropped
+                    idCardShown = true; // Mark that the ID card should remain visible
                     dropAnimation.stop(); // Stop the animation properly
                   } else {
                     cord2.setLayoutY(newY); // Continue moving the cord down
@@ -225,10 +245,21 @@ public class ServerController {
     tableView.setVisible(false);
     btnExitTable.setVisible(false);
 
-    // Only show idNumber if the cord has been moved
+    // Only show idNumber or IdCard if the cord has been moved
     if (hasCordMoved) {
-      idNumber.setVisible(true);
-      idNumber.toFront();
+
+      if (idNumberVisible) {
+        idNumber.setVisible(true);
+        idNumber.toFront();
+      } else {
+        IdCard.setVisible(true);
+        IdCard.toFront();
+      }
+    } else {
+
+      // Hide both idNumber and IdCard if the cord has not been moved
+      idNumber.setVisible(false);
+      IdCard.setVisible(false);
     }
   }
 
@@ -257,6 +288,7 @@ public class ServerController {
     IdCard.setVisible(false);
     idNumber.setVisible(true);
     idNumber.toFront();
+    idNumberVisible = true;
   }
 
   @FXML
@@ -264,6 +296,7 @@ public class ServerController {
     idNumber.setVisible(false);
     IdCard.setVisible(true);
     IdCard.toFront();
+    idNumberVisible = false;
   }
 
   // User class to hold the name, id, and password
@@ -291,12 +324,6 @@ public class ServerController {
     }
   }
 
-  /**
-   * Adds a pop-out hover effect to an anchor pane.
-   *
-   * @param anchorPane The anchor pane to apply the hover effect.
-   * @param imageView The image view to apply the hover effect.
-   */
   private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
     ColorAdjust colorAdjust = new ColorAdjust();
