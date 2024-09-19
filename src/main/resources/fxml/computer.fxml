@@ -28,8 +28,10 @@
          </image>
       </ImageView>
       <Rectangle fx:id="securityLogBanner" arcHeight="5.0" arcWidth="5.0" fill="#c9c9c9" height="38.0" layoutX="174.0" layoutY="125.0" stroke="BLACK" strokeType="INSIDE" visible="false" width="471.0" />
-      <Text fx:id="txtUser" layoutX="609.0" layoutY="462.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User: Security" visible="false" wrappingWidth="78.13671875" />
-      <Text fx:id="txtPass" layoutX="608.0" layoutY="485.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password: 123" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtSecUser" layoutX="605.0" layoutY="461.0" strokeType="OUTSIDE" strokeWidth="0.0" text="   Username:   Security" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtSecPass" layoutX="608.0" layoutY="505.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" Password: @bbleSec" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtMngUser" layoutX="605.0" layoutY="461.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" Username: Tim Cooke" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtMngPass" layoutX="608.0" layoutY="505.0" strokeType="OUTSIDE" strokeWidth="0.0" text="   Password:   @bbleMngr" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
       <Button fx:id="btnNotePad" layoutX="567.0" layoutY="436.0" mnemonicParsing="false" onAction="#onNotePadClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="126.0" prefWidth="149.0" />
       <TextField fx:id="txtFieldUser" layoutX="333.0" layoutY="195.0" promptText="Username..." />
       <TextField fx:id="txtFieldPass" layoutX="333.0" layoutY="233.0" promptText="Password..." />
