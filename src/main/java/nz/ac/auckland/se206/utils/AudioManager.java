@@ -30,6 +30,7 @@ public class AudioManager {
     Media media1 = new Media(new File(backgroundAudioFilePath).toURI().toString());
     backgroundMediaPlayer = new MediaPlayer(media1);
     backgroundMediaPlayer.setVolume(0.4);
+    backgroundMediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
     backgroundMediaPlayer.play();
   }
 
