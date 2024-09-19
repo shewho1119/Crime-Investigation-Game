@@ -17,19 +17,19 @@ public class AudioManager {
   public static void playIntroAudio(String introAudioFilePath) {
     Media media = new Media(new File(introAudioFilePath).toURI().toString());
     mediaPlayer = new MediaPlayer(media);
-    backgroundMediaPlayer.setVolume(0.1);
+    backgroundMediaPlayer.setVolume(0.05);
     mediaPlayer.play();
 
     mediaPlayer.setOnEndOfMedia(
         () -> {
-          backgroundMediaPlayer.setVolume(0.4);
+          backgroundMediaPlayer.setVolume(0.25);
         });
   }
 
   public static void playBackgroundAudio(String backgroundAudioFilePath) {
     Media media1 = new Media(new File(backgroundAudioFilePath).toURI().toString());
     backgroundMediaPlayer = new MediaPlayer(media1);
-    backgroundMediaPlayer.setVolume(0.4);
+    backgroundMediaPlayer.setVolume(0.25);
     backgroundMediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
     backgroundMediaPlayer.play();
   }
