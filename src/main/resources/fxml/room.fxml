@@ -32,26 +32,26 @@
       <Rectangle fx:id="rectDoor" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="208.0" layoutX="398.0" layoutY="130.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="103.0" />
       <Rectangle fx:id="rectServer" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="48.0" layoutX="625.0" layoutY="216.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="67.0" />
       <Rectangle fx:id="rectAccess" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="55.0" layoutX="502.0" layoutY="198.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="31.0" />
-      <Label alignment="CENTER" layoutX="158.0" layoutY="453.0" prefHeight="40.0" prefWidth="474.0" text="SOFTENG206 - Guess Who?" textFill="WHITE">
+      <Label alignment="CENTER" layoutX="158.0" layoutY="456.0" prefHeight="40.0" prefWidth="474.0" text="SOFTENG206 - Guess Who?" textFill="WHITE">
          <font>
             <Font name="System Bold" size="37.0" />
          </font>
       </Label>
       <Pane layoutX="650.0" layoutY="455.0" onMouseEntered="#hoverGuessButton" onMouseExited="#unhoverGuessButton">
          <children>
-            <Button fx:id="btnGuess" disable="true" mnemonicParsing="false" onAction="#handleGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Make a Guess">
+            <Button fx:id="btnGuess" disable="true" layoutY="2.0" mnemonicParsing="false" onAction="#handleGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Make a Guess">
                <font>
                   <Font name="System Bold" size="12.0" />
                </font>
             </Button>
          </children>
       </Pane>
-      <Label fx:id="introductoryInfo" layoutX="14.0" layoutY="512.0" prefHeight="78.0" prefWidth="761.0" text="Abble has created a revolutionary prototype for a new piece of technology. This prototype has been stolen, with 3 key suspects identified. Please search the crime scene for clues and interrogate each of the suspects to identify the thief." textAlignment="CENTER" textFill="WHITE" wrapText="true">
+      <Label fx:id="introductoryInfo" layoutX="14.0" layoutY="512.0" prefHeight="78.0" prefWidth="761.0" text="It is the 29th of June 2007, Abble has just finished the designs for a revolutionary prototype for a new piece of technology. This prototype has been stolen and 3 suspects have been identified. You have been tasked with identifying the thief. Please search the crime scene for clues and interrogate each of the suspects to find evidence." textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
-            <Font name="System Italic" size="16.0" />
+            <Font name="System Italic" size="15.0" />
          </font>
       </Label>
-      <Button fx:id="btnExit" layoutX="14.0" layoutY="455.0" mnemonicParsing="false" onAction="#onExitClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
+      <Button fx:id="btnExit" layoutX="14.0" layoutY="457.0" mnemonicParsing="false" onAction="#onExitClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
