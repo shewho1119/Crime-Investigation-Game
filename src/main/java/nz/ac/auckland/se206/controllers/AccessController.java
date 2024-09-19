@@ -59,77 +59,76 @@ public class AccessController {
 
   private ObservableList<AccessLog> accessLogList;
 
-  // Predefined date for the game (26th December 2024)
+  // Date of the crime (29th June 2007)
   private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 30);
   private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 23th June 2007
 
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
-    new AccessLog("Amy Moore", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 19),
-        LocalTime.of(11, 58),
+        LocalDate.of(2007, 6, 29),
+        LocalTime.of(20, 01),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 25),
-        LocalTime.of(12, 5),
+        LocalDate.of(2007, 6, 28),
+        LocalTime.of(17, 01),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 24),
-        LocalTime.of(11, 59),
+        LocalDate.of(2007, 6, 27),
+        LocalTime.of(17, 03),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 23),
-        LocalTime.of(12, 02),
+        LocalDate.of(2007, 6, 26),
+        LocalTime.of(17, 02),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 22),
-        LocalTime.of(12, 10),
+        LocalDate.of(2007, 6, 25),
+        LocalTime.of(17, 02),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 21),
-        LocalTime.of(12, 13),
+        LocalDate.of(2007, 6, 24),
+        LocalTime.of(17, 06),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 20),
-        LocalTime.of(11, 55),
+        LocalDate.of(2007, 6, 23),
+        LocalTime.of(17, 10),
         "Cleaner",
         "Routine Cleaning"),
-    new AccessLog("James Walker", GAME_DATE, LocalTime.of(15, 0), "Manager", "Server Check"),
     new AccessLog(
-        "James Walker", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Manager", "Audit"),
+        "Timothy Cooke", LocalDate.of(2007, 6, 29), LocalTime.of(19, 0), "Manager", "Server Check"),
     new AccessLog(
-        "James Walker",
-        LocalDate.of(2024, 12, 24),
-        LocalTime.of(15, 45),
+        "Timothy Cooke", LocalDate.of(2007, 6, 26), LocalTime.of(12, 5), "Manager", "Audit"),
+    new AccessLog(
+        "Timothy Cooke",
+        LocalDate.of(2007, 6, 23),
+        LocalTime.of(13, 45),
         "Manager",
         "Server Check"),
     new AccessLog(
-        "James Walker",
-        LocalDate.of(2024, 12, 19),
+        "Timothy Cooke",
+        LocalDate.of(2007, 6, 27),
         LocalTime.of(15, 30),
         "Manager",
         "Server Check"),
-    new AccessLog("David Brown", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check"),
     new AccessLog(
         "David Brown",
-        LocalDate.of(2024, 12, 25),
-        LocalTime.of(17, 10),
+        LocalDate.of(2007, 6, 29),
+        LocalTime.of(18, 11),
         "Security",
-        "Security Check")
+        "Security Check"),
   };
 
   // Lists for random data generation
