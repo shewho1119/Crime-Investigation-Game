@@ -3,9 +3,12 @@
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Line?>
 <?import javafx.scene.shape.Rectangle?>
@@ -13,157 +16,197 @@
 <?import javafx.scene.text.Text?>
 
 <Pane fx:id="gameOverLoss" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #263440;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.GameOverController">
-   <children>
-      <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
-         <image>
-            <Image url="@../images/gameOverImage.png" />
-         </image>
-      </ImageView>
-      <Label alignment="CENTER" layoutX="149.0" layoutY="15.0" text="Game Over! You Lost!" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="48.0" />
-         </font>
-      </Label>
-      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="-20.0" startX="634.0" startY="43.49998474121094" stroke="#e53935" strokeWidth="4.0" />
-      <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="36.0" startX="634.0" startY="43.49998474121094" stroke="#e53935" strokeWidth="4.0" />
-      <Label alignment="CENTER" layoutX="152.0" layoutY="102.0" prefHeight="40.0" prefWidth="487.0" text="Sunsang got the prototype and sold it as their own, making millions." textFill="WHITE">
-         <font>
-            <Font name="System Italic" size="16.0" />
-         </font>
-      </Label>
-      <Label fx:id="txtWrongSuspect" alignment="CENTER" contentDisplay="CENTER" layoutX="151.0" layoutY="86.0" prefHeight="25.0" prefWidth="487.0" text="You arrested the wrong suspect and the real thief got away." textFill="WHITE" visible="false">
-         <font>
-            <Font name="System Italic" size="16.0" />
-         </font>
-      </Label>
-      <Label fx:id="txtCorrectSuspect" alignment="CENTER" contentDisplay="CENTER" layoutX="70.0" layoutY="86.0" prefHeight="25.0" prefWidth="653.0" text="You arrested the correct suspect but your reason wasn't good enough so the thief was released." textFill="WHITE" visible="false">
-         <font>
-            <Font name="System Italic" size="16.0" />
-         </font>
-      </Label>
-      <Label fx:id="noArrest" alignment="CENTER" contentDisplay="CENTER" layoutX="151.0" layoutY="86.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="25.0" prefWidth="487.0" text="You didn't arrest a suspect due to an incomplete guess." textFill="WHITE" visible="false">
-         <font>
-            <Font name="System Italic" size="16.0" />
-         </font>
-      </Label>
-      <TextArea fx:id="txtAreaReason" editable="false" focusTraversable="false" layoutX="38.0" layoutY="401.0" pickOnBounds="false" prefHeight="144.0" prefWidth="713.0" style="-fx-background-color: #263440; -fx-control-inner-background: #263440;" visible="false" wrapText="true">
-         <font>
-            <Font size="15.0" />
-         </font>
-      </TextArea>
-      <Text fx:id="noInfo" fill="#e53935" layoutX="182.0" layoutY="453.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You didn't select a thief or give a reason. Consider playing again to give it another go or you can reveal the answer to see what you may have missed." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Text>
-      <Text fx:id="noReason" fill="#e53935" layoutX="138.0" layoutY="444.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You selected a thief but didn't give a reason. You can select from the buttons below to see if you guessed the right thief or to view the correct answer and reasoning, or you can try again and look for clues so you can justify your choice." textAlignment="CENTER" visible="false" wrappingWidth="514.13671875">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Text>
-      <Text fx:id="noSuspect" fill="#e53935" layoutX="180.0" layoutY="461.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You didn't select a thief. Consider playing again to give it another go or you can reveal the answer to see what you may have missed." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Text>
-      <Group fx:id="noRevealThiefButtons" layoutX="174.0" layoutY="550.0" visible="false">
-         <children>
-            <Button fx:id="btnPlayAgain" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Play Again">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnExit" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnViewAnswer" layoutX="157.0" layoutY="3.0" mnemonicParsing="false" onAction="#onViewAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="View Answer">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnHideAnswer" layoutX="157.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Hide Answer" visible="false">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-         </children>
-      </Group>
-      <Group fx:id="revealThiefButtons" layoutX="99.0" layoutY="550.0" visible="false">
-         <children>
-            <Button fx:id="btnPlayAgain1" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Play Again">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnExit1" layoutX="464.0" layoutY="3.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnViewAnswer1" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onViewAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="View Answer">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnHideAnswer1" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Hide Answer" visible="false">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnRevealThief1" layoutX="157.0" layoutY="3.0" mnemonicParsing="false" onAction="#onRevealThief" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Reveal Thief">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-         </children>
-      </Group>
-      <Group fx:id="showFeedbackButtons" layoutX="99.0" layoutY="550.0" visible="false">
-         <children>
-            <Button fx:id="btnPlayAgain2" layoutX="-13.0" layoutY="3.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Play Again">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnExit2" layoutX="476.0" layoutY="3.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Exit">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnViewAnswer2" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onViewAnswer" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="View Answer">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnHideAnswer2" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideAnswer" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Hide Answer" visible="false">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnShowFeedback2" layoutX="151.0" layoutY="3.0" mnemonicParsing="false" onAction="#onShowFeedback" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Show Feedback">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-            <Button fx:id="btnHideFeedback2" layoutX="151.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideFeedback" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Hide Feedback" visible="false">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
-         </children>
-      </Group>
-      <Text fx:id="txtAnswer" layoutX="374.0" layoutY="251.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Answer" visible="false" wrappingWidth="39.13671875" />
-      <Rectangle fx:id="revealBackground" arcHeight="5.0" arcWidth="5.0" fill="#000000bf" height="144.0" layoutX="252.0" layoutY="211.0" stroke="BLACK" strokeType="INSIDE" visible="false" width="283.0" />
-      <Text fx:id="correctReveal" fill="WHITE" layoutX="260.0" layoutY="241.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You guessed the thief correctly! The manager (Timothy Cooke) was the thief. Now you should try and find some evidence to back up your guess." textAlignment="CENTER" visible="false" wrappingWidth="269.306640625">
-         <font>
-            <Font name="System Bold Italic" size="18.0" />
-         </font>
-      </Text>
-      <Text fx:id="incorrectReveal" fill="WHITE" layoutX="260.0" layoutY="241.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You guessed incorrectly! The manager (Timothy Cooke) was the thief. You should give it another go and see if you can find the relevant evidence." textAlignment="CENTER" visible="false" wrappingWidth="269.306640625">
-         <font>
-            <Font name="System Bold Italic" size="18.0" />
-         </font>
-      </Text>
-   </children>
+  <children>
+    <ImageView fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+        <image>
+          <Image url="@../images/gameOverImage.png" />
+        </image>
+    </ImageView>
+    <Label alignment="CENTER" layoutX="149.0" layoutY="15.0" text="Game Over! You Lost!" textFill="WHITE">
+        <font>
+          <Font name="System Bold" size="48.0" />
+        </font>
+    </Label>
+    <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="-20.0" startX="634.0" startY="43.49998474121094" stroke="#e53935" strokeWidth="4.0" />
+    <Line endX="153.0" endY="43.5" layoutX="1.0" layoutY="36.0" startX="634.0" startY="43.49998474121094" stroke="#e53935" strokeWidth="4.0" />
+    <Label alignment="CENTER" layoutX="152.0" layoutY="102.0" prefHeight="40.0" prefWidth="487.0" text="Sunsang got the prototype and sold it as their own, making millions." textFill="WHITE">
+        <font>
+          <Font name="System Italic" size="16.0" />
+        </font>
+    </Label>
+    <Label fx:id="txtWrongSuspect" alignment="CENTER" contentDisplay="CENTER" layoutX="151.0" layoutY="86.0" prefHeight="25.0" prefWidth="487.0" text="You arrested the wrong suspect and the real thief got away." textFill="WHITE" visible="false">
+        <font>
+          <Font name="System Italic" size="16.0" />
+        </font>
+    </Label>
+    <Label fx:id="txtCorrectSuspect" alignment="CENTER" contentDisplay="CENTER" layoutX="70.0" layoutY="86.0" prefHeight="25.0" prefWidth="653.0" text="You arrested the correct suspect but your reason wasn't good enough so the thief was released." textFill="WHITE" visible="false">
+        <font>
+          <Font name="System Italic" size="16.0" />
+        </font>
+    </Label>
+    <Label fx:id="noArrest" alignment="CENTER" contentDisplay="CENTER" layoutX="151.0" layoutY="86.0" nodeOrientation="LEFT_TO_RIGHT" prefHeight="25.0" prefWidth="487.0" text="You didn't arrest a suspect due to an incomplete guess." textFill="WHITE" visible="false">
+        <font>
+          <Font name="System Italic" size="16.0" />
+        </font>
+    </Label>
+    <TextArea fx:id="txtAreaReason" editable="false" focusTraversable="false" layoutX="38.0" layoutY="401.0" pickOnBounds="false" prefHeight="144.0" prefWidth="713.0" style="-fx-background-color: #263440; -fx-control-inner-background: #263440;" visible="false" wrapText="true">
+        <font>
+          <Font size="15.0" />
+        </font>
+    </TextArea>
+    <Text fx:id="noInfo" fill="#e53935" layoutX="182.0" layoutY="453.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You didn't select a thief or give a reason. Consider playing again to give it another go or you can reveal the answer to see what you may have missed." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
+        <font>
+          <Font name="System Bold" size="18.0" />
+        </font>
+    </Text>
+    <Text fx:id="noReason" fill="#e53935" layoutX="138.0" layoutY="444.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You selected a thief but didn't give a reason. You can select from the buttons below to see if you guessed the right thief or to view the correct answer and reasoning, or you can try again and look for clues so you can justify your choice." textAlignment="CENTER" visible="false" wrappingWidth="514.13671875">
+        <font>
+          <Font name="System Bold" size="18.0" />
+        </font>
+    </Text>
+    <Text fx:id="noSuspect" fill="#e53935" layoutX="180.0" layoutY="461.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You didn't select a thief. Consider playing again to give it another go or you can reveal the answer to see what you may have missed." textAlignment="CENTER" visible="false" wrappingWidth="428.13671875">
+        <font>
+          <Font name="System Bold" size="18.0" />
+        </font>
+    </Text>
+    <Group fx:id="noRevealThiefButtons" layoutX="174.0" layoutY="550.0" visible="false">
+        <children>
+          <Button fx:id="btnPlayAgain" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Play Again">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnExit" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnViewAnswer" layoutX="157.0" layoutY="3.0" mnemonicParsing="false" onAction="#onViewAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="View Answer">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnHideAnswer" layoutX="157.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Hide Answer" visible="false">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+        </children>
+    </Group>
+    <Group fx:id="revealThiefButtons" layoutX="99.0" layoutY="550.0" visible="false">
+        <children>
+          <Button fx:id="btnPlayAgain1" layoutX="5.0" layoutY="3.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Play Again">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnExit1" layoutX="464.0" layoutY="3.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnViewAnswer1" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onViewAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="View Answer">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnHideAnswer1" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideAnswer" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Hide Answer" visible="false">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnRevealThief1" layoutX="157.0" layoutY="3.0" mnemonicParsing="false" onAction="#onRevealThief" prefHeight="37.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Reveal Thief">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+        </children>
+    </Group>
+    <Group fx:id="showFeedbackButtons" layoutX="99.0" layoutY="550.0" visible="false">
+        <children>
+          <Button fx:id="btnPlayAgain2" layoutX="-13.0" layoutY="3.0" mnemonicParsing="false" onAction="#onPlayAgain" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Play Again">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnExit2" layoutX="476.0" layoutY="3.0" mnemonicParsing="false" onAction="#onExitClick" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Exit">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnViewAnswer2" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onViewAnswer" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="View Answer">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnHideAnswer2" layoutX="311.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideAnswer" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Hide Answer" visible="false">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnShowFeedback2" layoutX="151.0" layoutY="3.0" mnemonicParsing="false" onAction="#onShowFeedback" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Show Feedback">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+          <Button fx:id="btnHideFeedback2" layoutX="151.0" layoutY="3.0" mnemonicParsing="false" onAction="#onHideFeedback" prefHeight="37.0" prefWidth="137.0" stylesheets="@../css/buttons.css" text="Hide Feedback" visible="false">
+              <font>
+                <Font name="System Bold" size="12.0" />
+              </font>
+          </Button>
+        </children>
+    </Group>
+    <Rectangle fx:id="revealBackground" arcHeight="5.0" arcWidth="5.0" fill="#000000bf" height="144.0" layoutX="252.0" layoutY="211.0" stroke="BLACK" strokeType="INSIDE" visible="false" width="283.0" />
+    <Text fx:id="correctReveal" fill="WHITE" layoutX="260.0" layoutY="241.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You guessed the thief correctly! The manager (Timothy Cooke) was the thief. Now you should try and find some evidence to back up your guess." textAlignment="CENTER" visible="false" wrappingWidth="269.306640625">
+        <font>
+          <Font name="System Bold Italic" size="18.0" />
+        </font>
+    </Text>
+    <Text fx:id="incorrectReveal" fill="WHITE" layoutX="260.0" layoutY="241.0" strokeType="OUTSIDE" strokeWidth="0.0" text="You guessed incorrectly! The manager (Timothy Cooke) was the thief. You should give it another go and see if you can find the relevant evidence." textAlignment="CENTER" visible="false" wrappingWidth="269.306640625">
+        <font>
+          <Font name="System Bold Italic" size="18.0" />
+        </font>
+    </Text>
+    <TabPane fx:id="tabPane" layoutX="67.0" layoutY="143.0" prefHeight="242.0" prefWidth="653.0" style="-fx-border-color: black; -fx-border-width: 3;" visible="false">
+      <tabs>
+          <Tab closable="false" style="-fx-font-weight: bold;" text="Thief">
+              <AnchorPane>
+                  <TextArea fx:id="txtThiefInfo" editable="false" prefHeight="214.0" prefWidth="653.0" wrapText="true">
+                     <font>
+                        <Font size="15.0" />
+                     </font></TextArea>
+              </AnchorPane>
+          </Tab>
+          <Tab closable="false" style="-fx-font-weight: bold;" text="What Happened/Story">
+              <AnchorPane>
+                  <TextArea fx:id="txtWhatHappened" editable="false" prefHeight="214.0" prefWidth="653.0" wrapText="true">
+                     <font>
+                        <Font size="15.0" />
+                     </font></TextArea>
+              </AnchorPane>
+          </Tab>
+          <Tab closable="false" style="-fx-font-weight: bold;" text="Clues">
+              <AnchorPane>
+                  <TextArea fx:id="txtClues" editable="false" prefHeight="214.0" prefWidth="653.0" wrapText="true">
+                     <font>
+                        <Font size="15.0" />
+                     </font></TextArea>
+              </AnchorPane>
+          </Tab>
+            <Tab closable="false" style="-fx-font-weight: bold;" text="Other Info">
+               <content>
+                  <AnchorPane>
+                     <children>
+                        <TextArea fx:id="txtOtherInfo" editable="false" prefHeight="214.0" prefWidth="653.0" wrapText="true">
+                           <font>
+                              <Font size="15.0" />
+                           </font>
+                        </TextArea>
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+      </tabs>
+    </TabPane>
+  </children>
 </Pane>

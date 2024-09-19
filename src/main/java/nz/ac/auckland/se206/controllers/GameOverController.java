@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -30,35 +31,28 @@ public class GameOverController {
   private static boolean correctSuspect;
   private static boolean reasonValidity = false;
 
-  @FXML private TextArea txtAreaReason;
-  @FXML private Label txtWrongSuspect;
-  @FXML private Label txtCorrectSuspect;
-  @FXML private Label noArrest;
-  @FXML private Text noInfo;
-  @FXML private Text noSuspect;
-  @FXML private Text noReason;
-  @FXML private Button btnPlayAgain;
-  @FXML private Button btnExit;
-  @FXML private Button btnViewAnswer;
-  @FXML private Button btnHideAnswer;
-  @FXML private Button btnPlayAgain1;
-  @FXML private Button btnExit1;
-  @FXML private Button btnViewAnswer1;
-  @FXML private Button btnHideAnswer1;
-  @FXML private Button btnRevealThief1;
-  @FXML private Button btnPlayAgain2;
-  @FXML private Button btnExit2;
-  @FXML private Button btnViewAnswer2;
-  @FXML private Button btnHideAnswer2;
-  @FXML private Button btnShowFeedback2;
-  @FXML private Button btnHideFeedback2;
-  @FXML private Group revealThiefButtons;
-  @FXML private Group noRevealThiefButtons;
-  @FXML private Group showFeedbackButtons;
+  @FXML
+  private Button btnPlayAgain,
+      btnExit,
+      btnViewAnswer,
+      btnHideAnswer,
+      btnPlayAgain1,
+      btnExit1,
+      btnViewAnswer1,
+      btnHideAnswer1,
+      btnRevealThief1,
+      btnPlayAgain2,
+      btnExit2,
+      btnViewAnswer2,
+      btnHideAnswer2,
+      btnShowFeedback2,
+      btnHideFeedback2;
+  @FXML private Group revealThiefButtons, noRevealThiefButtons, showFeedbackButtons;
+  @FXML private Label txtWrongSuspect, txtCorrectSuspect, noArrest;
   @FXML private Rectangle revealBackground;
-  @FXML private Text correctReveal;
-  @FXML private Text incorrectReveal;
-  @FXML private Text txtAnswer;
+  @FXML private TabPane tabPane;
+  @FXML private Text noInfo, noSuspect, noReason, correctReveal, incorrectReveal;
+  @FXML private TextArea txtThiefInfo, txtWhatHappened, txtClues, txtOtherInfo, txtAreaReason;
 
   public static void setText(String text) {
     reasonText = text;
@@ -188,8 +182,49 @@ public class GameOverController {
 
   @FXML
   void onViewAnswer(ActionEvent event) throws IOException {
-    App.setRoot("answer");
-    txtAnswer.setVisible(true);
+    txtThiefInfo.setText("The thief was Timothy Cooke (the manager).");
+    txtWhatHappened.setText(
+        "Timothy Cooke was passed over for a promotion and because of this started looking"
+            + " for work elsewhere. He was offered a job by Abble's main competitor, Sunsang, but"
+            + " the offer was conditional that he brought the designs for Abble's new prototype"
+            + " with him. On the 29th of June 2007 Timothy accessed the server room using his"
+            + " access card, he removed the drive containing the designs and took them to Sunsang's"
+            + " office. During this time, the cleaner, Amy Moore, entered the server room to clean"
+            + " (later than normal due to visiting her daughter in the hospital). This is when the"
+            + " missing drive was discovered, she promptly contacted PI Masters, who sent an"
+            + " investigator. Later that night, Timothy went to the security room to delete the"
+            + " footage of him in the server room and just as he was finishing up, the investigator"
+            + " walked in question him.");
+
+    txtClues.setText(
+        "1. Through logging into the security account on the computer, you can see a video file was"
+            + " deleted remotely from the security room and you can see the time of the video which"
+            + " can be assumed to be the time of the crime.\n"
+            + "2. Logging into the manager's account on the computer will show you his emails and"
+            + " his calendar. The emails show that he was passed over for the promotion suggesting"
+            + " a motive and the calendar shows he wasn't in a meeting until 8pm like he said he"
+            + " was, invalidating his alibi.\n"
+            + "3. Checking the access card reader will also show you that the cleaner and the"
+            + " manager were the only two out of the 3 suspects to access the server room on the"
+            + " day of the theft.\n"
+            + "4. By interacting with the server, you can find someone's id card which you can"
+            + " match up to the manager by checking the employee database.");
+    txtOtherInfo.setText(
+        "Both Amy Moore (the cleaner) and David Brown (the new employee) may have appeared to have"
+            + " strong motives due to Amy's tough financial situation and David's previous working"
+            + " relationship with their biggest competitor, there is no other evidence to suggest"
+            + " that they had any involvement.\n"
+            + "Amy Moore usually cleans the server room earlier in the day but cleaned it at 8pm on"
+            + " this day due to needing to be in the hospital with her daughter. She was at the"
+            + " hospital the entire day until she came to Abble to do her cleaning for the day when"
+            + " she discovered the missing drive.\n"
+            + "David Brown spent his day moving everything out of his onld office so that he can"
+            + " settle into his new job at Abble. Although he didn't leave Sunsang on bad terms, he"
+            + " still didn't steal the drive.\n"
+            + "Through talking to the suspects, Timothy Cooke will tell you that he is in the"
+            + " security room trying to figure out who the thief is, because Amy told him the drive"
+            + " was stolen, but if you ask Amy, she will tell you that she never told Timothy.");
+    tabPane.setVisible(true);
     btnViewAnswer.setVisible(false);
     btnViewAnswer1.setVisible(false);
     btnViewAnswer2.setVisible(false);
@@ -200,7 +235,7 @@ public class GameOverController {
 
   @FXML
   void onHideAnswer(ActionEvent event) {
-    txtAnswer.setVisible(false);
+    tabPane.setVisible(false);
     btnViewAnswer.setVisible(true);
     btnViewAnswer1.setVisible(true);
     btnViewAnswer2.setVisible(true);
