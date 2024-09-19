@@ -44,15 +44,17 @@ public class ChatController {
 
   private static GameStateContext context = GameStateContext.getInstance();
   private static String cleanerStartMessage =
-      "You: Hi, I just need to ask you a few questions about a certain product being stolen.\n\n";
+      "You: Hi, I need to ask you some questions about a recent theft involving a revolutionary"
+          + " prototype.\n\n";
   private static String cleanerChatHistory = cleanerStartMessage;
   private static String managerStartMessage =
-      "You: Hi, I just need to ask you a few questions about your new product being stolen under"
-          + " your management\n\n";
+      "You: Hi, I just need a moment of your time to ask about the missing prototype stolen from"
+          + " Abble.\n\n";
   private static String managerChatHistory = managerStartMessage;
   private static String rivalStartMessage =
-      "You: A server has gone missing from this company, I just need to ask you a few"
-          + " questions.\n\n";
+      "You: We’re investigating the theft of a prototype, and I need to speak with you"
+          + " briefly.\n\n";
+
   private static String rivalChatHistory = rivalStartMessage;
 
   @FXML private AnchorPane mapButtonPane;
@@ -60,13 +62,45 @@ public class ChatController {
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
   @FXML private Label timerLabel3;
-  @FXML private ImageView cleanerImage, managerImage, manager_noface, rivalImage, mapButtonImage;
+  @FXML
+  private ImageView cleanerImage,
+      managerImage,
+      manager_initial,
+      manager1,
+      manager2,
+      manager3,
+      manager4,
+      rival_initial,
+      rival1,
+      rival2,
+      rival3,
+      rival4,
+      cleaner_initial,
+      cleaner1,
+      cleaner2,
+      cleaner3,
+      cleaner4,
+      rivalImage,
+      mapButtonImage;
   @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
+  @FXML private Button startbtn;
+  @FXML private Button contbtn;
+  @FXML private ImageView speechbubble;
 
   private ChatCompletionRequest chatCompletionRequest;
   private String profession;
   private Timeline thinkingTimeline;
   private boolean isThinking;
+
+  // Counters to track the current image index for each suspect
+  private int cleanerImageIndex = 0;
+  private int managerImageIndex = 0;
+  private int rivalImageIndex = 0;
+
+  // Variables to track if it's the first visit to each suspect
+  private boolean hasVisitedCleaner = false;
+  private boolean hasVisitedManager = false;
+  private boolean hasVisitedRival = false;
 
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;
@@ -83,6 +117,14 @@ public class ChatController {
   public void initialize() throws ApiProxyException {
     TimeManager.setLabel(timerLabel3);
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
+
+    // Initially hide the conversation elements
+    txtaChat.setVisible(false);
+    speechbubble.setVisible(false);
+    txtInput.setVisible(false);
+    btnSend.setVisible(false);
+    contbtn.setVisible(false);
+    startbtn.setVisible(false);
 
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
@@ -104,6 +146,38 @@ public class ChatController {
   }
 
   /**
+   * Handles the start of the conversation.
+   *
+   * <p>This method makes the chat elements visible and hides the start button.
+   */
+  @FXML
+  private void onStart(ActionEvent event) {
+    // Make chat-related elements visible and interactive
+    enableChatElements();
+    txtaChat.setVisible(true);
+    speechbubble.setVisible(true);
+    txtInput.setVisible(true);
+    btnSend.setVisible(true);
+
+    // Hide the start button
+    startbtn.setVisible(false);
+  }
+
+  /**
+   * Handles the action of continuing the conversation after revisiting.
+   *
+   * @param event the action event triggered by the continue button
+   */
+  @FXML
+  private void onContinue(ActionEvent event) {
+    // Enable chat elements and allow the user to continue the conversation
+    enableChatElements();
+
+    // Hide the continue button
+    contbtn.setVisible(false);
+  }
+
+  /**
    * Handles the action of sending a message to the GPT model.
    *
    * @param event the action event triggered by the send button
@@ -121,12 +195,15 @@ public class ChatController {
     switch (profession) {
       case "Cleaner":
         cleanerChatHistory += message + "\n\n";
+        updateCleanerImage();
         break;
       case "Manager":
         managerChatHistory += message + "\n\n";
+        updateManagerImage();
         break;
       case "Rival":
         rivalChatHistory += message + "\n\n";
+        updateRivalImage();
         break;
     }
 
@@ -150,6 +227,132 @@ public class ChatController {
     btnSend.setDisable(true);
     startThinking(txtaChat);
     new Thread(task).start();
+  }
+
+  /// Method to cycle through the cleaner images
+  private void updateCleanerImage() {
+    ImageView currentImage = getCleanerCurrentImage();
+    cleanerImageIndex = (cleanerImageIndex + 1) % 4;
+    ImageView nextImage = getCleanerCurrentImage();
+
+    // Make sure the next image starts invisible
+    nextImage.setVisible(true);
+    nextImage.setOpacity(0);
+
+    // Create a fade-out transition for the current image
+    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
+    fadeOut.setFromValue(1.0);
+    fadeOut.setToValue(0.0);
+
+    // Create a fade-in transition for the next image
+    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
+    fadeIn.setFromValue(0.0);
+    fadeIn.setToValue(1.0);
+
+    // When the fade-out finishes, hide the current image to prevent glitching
+    fadeOut.setOnFinished(
+        event -> {
+          currentImage.setVisible(false);
+        });
+
+    // Play both transitions simultaneously
+    fadeOut.play();
+    cleaner_initial.setVisible(false);
+    fadeIn.play();
+  }
+
+  // Helper method to get the current cleaner ImageView based on the index
+  private ImageView getCleanerCurrentImage() {
+    switch (cleanerImageIndex) {
+      case 0:
+        return cleaner1;
+      case 1:
+        return cleaner2;
+      case 2:
+        return cleaner3;
+      case 3:
+        return cleaner4;
+      default:
+        return cleaner_initial;
+    }
+  }
+
+  // Method to cycle through the manager images
+  private void updateManagerImage() {
+    ImageView currentImage = getManagerCurrentImage();
+    managerImageIndex = (managerImageIndex + 1) % 4;
+    ImageView nextImage = getManagerCurrentImage();
+
+    nextImage.setVisible(true);
+    nextImage.setOpacity(0);
+
+    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
+    fadeOut.setFromValue(1.0);
+    fadeOut.setToValue(0.0);
+
+    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
+    fadeIn.setFromValue(0.0);
+    fadeIn.setToValue(1.0);
+
+    fadeOut.setOnFinished(event -> currentImage.setVisible(false));
+
+    fadeOut.play();
+    manager_initial.setVisible(false);
+    fadeIn.play();
+  }
+
+  private ImageView getManagerCurrentImage() {
+    switch (managerImageIndex) {
+      case 0:
+        return manager1;
+      case 1:
+        return manager2;
+      case 2:
+        return manager3;
+      case 3:
+        return manager4;
+      default:
+        return manager_initial;
+    }
+  }
+
+  // Method to cycle through the rival images
+  private void updateRivalImage() {
+    ImageView currentImage = getRivalCurrentImage();
+    rivalImageIndex = (rivalImageIndex + 1) % 4;
+    ImageView nextImage = getRivalCurrentImage();
+
+    nextImage.setVisible(true);
+    nextImage.setOpacity(0);
+
+    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
+    fadeOut.setFromValue(1.0);
+    fadeOut.setToValue(0.0);
+
+    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
+    fadeIn.setFromValue(0.0);
+    fadeIn.setToValue(1.0);
+
+    fadeOut.setOnFinished(event -> currentImage.setVisible(false));
+
+    fadeOut.play();
+    rival_initial.setVisible(false);
+    fadeIn.play();
+  }
+
+  private ImageView getRivalCurrentImage() {
+    switch (rivalImageIndex) {
+      case 0:
+        return rival1;
+      case 1:
+        return rival2;
+      case 2:
+        return rival3;
+      case 3:
+        return rival4;
+      default:
+        return rival_initial;
+    }
   }
 
   /**
@@ -214,36 +417,113 @@ public class ChatController {
   public void setProfession(String profession) {
     this.profession = profession;
     boolean firstInteraction = true;
+
     switch (profession) {
       case "Cleaner":
         cleanerImage.setVisible(true);
+        cleaner_initial.setVisible(true);
+        playPopOutAnimation(cleaner_initial);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
         managerImage.setVisible(false);
-        manager_noface.setVisible(false);
+        manager_initial.setVisible(false);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
         rivalImage.setVisible(false);
+        rival_initial.setVisible(false);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
         appendChatHistory(cleanerChatHistory);
         if (!cleanerChatHistory.equals(cleanerStartMessage)) {
           firstInteraction = false;
+          hasVisitedCleaner = true;
         }
         break;
       case "Manager":
         cleanerImage.setVisible(false);
+        cleaner_initial.setVisible(false);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
         managerImage.setVisible(true);
-        manager_noface.setVisible(true);
-        playPopOutAnimation(manager_noface);
+        manager_initial.setVisible(true);
+        playPopOutAnimation(manager_initial);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
         rivalImage.setVisible(false);
+        rival_initial.setVisible(false);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
         appendChatHistory(managerChatHistory);
         if (!managerChatHistory.equals(managerStartMessage)) {
           firstInteraction = false;
+          hasVisitedManager = true;
         }
         break;
       case "Rival":
         cleanerImage.setVisible(false);
+        cleaner_initial.setVisible(false);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
         managerImage.setVisible(false);
-        manager_noface.setVisible(false);
+        manager_initial.setVisible(false);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
         rivalImage.setVisible(true);
+        rival_initial.setVisible(true);
+        playPopOutAnimation(rival_initial);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
         appendChatHistory(rivalChatHistory);
         if (!rivalChatHistory.equals(rivalStartMessage)) {
           firstInteraction = false;
+          hasVisitedRival = true;
+        }
+        break;
+    }
+
+    switch (profession) {
+      case "Cleaner":
+        if (!hasVisitedCleaner) {
+          showStartButton();
+          // hasVisitedCleaner = true;
+        } else {
+          showContinueButton();
+        }
+        break;
+
+      case "Manager":
+        if (!hasVisitedManager) {
+          showStartButton();
+          // hasVisitedManager = true;
+        } else {
+          showContinueButton();
+        }
+        break;
+
+      case "Rival":
+        if (!hasVisitedRival) {
+          showStartButton();
+          // hasVisitedRival = true;
+        } else {
+          showContinueButton();
         }
         break;
     }
@@ -280,6 +560,49 @@ public class ChatController {
     }
   }
 
+  /** Show the start button when the player is visiting the suspect for the first time. */
+  private void showStartButton() {
+    startbtn.setVisible(true);
+    contbtn.setVisible(false);
+    disableChatElements(); // Initially disable the chat elements
+  }
+
+  /** Show the continue button when the player is revisiting the suspect. */
+  private void showContinueButton() {
+    contbtn.setVisible(true);
+    startbtn.setVisible(false);
+    disableChatElements(); // Make chat elements slightly transparent and disabled
+  }
+
+  /** Disables the chat elements and makes them slightly transparent. */
+  private void disableChatElements() {
+    txtaChat.setOpacity(0.5);
+    txtInput.setOpacity(0.5);
+    btnSend.setOpacity(0.5);
+    speechbubble.setOpacity(0.5);
+    txtaChat.setDisable(true);
+    txtInput.setDisable(true);
+    btnSend.setDisable(true);
+  }
+
+  /** Enables the chat elements and makes them fully visible. */
+  private void enableChatElements() {
+    txtaChat.setOpacity(1.0);
+    txtInput.setOpacity(1.0);
+    btnSend.setOpacity(1.0);
+    speechbubble.setOpacity(1.0);
+
+    // Make sure they are visible
+    txtaChat.setVisible(true);
+    txtInput.setVisible(true);
+    btnSend.setVisible(true);
+    speechbubble.setVisible(true);
+
+    txtaChat.setDisable(false);
+    txtInput.setDisable(false);
+    btnSend.setDisable(false);
+  }
+
   /**
    * Plays a pop-out animation on the given ImageView.
    *
@@ -287,7 +610,7 @@ public class ChatController {
    */
   private void playPopOutAnimation(ImageView imageView) {
     // Set the image to start from below the screen (adjust based on layout)
-    imageView.setTranslateY(600); // Assume 600 is below the screen. Adjust based on layout.
+    imageView.setTranslateY(600);
 
     // Create a TranslateTransition to move the image upwards
     TranslateTransition translateTransition =
