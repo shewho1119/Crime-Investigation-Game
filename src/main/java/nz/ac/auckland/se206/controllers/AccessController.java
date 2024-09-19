@@ -255,7 +255,6 @@ public class AccessController {
     for (int i = 0; i < count; i++) {
       String randomName = names.get(random.nextInt(names.size()));
 
-      // String randomDepartment = departments.get(random.nextInt(departments.size()));
       // Check if the person already has a department assigned
       String randomDepartment =
           nameDepartmentMap.computeIfAbsent(
@@ -271,7 +270,8 @@ public class AccessController {
       for (int j = 0; j < logCount; j++) {
         LocalDate randomDate =
             START_DATE.plusDays(
-                random.nextInt((int) (GAME_DATE.toEpochDay() - START_DATE.toEpochDay() + 1)));
+                random.nextInt(
+                    (int) ((GAME_DATE.minusDays(2)).toEpochDay() - START_DATE.toEpochDay() + 1)));
         LocalTime randomTime = LocalTime.of(random.nextInt(24), random.nextInt(60)); // Random time
 
         accessLogList.add(
