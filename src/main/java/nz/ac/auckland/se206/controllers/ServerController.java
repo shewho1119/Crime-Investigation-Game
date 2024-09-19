@@ -22,6 +22,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Arc;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -31,6 +32,9 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ServerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55;
+  @FXML private ImageView crimeSceneButtonImage;
   @FXML private Label timerLabel5;
   @FXML private ImageView cord2, leoServerRoom, IdCard, idNumber;
   @FXML private TableView<User> tableView;
@@ -43,7 +47,6 @@ public class ServerController {
   private double initialX;
   private double initialY;
   private boolean isDragging = false; // Track if the cord is being dragged
-  private boolean isDropping = false; // Track if drop animation is active
   private boolean idNumberVisible = false; // Track if idNumber is visible
   private Timeline dropAnimation; // Declare dropAnimation as a class-level field
 
@@ -55,8 +58,8 @@ public class ServerController {
 
   // Boolean flags to check the state of the cord and ID card
   private boolean hasCordMoved = false; // Track if cord has been moved
-  private static boolean cordDropped = false; // Static to persist across scenes
-  private static boolean idCardShown = false; // Static to track if ID card is shown
+  private boolean cordDropped = false; // Static to persist across scenes
+  private boolean idCardShown = false; // Static to track if ID card is shown
 
   // User list for TableView
   private static final List<String> names =
@@ -98,6 +101,13 @@ public class ServerController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
+    TimeManager.setArcs(arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55);
+
+    ColorAdjust colorAdjust = new ColorAdjust();
+    colorAdjust.setSaturation(-1);
+    crimeSceneButtonImage.setEffect(colorAdjust);
+    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+
     IdCard.setVisible(false); // Hide ID card initially
     idNumber.setVisible(false); // Hide idNumber initially
 
