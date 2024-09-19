@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
@@ -7,70 +8,144 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Arc?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ChatController">
   <children>
-    <ImageView fx:id="rivalImage" fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+    <ImageView fx:id="rivalImage" fitHeight="600.0" fitWidth="1087.0" layoutX="-178.0" preserveRatio="true" visible="false">
       <image>
-        <Image url="@../images/rivalPic.png" />
+        <Image url="@../images/sunsang-background.jpg" />
       </image>
     </ImageView>
-      <ImageView fx:id="cleanerImage" fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+      <ImageView fx:id="cleanerImage" fitHeight="791.0" fitWidth="789.0" layoutY="-62.0" preserveRatio="true" visible="false">
          <image>
-            <Image url="@../images/cleanerPic.png" />
+            <Image url="@../images/bank-background.jpg" />
          </image>
       </ImageView>
-      <ImageView fx:id="managerImage" fitHeight="605.0" fitWidth="1052.0" layoutX="-263.0" preserveRatio="true">
+      <ImageView fx:id="managerImage" fitHeight="605.0" fitWidth="1052.0" layoutX="-263.0" preserveRatio="true" visible="false">
          <image>
             <Image url="@../images/manager_room.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="manager_noface" fitHeight="582.0" fitWidth="463.0" layoutX="425.0" layoutY="115.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="speechbubble" fitHeight="482.0" fitWidth="653.0" layoutX="-2.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/manager_noface.png" />
+            <Image url="@../images/speechbubble.png" />
          </image>
       </ImageView>
-    <TextArea fx:id="txtaChat" editable="false" layoutX="21.0" layoutY="81.0" prefHeight="331.0" prefWidth="473.0" wrapText="true" />
-    <TextField fx:id="txtInput" layoutX="25.0" layoutY="429.0" prefHeight="26.0" prefWidth="397.0" />
-    <Button fx:id="btnSend" layoutX="425.0" layoutY="429.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="25.0" prefWidth="69.0" text="Send">
+      <ImageView fx:id="manager_initial" fitHeight="724.0" fitWidth="395.0" layoutX="462.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface1.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager1" fitHeight="723.0" fitWidth="406.0" layoutX="465.0" layoutY="16.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface2.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager2" fitHeight="703.0" fitWidth="448.0" layoutX="470.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface3.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager3" fitHeight="733.0" fitWidth="423.0" layoutX="459.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface4.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager4" fitHeight="682.0" fitWidth="419.0" layoutX="466.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface5.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival_initial" fitHeight="476.0" fitWidth="485.0" layoutX="419.0" layoutY="142.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface5.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival1" fitHeight="463.0" fitWidth="473.0" layoutX="437.0" layoutY="143.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface3.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival2" fitHeight="489.0" fitWidth="476.0" layoutX="439.0" layoutY="137.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface1.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival3" fitHeight="494.0" fitWidth="476.0" layoutX="422.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface2.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival4" fitHeight="476.0" fitWidth="485.0" layoutX="431.0" layoutY="142.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface4.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner_initial" fitHeight="549.0" fitWidth="304.0" layoutX="490.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner1.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner1" fitHeight="581.0" fitWidth="347.0" layoutX="491.0" layoutY="76.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner2.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner2" fitHeight="581.0" fitWidth="378.0" layoutX="474.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner3.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner3" fitHeight="567.0" fitWidth="346.0" layoutX="473.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner4.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner4" fitHeight="691.0" fitWidth="402.0" layoutX="439.0" layoutY="39.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner5.png" />
+         </image>
+      </ImageView>
+    <TextArea fx:id="txtaChat" editable="false" layoutX="27.0" layoutY="32.0" prefHeight="331.0" prefWidth="475.0" stylesheets="@../css/styles.css" wrapText="true" />
+    <TextField fx:id="txtInput" layoutX="26.0" layoutY="394.0" prefHeight="27.0" prefWidth="378.0" />
+    <Button fx:id="btnSend" layoutX="412.0" layoutY="393.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="27.0" prefWidth="69.0" stylesheets="@../css/buttons.css" text="Send">
          <font>
             <Font name="System Bold" size="12.0" />
          </font></Button>
-      <Button fx:id="btnMakeGuess" layoutX="110.0" layoutY="536.0" mnemonicParsing="false" onAction="#onMakeGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="40.0" prefWidth="100.0" text="Make a Guess">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Button>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="451.0" prefHeight="25.0" prefWidth="100.0" text="You are talking" textOverrun="CLIP">
-         <font>
-            <Font name="Georgia" size="14.0" />
-         </font>
-      </Label>
-      <Label alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="469.0" prefHeight="25.0" prefWidth="100.0" text="to the:" textAlignment="CENTER" textOverrun="CLIP">
-         <font>
-            <Font name="Georgia" size="14.0" />
-         </font>
-      </Label>
-      <Label fx:id="lblPerson" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="487.0" prefHeight="25.0" prefWidth="100.0" textAlignment="CENTER" textOverrun="CLIP">
-         <font>
-            <Font name="Georgia" size="14.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" preserveRatio="true">
-         <image>
-            <Image url="@../images/mapIcon.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="507.0" mnemonicParsing="false" onAction="#onOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Button>
-      <Label fx:id="timerLabel3" layoutX="699.0" layoutY="518.0" prefHeight="27.0" prefWidth="61.0">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Label>
+      <Group layoutX="744.0" layoutY="44.0">
+         <children>
+            <Arc length="360.0" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="TRANSPARENT" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer31" fill="TRANSPARENT" radiusX="30.0" radiusY="30.0" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer32" fill="TRANSPARENT" radiusX="31.0" radiusY="31.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer33" fill="TRANSPARENT" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer34" fill="TRANSPARENT" radiusX="33.0" radiusY="33.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer35" fill="TRANSPARENT" radiusX="34.0" radiusY="34.0" startAngle="90.0" stroke="#51ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Label fx:id="timerLabel3" alignment="CENTER" layoutX="-30.0" layoutY="-13.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </Group>
+      <AnchorPane fx:id="mapButtonPane" layoutX="11.0" layoutY="515.0" onMouseClicked="#handleOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="75.0" prefWidth="120.0" style="-fx-border-color: black; -fx-border-width: 3;">
+         <children>
+            <ImageView fx:id="mapButtonImage" fitHeight="67.0" fitWidth="120.0" layoutX="6.0" layoutY="6.0" pickOnBounds="true">
+               <image>
+                  <Image url="@../images/tempMap.png" />
+               </image>
+            </ImageView>
+            <Text fill="WHITE" layoutX="29.0" layoutY="44.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="3.0" text="Open Map">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
+      <Button fx:id="startbtn" layoutX="186.0" layoutY="204.0" mnemonicParsing="false" onAction="#onStart" stylesheets="@../css/buttons.css" text="Start the Conversation!" />
+      <Button fx:id="contbtn" layoutX="182.0" layoutY="204.0" mnemonicParsing="false" onAction="#onContinue" stylesheets="@../css/buttons.css" text="Continue the Conversation!" />
+
   </children>
 </AnchorPane>

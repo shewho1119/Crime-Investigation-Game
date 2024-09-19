@@ -26,6 +26,11 @@ public class GameOver implements GameState {
     this.context = context;
   }
 
+  @Override
+  public String checkGuessRequirements() {
+    return null;
+  }
+
   /**
    * Handles the event when a rectangle is clicked. Informs the player that the game is over and
    * tells them if the person they clicked was the thief or not.

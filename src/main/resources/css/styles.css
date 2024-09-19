@@ -1,0 +1,40 @@
+.text-area {
+  -fx-background-color: white;
+
+  /* Shadow effect
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 10, 0, 5.0, 5.0);
+  */
+}
+
+.text-area .content {
+  -fx-background-color: white;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+}
+
+.text-area:focused .content {
+  -fx-background-color: white;
+  -fx-background-insets: 0;
+  -fx-background-radius: 0;
+}
+
+/*text-field*/
+* {
+  -fx-primary-color: #FFFFFF;
+  -fx-secondary-color: #FFFFFF;
+  -fx-grey-color: #b9b9b9;
+
+  -fx-focus-color: -fx-secondary-color;
+}
+
+.text-field {
+  -fx-accent: -fx-primary-color;
+  -fx-background-color: -fx-grey-color, white;
+  -fx-background-insets: 0, 0 0 1 0;
+  -fx-background-radius: 0;
+
+}
+
+.text-field:focused {
+  -fx-background-color: -fx-primary-color, white;
+}

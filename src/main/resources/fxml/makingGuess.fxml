@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
@@ -8,6 +9,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Arc?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
@@ -18,11 +20,6 @@
             <Image url="@../images/interrogationRoom.png" />
          </image>
       </ImageView>
-      <Label fx:id="guessTimerLabel" layoutX="725.0" layoutY="14.0" textFill="WHITE">
-        <font>
-          <Font name="System Bold" size="18.0" />
-        </font>
-      </Label>
       <Label alignment="CENTER" layoutX="270.0" layoutY="8.0" text="Making Guess" textFill="WHITE">
          <font>
             <Font name="System Bold" size="38.0" />
@@ -33,13 +30,17 @@
             <Font size="21.0" />
          </font>
       </Label>
-      <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="255.0" />
-      <Button fx:id="btnSubmitGuess" disable="true" layoutX="701.0" layoutY="517.0" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="66.0" text="Submit">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
-      <Label alignment="CENTER" layoutX="23.0" layoutY="517.0" text="Who do you think the thief is?" textFill="WHITE">
+      <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="256.0" />
+      <Pane layoutX="694.0" layoutY="516.0" onMouseEntered="#showSubmitRequirements" onMouseExited="#hideSubmitRequirements">
+         <children>
+            <Button fx:id="btnSubmitGuess" disable="true" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="82.0" stylesheets="@../css/buttons.css" text="Submit">
+               <font>
+                  <Font name="System Bold" size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </Pane>
+      <Label alignment="CENTER" layoutX="23.0" layoutY="516.0" prefHeight="27.0" prefWidth="256.0" text="Who do you think the thief is?" textFill="WHITE">
          <font>
             <Font name="System Bold" size="18.0" />
          </font>
@@ -48,7 +49,7 @@
       <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="326.0" layoutY="98.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="186.0" />
       <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="525.0" layoutY="102.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
       <TextArea fx:id="chatLog" editable="false" layoutX="10.0" layoutY="365.0" prefHeight="112.0" prefWidth="769.0" visible="false" wrapText="true" />
-      <Label alignment="CENTER" layoutX="180.0" layoutY="483.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
+      <Label alignment="CENTER" layoutX="10.0" layoutY="484.0" prefHeight="20.0" prefWidth="769.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
          <font>
             <Font name="System Italic" size="14.0" />
          </font>
@@ -64,6 +65,31 @@
          <font>
             <Font name="System Bold Italic" size="24.0" />
          </font></Label>
-      <TextArea fx:id="evidenceTextArea" layoutX="304.0" layoutY="517.0" prefHeight="62.0" prefWidth="386.0" promptText="What is your evidence?" wrapText="true" />
+      <TextArea fx:id="evidenceTextArea" layoutX="294.0" layoutY="516.0" prefHeight="62.0" prefWidth="389.0" promptText="What is your evidence?" wrapText="true" />
+      <Label fx:id="submitRequirements" alignment="CENTER" layoutX="293.0" layoutY="570.0" prefHeight="20.0" prefWidth="389.0" textAlignment="CENTER" textFill="WHITE" visible="false">
+         <font>
+            <Font name="System Italic" size="14.0" />
+         </font>
+      </Label>
+      <Group layoutX="744.0" layoutY="44.0">
+         <children>
+            <Arc length="360.0" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="TRANSPARENT" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="guessArcTimer1" fill="TRANSPARENT" radiusX="30.0" radiusY="30.0" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="guessArcTimer2" fill="TRANSPARENT" radiusX="31.0" radiusY="31.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="guessArcTimer3" fill="TRANSPARENT" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="guessArcTimer4" fill="TRANSPARENT" radiusX="33.0" radiusY="33.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="guessArcTimer5" fill="TRANSPARENT" radiusX="34.0" radiusY="34.0" startAngle="90.0" stroke="#51ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Label fx:id="guessTimerLabel" alignment="CENTER" layoutX="-30.0" layoutY="-13.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </Group>
+      <Button fx:id="btnExitGame" layoutX="10.0" layoutY="17.0" mnemonicParsing="false" onAction="#onExit" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="37.0" prefWidth="96.0" stylesheets="@../css/buttons.css" text="Exit Game">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
    </children>
 </Pane>

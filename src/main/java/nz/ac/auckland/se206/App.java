@@ -8,6 +8,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import nz.ac.auckland.se206.controllers.ChatController;
 
 /**
@@ -81,8 +82,22 @@ public class App extends Application {
   public void start(final Stage stage) throws IOException {
     Parent root = loadFxml("menu");
     scene = new Scene(root);
+
+    // Set the fixed window size to fitHeight="599.0" fitWidth="789.0"
+    stage.setWidth(789);
+    stage.setHeight(599);
+
+    // Disable window resizing
+    stage.setResizable(false);
+
+    // Remove window buttons (make the window undecorated)
+    stage.initStyle(StageStyle.UNDECORATED);
+
+    // Set the scene and show the stage
     stage.setScene(scene);
     stage.show();
+
+    // Set focus to the root node so keyboard events work
     root.requestFocus();
   }
 }

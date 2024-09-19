@@ -9,10 +9,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
+import javafx.animation.ScaleTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -23,10 +26,14 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Arc;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -35,18 +42,20 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class AccessController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Label timerLabel6;
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65;
   @FXML private Button btnOpenMap;
-  @FXML private ImageView mapIcon;
-  @FXML private TableView<AccessLog> tableView;
+  @FXML private DatePicker dateFilter;
+  @FXML private DialogPane errorDialogPane;
+  @FXML private ImageView crimeSceneButtonImage;
+  @FXML private Label timerLabel6;
   @FXML private TableColumn<AccessLog, String> userColumn;
   @FXML private TableColumn<AccessLog, LocalDate> dateColumn;
   @FXML private TableColumn<AccessLog, LocalTime> timeColumn;
   @FXML private TableColumn<AccessLog, String> departmentColumn;
   @FXML private TableColumn<AccessLog, String> actionColumn;
+  @FXML private TableView<AccessLog> tableView;
   @FXML private TextField nameSearch;
-  @FXML private DatePicker dateFilter;
-  @FXML private DialogPane errorDialogPane;
 
   private ObservableList<AccessLog> accessLogList;
 
@@ -193,6 +202,13 @@ public class AccessController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel6);
+    TimeManager.setArcs(arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65);
+
+    ColorAdjust colorAdjust = new ColorAdjust();
+    colorAdjust.setSaturation(-1);
+    crimeSceneButtonImage.setEffect(colorAdjust);
+    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+
     errorDialogPane.setVisible(false);
 
     userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
@@ -384,6 +400,42 @@ public class AccessController {
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+  }
+
+  /**
+   * Adds a pop-out hover effect to an anchor pane.
+   *
+   * @param anchorPane The anchor pane to apply the hover effect.
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
+
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    anchorPane.setOnMouseEntered(
+        event -> {
+          scaleTransition.setToX(1.05);
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
+        });
+
+    anchorPane.setOnMouseExited(
+        event -> {
+          scaleTransition.setToX(1.0);
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
+        });
   }
 
   @FXML

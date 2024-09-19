@@ -5,18 +5,24 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import javafx.animation.KeyFrame;
+import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.shape.Arc;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -26,6 +32,9 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ServerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55;
+  @FXML private ImageView crimeSceneButtonImage;
   @FXML private Label timerLabel5;
   @FXML private ImageView cord2, leoServerRoom, IdCard, idNumber;
   @FXML private TableView<User> tableView;
@@ -38,7 +47,6 @@ public class ServerController {
   private double initialX;
   private double initialY;
   private boolean isDragging = false; // Track if the cord is being dragged
-  private boolean isDropping = false; // Track if drop animation is active
   private Timeline dropAnimation; // Declare dropAnimation as a class-level field
 
   // Boundary box limits
@@ -90,8 +98,15 @@ public class ServerController {
   @FXML
   public void initialize() {
     TimeManager.setLabel(timerLabel5);
-    IdCard.setVisible(false); // Hide ID card initially
-    idNumber.setVisible(false); // Hide idNumber initially
+    TimeManager.setArcs(arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55);
+
+    ColorAdjust colorAdjust = new ColorAdjust();
+    colorAdjust.setSaturation(-1);
+    crimeSceneButtonImage.setEffect(colorAdjust);
+    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+
+    IdCard.setVisible(false);
+    idNumber.setVisible(false);
 
     // Initialize the table columns
     nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
@@ -126,11 +141,15 @@ public class ServerController {
     System.out.println("Key " + event.getCode() + " released");
   }
 
+  /**
+   * Called when the drag is detected on cord2. Start the drag and store the initial mouse
+   * coordinates.
+   */
   @FXML
   private void startDrag(MouseEvent event) {
     initialX = event.getSceneX() - cord2.getLayoutX();
     initialY = event.getSceneY() - cord2.getLayoutY();
-    isDragging = true;
+    isDragging = true; // Drag has started, prevent drop animation
     if (dropAnimation != null) {
       dropAnimation.stop(); // Stop any active drop animation when dragging begins
     }
@@ -270,5 +289,41 @@ public class ServerController {
     public String getPassword() {
       return password;
     }
+  }
+
+  /**
+   * Adds a pop-out hover effect to an anchor pane.
+   *
+   * @param anchorPane The anchor pane to apply the hover effect.
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
+
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    anchorPane.setOnMouseEntered(
+        event -> {
+          scaleTransition.setToX(1.05);
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
+        });
+
+    anchorPane.setOnMouseExited(
+        event -> {
+          scaleTransition.setToX(1.0);
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
+        });
   }
 }

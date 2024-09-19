@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.DialogPane?>
@@ -9,7 +10,9 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Arc?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
@@ -19,21 +22,6 @@
          <image>
             <Image url="@../images/LogScreen.png" />
          </image></ImageView>
-      <Label fx:id="timerLabel6" layoutX="725.0" layoutY="562.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="mapIcon" fitHeight="75.0" fitWidth="85.0" layoutX="21.0" layoutY="518.0" preserveRatio="true">
-         <image>
-            <Image url="@../images/mapIcon.png" />
-         </image>
-      </ImageView>
-      <Button fx:id="btnOpenMap" layoutX="21.0" layoutY="518.0" mnemonicParsing="false" onAction="#onOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="75.0" prefWidth="75.0">
-         <font>
-            <Font name="System Bold" size="12.0" />
-         </font>
-      </Button>
       <TextField fx:id="nameSearch" layoutX="161.0" layoutY="176.0" promptText="Search By Name" />
       <Button fx:id="btnSearch" layoutX="318.0" layoutY="176.0" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
       <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="176.0" promptText="Filter By Date" />
@@ -53,16 +41,40 @@
          </font>
       </Text>
       <DialogPane fx:id="errorDialogPane" contentText="Only previous 7 days of log datas are viewable" headerText="Invalid date or no match" layoutX="215.0" layoutY="210.0" prefHeight="75.0" prefWidth="360.0" visible="false" />
-  <ImageView fx:id="crimesceneReturn" fitHeight="75.0" fitWidth="84.0" layoutX="14.0" layoutY="433.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
-      <image>
-        <Image url="@../images/CrimesceneLogo.png" />
-      </image>
-    </ImageView>
       <Pane fx:id="datepane" layoutX="133.0" layoutY="101.0" prefHeight="25.0" prefWidth="518.5" style="-fx-background-color: #cecece;">
          <children>
             <Text layoutX="405.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sat Jun 30 " />
             <Text fx:id="time" layoutX="473.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
          </children>
       </Pane>
+      <Group layoutX="744.0" layoutY="44.0">
+         <children>
+            <Arc length="360.0" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="TRANSPARENT" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer61" fill="TRANSPARENT" radiusX="30.0" radiusY="30.0" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer62" fill="TRANSPARENT" radiusX="31.0" radiusY="31.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer63" fill="TRANSPARENT" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer64" fill="TRANSPARENT" radiusX="33.0" radiusY="33.0" smooth="false" startAngle="90.0" stroke="#52ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Arc fx:id="arcTimer65" fill="TRANSPARENT" radiusX="34.0" radiusY="34.0" startAngle="90.0" stroke="#51ab2c" strokeLineJoin="ROUND" strokeWidth="2.0" />
+            <Label fx:id="timerLabel6" alignment="CENTER" layoutX="-30.0" layoutY="-13.0" prefHeight="27.0" prefWidth="61.0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </Group>
+      <AnchorPane fx:id="crimeSceneButtonPane" layoutX="11.0" layoutY="515.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="75.0" prefWidth="120.0" style="-fx-border-color: black; -fx-border-width: 3;">
+         <children>
+            <ImageView fx:id="crimeSceneButtonImage" fitHeight="67.0" fitWidth="120.0" layoutX="6.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/crimeSceneButtonImage.png" />
+               </image>
+            </ImageView>
+            <Text fill="WHITE" layoutX="23.0" layoutY="43.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="3.0" text="Crime Scene">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
    </children>
 </Pane>
