@@ -1,14 +1,11 @@
 package nz.ac.auckland.se206.states;
 
-import java.io.File;
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -25,7 +22,6 @@ public class GameStarted implements GameState {
   private Boolean interactedNewEmployee = false;
   private Boolean interactedCleaner = false;
   private Boolean interactedObject = false;
-  private MediaPlayer mediaPlayer;
 
   /**
    * Constructs a new GameStarted state with the given game state context.
@@ -77,7 +73,6 @@ public class GameStarted implements GameState {
     TimeManager.stopTimer();
     App.setRoot("makingGuess");
     context.setState(context.getGuessingState());
-    playMedia("src\\main\\resources\\sounds\\makeGuess.mp3");
   }
 
   @Override
@@ -129,16 +124,5 @@ public class GameStarted implements GameState {
   public void handleMouseExited(MouseEvent event) {
     Node node = (Node) event.getSource();
     node.setCursor(Cursor.DEFAULT);
-  }
-
-  /**
-   * Plays the media file at the given path.
-   *
-   * @param path the path of the media file
-   */
-  private void playMedia(String path) {
-    Media media = new Media(new File(path).toURI().toString());
-    mediaPlayer = new MediaPlayer(media);
-    mediaPlayer.play();
   }
 }
