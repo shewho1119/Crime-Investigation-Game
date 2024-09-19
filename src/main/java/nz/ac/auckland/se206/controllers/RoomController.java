@@ -56,7 +56,7 @@ public class RoomController {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
       TimeManager.startTimer(300, context);
-      AudioManager.playAudio("src/main/resources/sounds/introAudio.mp3");
+      AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3");
     }
     TimeManager.setLabel(timerLabel2);
     TimeManager.setArcs(arcTimer21, arcTimer22, arcTimer23, arcTimer24, arcTimer25);
