@@ -44,13 +44,15 @@ public class ChatController {
 
   private static GameStateContext context = GameStateContext.getInstance();
   private static String cleanerStartMessage =
-      "You: Hi, I just need to ask you a few questions about a stolen watch.\n\n";
+      "You: Hi, I just need to ask you a few questions about a certain product being stolen.\n\n";
   private static String cleanerChatHistory = cleanerStartMessage;
   private static String managerStartMessage =
-      "You: Hi, I just need to ask you a few questions as a watch was stolen.\n\n";
+      "You: Hi, I just need to ask you a few questions about your new product being stolen under"
+          + " your management\n\n";
   private static String managerChatHistory = managerStartMessage;
   private static String rivalStartMessage =
-      "You: A watch has gone missing from this store, I just need to ask you a few questions.\n\n";
+      "You: A server has gone missing from this company, I just need to ask you a few"
+          + " questions.\n\n";
   private static String rivalChatHistory = rivalStartMessage;
 
   @FXML private AnchorPane mapButtonPane;

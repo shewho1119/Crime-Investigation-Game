@@ -15,23 +15,32 @@ import java.util.Map;
 public class PromptEngineering {
 
   /**
-   * Retrieves a prompt template, fills it with the provided data, and returns the filled prompt.
+   * Retrieves a prompt template based on the provided file name, fills it with the provided data,
+   * and returns the filled prompt.
    *
-   * @param promptId the ID of the prompt template to load
+   * @param promptFileName the name of the prompt template file (e.g., Cleaner.txt, Manager.txt,
+   *     etc.)
    * @param data the data to fill into the template
    * @return the filled prompt
    * @throws IllegalArgumentException if there is an error loading or filling the template
    */
-  public static String getPrompt(String promptId, Map<String, String> data) {
+  public static String getPrompt(String promptFileName, Map<String, String> data) {
     try {
-      // Load the prompt template file from resources
-      URL resourceUrl = PromptEngineering.class.getClassLoader().getResource("prompts/chat.txt");
+      // Load the prompt template file dynamically from the provided file name
+      URL resourceUrl = PromptEngineering.class.getClassLoader().getResource(promptFileName);
+      if (resourceUrl == null) {
+        throw new IllegalArgumentException("Prompt file not found: " + promptFileName);
+      }
+
+      // Load the template content from the file
       String template = loadTemplate(resourceUrl.toURI());
-      // Fill the template with the provided data
+
+      // Fill the template with the provided dynamic data
       return fillTemplate(template, data);
     } catch (IOException | URISyntaxException e) {
       e.printStackTrace();
-      throw new IllegalArgumentException("Error loading or filling the prompt template.", e);
+      throw new IllegalArgumentException(
+          "Error loading or filling the prompt template: " + promptFileName, e);
     }
   }
 
@@ -56,6 +65,7 @@ public class PromptEngineering {
    */
   private static String fillTemplate(String template, Map<String, String> data) {
     for (Map.Entry<String, String> entry : data.entrySet()) {
+      // Replace placeholders in the format {key} with corresponding values from the map
       template = template.replace("{" + entry.getKey() + "}", entry.getValue());
     }
     return template;
