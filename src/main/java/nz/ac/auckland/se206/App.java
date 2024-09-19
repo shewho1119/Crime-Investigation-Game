@@ -58,7 +58,6 @@ public class App extends Application {
    * @throws IOException if the FXML file is not found
    */
   public static void openChat(MouseEvent event, String profession) throws IOException {
-
     FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
     Parent root = loader.load();
 
