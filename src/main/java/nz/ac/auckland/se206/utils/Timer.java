@@ -1,12 +1,8 @@
 package nz.ac.auckland.se206.utils;
 
-import java.io.File;
-import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -17,7 +13,6 @@ public class Timer {
   private GameStateContext context;
   private int timeRemaining;
   private final int totalTime;
-  private MediaPlayer mediaPlayer;
   private Timeline timeline;
 
   /**
@@ -60,12 +55,7 @@ public class Timer {
   private void onTimerFinished() {
     Platform.runLater(
         () -> {
-          try {
-            App.setRoot("makingGuess");
-          } catch (IOException e) {
-            e.printStackTrace();
-          }
-          playMedia("src\\main\\resources\\sounds\\timesUp.mp3");
+          App.setRoot("makingGuess");
           context.setState(context.getGuessingState());
         });
   }
@@ -93,17 +83,6 @@ public class Timer {
     int minutes = totalSeconds / 60;
     int seconds = totalSeconds % 60;
     return String.format("%02d:%02d", minutes, seconds);
-  }
-
-  /**
-   * Method to play mp3 files.
-   *
-   * @param path the path of the mp3 file
-   */
-  private void playMedia(String path) {
-    Media media = new Media(new File(path).toURI().toString());
-    mediaPlayer = new MediaPlayer(media);
-    mediaPlayer.play();
   }
 
   /** Stops the timer. */

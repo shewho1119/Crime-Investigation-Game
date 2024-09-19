@@ -19,7 +19,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
@@ -37,7 +36,6 @@ import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ChatController {
@@ -126,10 +124,7 @@ public class ChatController {
     contbtn.setVisible(false);
     startbtn.setVisible(false);
 
-    ColorAdjust colorAdjust = new ColorAdjust();
-    colorAdjust.setSaturation(-1);
-    mapButtonImage.setEffect(colorAdjust);
-    addMapButtonHoverEffect(mapButtonPane, mapButtonImage);
+    addMapButtonHoverEffect(mapButtonImage);
 
     txtInput.setOnKeyPressed(
         event -> {
@@ -650,31 +645,26 @@ public class ChatController {
    * @param anchorPane The anchor pane to apply the hover effect.
    * @param imageView The image view to apply the hover effect.
    */
-  private void addMapButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
-    ColorAdjust colorAdjust = new ColorAdjust();
+  private void addMapButtonHoverEffect(ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), imageView);
 
     scaleTransition.setFromX(1.0);
     scaleTransition.setFromY(1.0);
 
-    anchorPane.setOnMouseEntered(
+    imageView.setOnMouseEntered(
         event -> {
           scaleTransition.setToX(1.05);
           scaleTransition.setToY(1.05);
           scaleTransition.playFromStart();
-          colorAdjust.setSaturation(0);
-          imageView.setEffect(colorAdjust);
           Node node = (Node) event.getSource();
           node.setCursor(Cursor.HAND);
         });
 
-    anchorPane.setOnMouseExited(
+    imageView.setOnMouseExited(
         event -> {
           scaleTransition.setToX(1.0);
           scaleTransition.setToY(1.0);
           scaleTransition.playFromStart();
-          colorAdjust.setSaturation(-1);
-          imageView.setEffect(colorAdjust);
           Node node = (Node) event.getSource();
           node.setCursor(Cursor.DEFAULT);
         });
@@ -779,7 +769,6 @@ public class ChatController {
       btnSend.setDisable(true);
       Platform.runLater(() -> appendChatMessage(result.getChatMessage()));
 
-      TextToSpeech.speakDiffVoice(result.getChatMessage().getContent(), profession);
       return result.getChatMessage();
     } catch (ApiProxyException e) {
       e.printStackTrace();

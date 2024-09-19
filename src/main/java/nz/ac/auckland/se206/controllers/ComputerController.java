@@ -60,10 +60,14 @@ public class ComputerController {
   @FXML private TableColumn<VideoLog, String> timeColumn;
   @FXML private TableColumn<VideoLog, String> fileColumn;
   @FXML private TableColumn<VideoLog, String> statusColumn;
-  @FXML private Text txtUser, txtPass, txtSecurity;
+  @FXML private Text txtSecUser, txtSecPass, txtMngUser, txtMngPass, txtSecurity;
   @FXML private TextField txtFieldUser, txtFieldPass;
 
   private Timeline loginAttemptTimeline;
+  private final String mngUser = "Tim Cooke";
+  private final String mngPass = "@bbleMngr";
+  private final String secUser = "Security";
+  private final String secPass = "@bbleSec";
 
   @FXML
   public void initialize() {
@@ -245,16 +249,23 @@ public class ComputerController {
 
   @FXML
   private void onNotePadClick(ActionEvent event) throws IOException {
-    if (!openBook.isVisible()) {
-      openBook.setVisible(true);
-      closedBook.setVisible(false);
-      txtUser.setVisible(true);
-      txtPass.setVisible(true);
-    } else {
+    if (txtMngUser.isVisible()) {
+      txtMngUser.setVisible(false);
+      txtMngPass.setVisible(false);
+      txtSecUser.setVisible(true);
+      txtSecPass.setVisible(true);
+    } else if (txtSecUser.isVisible()) {
       openBook.setVisible(false);
       closedBook.setVisible(true);
-      txtUser.setVisible(false);
-      txtPass.setVisible(false);
+      txtSecUser.setVisible(false);
+      txtSecPass.setVisible(false);
+      txtMngUser.setVisible(false);
+      txtMngPass.setVisible(false);
+    } else {
+      openBook.setVisible(true);
+      closedBook.setVisible(false);
+      txtMngUser.setVisible(true);
+      txtMngPass.setVisible(true);
     }
   }
 
@@ -264,7 +275,7 @@ public class ComputerController {
       loginAttemptTimeline.stop();
     }
     wrongUserOrPassLabel.setVisible(false);
-    if (txtFieldUser.getText().equals("Security") && txtFieldPass.getText().equals("123")) {
+    if (txtFieldUser.getText().equals(secUser) && txtFieldPass.getText().equals(secPass)) {
       System.out.println("Logged in: Security");
       txtFieldUser.clear();
       txtFieldPass.clear();
@@ -306,7 +317,7 @@ public class ComputerController {
               });
 
       tableView.setVisible(true);
-    } else if (txtFieldUser.getText().equals("Manager") && txtFieldPass.getText().equals("123")) {
+    } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
       System.out.println("Logged in: Manager");
       txtFieldUser.clear();
       txtFieldPass.clear();
@@ -317,8 +328,7 @@ public class ComputerController {
       btnCalendarTab.setVisible(true);
       btnEmailTab.setVisible(true);
       btnLogOut1.setVisible(true);
-    } else if (txtFieldUser.getText().equals("Security")
-        || txtFieldUser.getText().equals("Manager")) {
+    } else if (txtFieldUser.getText().equals(secUser) || txtFieldUser.getText().equals(mngUser)) {
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect password");
       txtFieldPass.clear();
@@ -327,7 +337,7 @@ public class ComputerController {
               new KeyFrame(Duration.seconds(3), ae -> wrongUserOrPassLabel.setVisible(false)));
       loginAttemptTimeline.setCycleCount(1);
       loginAttemptTimeline.play();
-    } else if (txtFieldPass.getText().equals("123")) {
+    } else if (txtFieldPass.getText().equals(secPass) || txtFieldPass.getText().equals(mngPass)) {
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect username");
       txtFieldUser.clear();

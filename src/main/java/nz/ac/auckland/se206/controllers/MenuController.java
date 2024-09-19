@@ -11,6 +11,7 @@ import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.utils.AudioManager;
 
 /**
  * Controller class for the menu view. Handles user interactions on the main menu, including
@@ -33,7 +34,9 @@ public class MenuController {
    * required setup when the menu is first displayed.
    */
   @FXML
-  public void initialize() {}
+  public void initialize() {
+    AudioManager.playBackgroundAudio("src/main/resources/sounds/backgroundMusic.mp3");
+  }
 
   /**
    * Handles the key pressed event.

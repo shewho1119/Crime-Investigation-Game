@@ -15,9 +15,9 @@ public class TimeManager {
   private static Arc localArc5;
   private static Label label;
   private static Timer timer;
-  private static final double warningTime = 60;
-  private static final Color startColor = Color.web("#52ab2c");
-  private static final Color endColor = Color.RED;
+  private static final double WARNING_TIME = 60;
+  private static final Color START_COLOUR = Color.web("#52ab2c");
+  private static final Color END_COLOUR = Color.RED;
 
   /**
    * Starts a new timer with the given number of seconds and game state context.
@@ -67,10 +67,10 @@ public class TimeManager {
     double totalTime = timer.getTotalTime();
     double angle = (timeRemaining / totalTime) * 360;
 
-    Color color = startColor;
-    if (timeRemaining <= warningTime) {
-      double fraction = timeRemaining / warningTime;
-      color = interpolateColor(endColor, startColor, fraction);
+    Color color = START_COLOUR;
+    if (timeRemaining <= WARNING_TIME) {
+      double fraction = timeRemaining / WARNING_TIME;
+      color = interpolateColor(END_COLOUR, START_COLOUR, fraction);
     }
 
     Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};

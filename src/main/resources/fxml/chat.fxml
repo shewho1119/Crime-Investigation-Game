@@ -10,7 +10,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Arc?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ChatController">
   <children>
@@ -130,22 +129,13 @@
             </Label>
          </children>
       </Group>
-      <AnchorPane fx:id="mapButtonPane" layoutX="11.0" layoutY="515.0" onMouseClicked="#handleOpenMap" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="75.0" prefWidth="120.0" style="-fx-border-color: black; -fx-border-width: 3;">
-         <children>
-            <ImageView fx:id="mapButtonImage" fitHeight="67.0" fitWidth="120.0" layoutX="6.0" layoutY="6.0" pickOnBounds="true">
-               <image>
-                  <Image url="@../images/tempMap.png" />
-               </image>
-            </ImageView>
-            <Text fill="WHITE" layoutX="29.0" layoutY="44.0" stroke="BLACK" strokeType="OUTSIDE" strokeWidth="3.0" text="Open Map">
-               <font>
-                  <Font name="System Bold" size="15.0" />
-               </font>
-            </Text>
-         </children>
-      </AnchorPane>
       <Button fx:id="startbtn" layoutX="186.0" layoutY="204.0" mnemonicParsing="false" onAction="#onStart" stylesheets="@../css/buttons.css" text="Start the Conversation!" />
       <Button fx:id="contbtn" layoutX="182.0" layoutY="204.0" mnemonicParsing="false" onAction="#onContinue" stylesheets="@../css/buttons.css" text="Continue the Conversation!" />
+      <ImageView fx:id="mapButtonImage" fitHeight="79.0" fitWidth="97.0" layoutX="7.0" layoutY="513.0" onMouseClicked="#handleOpenMap" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/mapIcon.png" />
+         </image>
+      </ImageView>
 
   </children>
 </AnchorPane>
