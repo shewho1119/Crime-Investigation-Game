@@ -1,14 +1,19 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import javafx.animation.FadeTransition;
+import javafx.animation.ScaleTransition;
+import javafx.animation.TranslateTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Arc;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -36,6 +41,16 @@ public class MapController {
   @FXML private Arc arcTimer14;
   @FXML private Arc arcTimer15;
 
+  @FXML private ImageView bankglow;
+  @FXML private ImageView sunsangglow;
+  @FXML private ImageView serverglow;
+  @FXML private ImageView securityglow;
+
+  @FXML private ImageView rivalpop;
+  @FXML private ImageView crimescene_pop;
+  @FXML private ImageView managerpop;
+  @FXML private ImageView cleanerpop;
+
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
    * required setup when the menu is first displayed.
@@ -44,6 +59,53 @@ public class MapController {
   public void initialize() {
     TimeManager.setLabel(timerLabel1);
     TimeManager.setArcs(arcTimer11, arcTimer12, arcTimer13, arcTimer14, arcTimer15);
+    hideAllGlows();
+    hideAllPops();
+  }
+
+  private void hideAllGlows() {
+    bankglow.setVisible(false);
+    sunsangglow.setVisible(false);
+    serverglow.setVisible(false);
+    securityglow.setVisible(false);
+  }
+
+  private void hideAllPops() {
+    cleanerpop.setVisible(false);
+    crimescene_pop.setVisible(false);
+    managerpop.setVisible(false);
+    rivalpop.setVisible(false);
+  }
+
+  // Helper method to create pop-out animation for an image
+  private void playPopOutAnimation(Node image, Node button) {
+    // Set initial position to the button's location
+    image.setTranslateX(button.getLayoutX() - image.getLayoutX());
+    image.setTranslateY(button.getLayoutY() - image.getLayoutY());
+
+    // Create translate transition to move the image to its original position
+    TranslateTransition translateTransition = new TranslateTransition(Duration.millis(300), image);
+    translateTransition.setFromX(button.getLayoutX() - image.getLayoutX());
+    translateTransition.setFromY(button.getLayoutY() - image.getLayoutY());
+    translateTransition.setToX(0);
+    translateTransition.setToY(0);
+
+    // Create scale transition to give a pop-out effect (start from 0 to full size)
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(300), image);
+    scaleTransition.setFromX(0.1);
+    scaleTransition.setFromY(0.1);
+    scaleTransition.setToX(1);
+    scaleTransition.setToY(1);
+
+    // Create fade transition to fade in the image
+    FadeTransition fadeTransition = new FadeTransition(Duration.millis(300), image);
+    fadeTransition.setFromValue(0);
+    fadeTransition.setToValue(1);
+
+    // Play the transitions together
+    translateTransition.play();
+    scaleTransition.play();
+    fadeTransition.play();
   }
 
   /**
@@ -69,11 +131,31 @@ public class MapController {
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
+    hideAllGlows(); // Hide all glows first
+    if (event.getSource() == btnCleaner) {
+      bankglow.setVisible(true); // Show bankglow when hovering over Cleaner button
+      cleanerpop.setVisible(true); // Show cleanerpop when hovering over Cleaner button
+      playPopOutAnimation(cleanerpop, btnCleaner);
+    } else if (event.getSource() == btnRival) {
+      sunsangglow.setVisible(true); // Show sunsangglow when hovering over Rival button
+      rivalpop.setVisible(true); // Show rivalpop when hovering over Rival button
+      playPopOutAnimation(rivalpop, btnRival);
+    } else if (event.getSource() == btnManager) {
+      securityglow.setVisible(true); // Show securityglow when hovering over Manager button
+      managerpop.setVisible(true); // Show managerpop when hovering over Manager button
+      playPopOutAnimation(managerpop, btnManager);
+    } else if (event.getSource() == btnCrimeScene) {
+      serverglow.setVisible(true); // Show serverglow when hovering over Crime Scene button
+      crimescene_pop.setVisible(true); // Show crimescene_pop when hovering over Crime Scene button
+      playPopOutAnimation(crimescene_pop, btnCrimeScene);
+    }
   }
 
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+    hideAllGlows();
+    hideAllPops();
   }
 
   @FXML

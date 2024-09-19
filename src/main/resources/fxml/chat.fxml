@@ -14,34 +14,104 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ChatController">
   <children>
-    <ImageView fx:id="rivalImage" fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+    <ImageView fx:id="rivalImage" fitHeight="600.0" fitWidth="1087.0" layoutX="-178.0" preserveRatio="true" visible="false">
       <image>
-        <Image url="@../images/rivalPic.png" />
+        <Image url="@../images/sunsang-background.jpg" />
       </image>
     </ImageView>
-      <ImageView fx:id="cleanerImage" fitHeight="452.0" fitWidth="789.0" preserveRatio="true">
+      <ImageView fx:id="cleanerImage" fitHeight="791.0" fitWidth="789.0" layoutY="-62.0" preserveRatio="true" visible="false">
          <image>
-            <Image url="@../images/cleanerPic.png" />
+            <Image url="@../images/bank-background.jpg" />
          </image>
       </ImageView>
-      <ImageView fx:id="managerImage" fitHeight="605.0" fitWidth="1052.0" layoutX="-263.0" preserveRatio="true">
+      <ImageView fx:id="managerImage" fitHeight="605.0" fitWidth="1052.0" layoutX="-263.0" preserveRatio="true" visible="false">
          <image>
             <Image url="@../images/manager_room.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="manager_noface" fitHeight="582.0" fitWidth="463.0" layoutX="425.0" layoutY="115.0" pickOnBounds="true" preserveRatio="true">
-         <image>
-            <Image url="@../images/manager_noface.png" />
-         </image>
-      </ImageView>
-      <ImageView fitHeight="482.0" fitWidth="653.0" layoutX="-3.0" layoutY="50.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="speechbubble" fitHeight="482.0" fitWidth="653.0" layoutX="-2.0" layoutY="13.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/speechbubble.png" />
          </image>
       </ImageView>
-    <TextArea fx:id="txtaChat" editable="false" layoutX="26.0" layoutY="69.0" prefHeight="331.0" prefWidth="473.0" stylesheets="@../css/styles.css" wrapText="true" />
-    <TextField fx:id="txtInput" layoutX="26.0" layoutY="428.0" prefHeight="27.0" prefWidth="395.0" />
-    <Button fx:id="btnSend" layoutX="430.0" layoutY="427.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="27.0" prefWidth="69.0" stylesheets="@../css/buttons.css" text="Send">
+      <ImageView fx:id="manager_initial" fitHeight="724.0" fitWidth="395.0" layoutX="462.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface1.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager1" fitHeight="723.0" fitWidth="406.0" layoutX="465.0" layoutY="16.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface2.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager2" fitHeight="703.0" fitWidth="448.0" layoutX="470.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface3.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager3" fitHeight="733.0" fitWidth="423.0" layoutX="459.0" layoutY="12.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface4.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="manager4" fitHeight="682.0" fitWidth="419.0" layoutX="466.0" layoutY="28.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/managerface5.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival_initial" fitHeight="476.0" fitWidth="485.0" layoutX="419.0" layoutY="142.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface5.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival1" fitHeight="463.0" fitWidth="473.0" layoutX="437.0" layoutY="143.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface3.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival2" fitHeight="489.0" fitWidth="476.0" layoutX="439.0" layoutY="137.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface1.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival3" fitHeight="494.0" fitWidth="476.0" layoutX="422.0" layoutY="140.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface2.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rival4" fitHeight="476.0" fitWidth="485.0" layoutX="431.0" layoutY="142.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rivalface4.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner_initial" fitHeight="549.0" fitWidth="304.0" layoutX="490.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner1.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner1" fitHeight="581.0" fitWidth="347.0" layoutX="491.0" layoutY="76.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner2.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner2" fitHeight="581.0" fitWidth="378.0" layoutX="474.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner3.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner3" fitHeight="567.0" fitWidth="346.0" layoutX="473.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner4.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="cleaner4" fitHeight="691.0" fitWidth="402.0" layoutX="439.0" layoutY="39.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/cleaner5.png" />
+         </image>
+      </ImageView>
+    <TextArea fx:id="txtaChat" editable="false" layoutX="27.0" layoutY="32.0" prefHeight="331.0" prefWidth="475.0" stylesheets="@../css/styles.css" wrapText="true" />
+    <TextField fx:id="txtInput" layoutX="26.0" layoutY="394.0" prefHeight="27.0" prefWidth="378.0" />
+    <Button fx:id="btnSend" layoutX="412.0" layoutY="393.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="27.0" prefWidth="69.0" stylesheets="@../css/buttons.css" text="Send">
          <font>
             <Font name="System Bold" size="12.0" />
          </font></Button>
@@ -74,6 +144,8 @@
             </Text>
          </children>
       </AnchorPane>
+      <Button fx:id="startbtn" layoutX="186.0" layoutY="204.0" mnemonicParsing="false" onAction="#onStart" stylesheets="@../css/buttons.css" text="Start the Conversation!" />
+      <Button fx:id="contbtn" layoutX="182.0" layoutY="204.0" mnemonicParsing="false" onAction="#onContinue" stylesheets="@../css/buttons.css" text="Continue the Conversation!" />
 
   </children>
 </AnchorPane>
