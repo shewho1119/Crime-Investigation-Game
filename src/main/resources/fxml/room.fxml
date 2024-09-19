@@ -33,7 +33,7 @@
             <Image url="@../images/computerglow.PNG" />
          </image>
       </ImageView>
-      <ImageView fitHeight="48.0" fitWidth="46.0" layoutX="495.0" layoutY="190.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="logglow" fitHeight="48.0" fitWidth="51.0" layoutX="493.0" layoutY="186.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/logglow.PNG" />
          </image>
