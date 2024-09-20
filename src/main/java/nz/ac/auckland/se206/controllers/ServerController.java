@@ -29,11 +29,59 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ServerController {
+
+  /** User class to hold the name, id, and password. */
+  public static class User {
+    private String name;
+    private String id;
+    private String password;
+
+    /**
+     * Constructs a new User with the specified name, id, and password.
+     *
+     * @param name the user's name
+     * @param id the user's ID
+     * @param password the user's password
+     */
+    public User(String name, String id, String password) {
+      this.name = name;
+      this.id = id;
+      this.password = password;
+    }
+
+    /**
+     * Gets the user's name.
+     *
+     * @return the user's name
+     */
+    public String getName() {
+      return name;
+    }
+
+    /**
+     * Gets the user's ID.
+     *
+     * @return the user's ID
+     */
+    public String getId() {
+      return id;
+    }
+
+    /**
+     * Gets the user's password.
+     *
+     * @return the user's password
+     */
+    public String getPassword() {
+      return password;
+    }
+  }
+
+  // Static fields
   private static boolean cordDropped = false; // Static to persist across scenes
   private static boolean idCardShown = false; // Static to track if ID card is shown
-  private static GameStateContext context = GameStateContext.getInstance();
-  // User list for TableView
-  private static final List<String> names =
+  private static final GameStateContext context = GameStateContext.getInstance();
+  private static final List<String> NAMES =
       Arrays.asList(
           "Paityn Yates",
           "Braylon Delgado",
@@ -67,6 +115,15 @@ public class ServerController {
           "Eliana Blackwell",
           "Marcellus Davis");
 
+  // Static methods
+
+  /** Resets the state of the server scene, specifically the cord and ID card visibility. */
+  public static void resetServerScene() {
+    cordDropped = false;
+    idCardShown = false;
+  }
+
+  // Instance fields
   @FXML private AnchorPane crimeSceneButtonPane;
   @FXML private Arc arcTimer51;
   @FXML private Arc arcTimer52;
@@ -91,19 +148,22 @@ public class ServerController {
   private boolean idNumberVisible = false; // Track if idNumber is visible
   private double initialX;
   private double initialY;
+
   // Boundary box limits
-  private final double boxLeftX = 265;
-  private final double boxRightX = 385;
-  private final double boxTopY = 235;
-  private final double boxBottomY = 275;
+  private static final double BOX_LEFT_X = 265;
+  private static final double BOX_RIGHT_X = 385;
+  private static final double BOX_TOP_Y = 235;
+  private static final double BOX_BOTTOM_Y = 275;
+  private static final double DROP_Y_LIMIT = 600;
+  private static final double DROP_INCREMENT = 30;
+
   private ObservableList<User> users = FXCollections.observableArrayList();
   private Timeline dropAnimation; // Declare dropAnimation as a class-level field
 
-  public static void resetServerScene() {
-    cordDropped = false;
-    idCardShown = false;
-  }
-
+  /**
+   * Initializes the server scene by setting up timers, images, and initial visibility of
+   * components. It also populates the user list for the table view.
+   */
   @FXML
   public void initialize() {
     // Set the timer label and arcs
@@ -137,10 +197,13 @@ public class ServerController {
     populateUserList(); // Populate the table with user data
   }
 
-  // Method to populate the user list
+  /**
+   * Populates the user list with random IDs and passwords, including a fixed ID for a specific
+   * user.
+   */
   private void populateUserList() {
     Random random = new Random();
-    for (String name : names) {
+    for (String name : NAMES) {
       String id;
       if (name.equals("Timothy Cooke")) {
         id = "02496"; // Fixed ID for Timothy Cooke
@@ -152,6 +215,11 @@ public class ServerController {
     tableView.setItems(users); // Set the user data in the table
   }
 
+  /**
+   * Starts the drag event for the cord, tracking the initial position and stopping any animations.
+   *
+   * @param event the mouse event triggering the start of the drag
+   */
   @FXML
   private void startDrag(MouseEvent event) {
     initialX = event.getSceneX() - cord2.getLayoutX();
@@ -162,6 +230,11 @@ public class ServerController {
     }
   }
 
+  /**
+   * Handles the dragging of the cord, updating its position based on mouse movement.
+   *
+   * @param event the mouse event during dragging
+   */
   @FXML
   private void drag(MouseEvent event) {
     double newX = event.getSceneX() - initialX;
@@ -174,6 +247,12 @@ public class ServerController {
     hasCordMoved = true;
   }
 
+  /**
+   * Handles the drop event of the cord. If the cord is dropped outside the designated area, it
+   * triggers an animation that moves the cord down until it disappears.
+   *
+   * @param event the mouse event triggering the drop
+   */
   @FXML
   private void drop(MouseEvent event) {
     isDragging = false; // Dragging has stopped
@@ -181,8 +260,8 @@ public class ServerController {
     double currentX = cord2.getLayoutX();
     double currentY = cord2.getLayoutY();
 
-    // Check if the cord has already reached Y=600
-    if (cord2.getLayoutY() >= 600) {
+    // Check if the cord has already reached the drop limit
+    if (cord2.getLayoutY() >= DROP_Y_LIMIT) {
       cord2.setVisible(false); // Hide the cord for the rest of the game
       cordDropped = true; // Mark the cord as dropped
       idCardShown = true; // Ensure the ID card is shown after the cord drops
@@ -192,10 +271,10 @@ public class ServerController {
     }
 
     // Check if cord2 is outside the boundary box
-    if (currentX < boxLeftX
-        || currentX > boxRightX
-        || currentY < boxTopY
-        || currentY > boxBottomY) {
+    if (currentX < BOX_LEFT_X
+        || currentX > BOX_RIGHT_X
+        || currentY < BOX_TOP_Y
+        || currentY > BOX_BOTTOM_Y) {
       // Show the ID card when the cord exits the box
       idCard.setVisible(true);
       idCard.toFront(); // Bring ID card to the front
@@ -212,11 +291,11 @@ public class ServerController {
               Duration.millis(100),
               e -> {
                 if (!isDragging) { // Prevent animation if dragging starts again
-                  double newY = cord2.getLayoutY() + 30; // Increase Y by 30 each frame
+                  double newY = cord2.getLayoutY() + DROP_INCREMENT; // Increase Y each frame
 
-                  // Stop the animation if cord reaches the bottom Y of the scene (600)
-                  if (newY >= 600) {
-                    cord2.setLayoutY(600); // Set the final Y position
+                  // Stop the animation if cord reaches the drop limit
+                  if (newY >= DROP_Y_LIMIT) {
+                    cord2.setLayoutY(DROP_Y_LIMIT); // Set the final Y position
                     cord2.setVisible(false); // Hide the cord for the rest of the game
                     cordDropped = true; // Mark the cord as dropped
                     idCardShown = true; // Mark that the ID card should remain visible
@@ -232,6 +311,11 @@ public class ServerController {
     }
   }
 
+  /**
+   * Displays the user table and hides the ID card and number.
+   *
+   * @param event the mouse event triggering the action
+   */
   @FXML
   private void accessTable(MouseEvent event) {
     tableView.setVisible(true);
@@ -240,14 +324,18 @@ public class ServerController {
     idNumber.setVisible(false);
   }
 
+  /**
+   * Hides the user table and shows the ID card or number based on cord movement.
+   *
+   * @param event the mouse event triggering the action
+   */
   @FXML
   private void hideTable(MouseEvent event) {
     tableView.setVisible(false);
     btnExitTable.setVisible(false);
 
-    // Only show idNumber or IdCard if the cord has been moved
+    // Only show idNumber or idCard if the cord has been moved
     if (hasCordMoved) {
-
       if (idNumberVisible) {
         idNumber.setVisible(true);
         idNumber.toFront();
@@ -256,33 +344,60 @@ public class ServerController {
         idCard.toFront();
       }
     } else {
-
-      // Hide both idNumber and IdCard if the cord has not been moved
+      // Hide both idNumber and idCard if the cord has not been moved
       idNumber.setVisible(false);
       idCard.setVisible(false);
     }
   }
 
+  /**
+   * Opens the map scene.
+   *
+   * @param event the mouse event triggering the action
+   * @throws ApiProxyException if there's an API proxy error
+   * @throws IOException if there's an input/output error
+   */
   @FXML
   private void openMap(MouseEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
   }
 
+  /**
+   * Returns to the crime scene room.
+   *
+   * @param event the mouse event triggering the action
+   * @throws IOException if there's an input/output error
+   */
   @FXML
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
     App.setRoot("room");
   }
 
+  /**
+   * Handles mouse enter events for hover effects.
+   *
+   * @param event the mouse event triggering the action
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
   }
 
+  /**
+   * Handles mouse exit events for hover effects.
+   *
+   * @param event the mouse event triggering the action
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
   }
 
+  /**
+   * Shows the ID number and hides the ID card.
+   *
+   * @param event the mouse event triggering the action
+   */
   @FXML
   private void showIdCard(MouseEvent event) {
     idCard.setVisible(false);
@@ -291,6 +406,11 @@ public class ServerController {
     idNumberVisible = true;
   }
 
+  /**
+   * Hides the ID number and shows the ID card.
+   *
+   * @param event the mouse event triggering the action
+   */
   @FXML
   private void hideIdCard(MouseEvent event) {
     idNumber.setVisible(false);
@@ -299,31 +419,12 @@ public class ServerController {
     idNumberVisible = false;
   }
 
-  // User class to hold the name, id, and password
-  public static class User {
-    private String name;
-    private String id;
-    private String password;
-
-    public User(String name, String id, String password) {
-      this.name = name;
-      this.id = id;
-      this.password = password;
-    }
-
-    public String getName() {
-      return name;
-    }
-
-    public String getId() {
-      return id;
-    }
-
-    public String getPassword() {
-      return password;
-    }
-  }
-
+  /**
+   * Adds hover effects to the crime scene button, including scaling and color adjustments.
+   *
+   * @param anchorPane the pane containing the button
+   * @param imageView the image of the button
+   */
   private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
     ColorAdjust colorAdjust = new ColorAdjust();
