@@ -259,15 +259,15 @@ public class ChatController {
   private ImageView getCleanerCurrentImage() {
     switch (cleanerImageIndex) {
       case 0:
-        return cleaner1;
+        return cleaner1;//show cleaner1 image
       case 1:
-        return cleaner2;
+        return cleaner2;//show cleaner2 image
       case 2:
-        return cleaner3;
+        return cleaner3;//show cleaner3 image
       case 3:
-        return cleaner4;
+        return cleaner4;//show cleaner4 image
       default:
-        return cleanerInitial;
+        return cleanerInitial;//at the start show cleanerInitial image
     }
   }
 
@@ -305,15 +305,15 @@ public class ChatController {
   private ImageView getManagerCurrentImage() {
     switch (managerImageIndex) {
       case 0:
-        return manager1;
+        return manager1;//show manager1 image
       case 1:
-        return manager2;
+        return manager2;//show manager2 image
       case 2:
-        return manager3;
+        return manager3;//show manager3 image
       case 3:
-        return manager4;
+        return manager4;//show manager4 image
       default:
-        return managerInitial;
+        return managerInitial;//at the start show managerInitial image
     }
   }
 
@@ -351,15 +351,15 @@ public class ChatController {
   private ImageView getRivalCurrentImage() {
     switch (rivalImageIndex) {
       case 0:
-        return rival1;
+        return rival1;//show rival1 image
       case 1:
-        return rival2;
+        return rival2;//show rival2 image
       case 2:
-        return rival3;
+        return rival3;//show rival3 image
       case 3:
-        return rival4;
+        return rival4;//show rival4 image
       default:
-        return rivalInitial;
+        return rivalInitial;//at the start show rivalInitial image
     }
   }
 
@@ -578,10 +578,14 @@ public class ChatController {
 
   /** Disables the chat elements and makes them slightly transparent. */
   private void disableChatElements() {
+    // Make the chat elements slightly transparent and disabled
     txtaChat.setOpacity(0.5);
     txtInput.setOpacity(0.5);
+    // Make send button slightly transparent
     btnSend.setOpacity(0.5);
+    // Make the speech bubble slightly transparent
     speechbubble.setOpacity(0.5);
+    // Disable the chat elements
     txtaChat.setDisable(true);
     txtInput.setDisable(true);
     btnSend.setDisable(true);
@@ -655,25 +659,28 @@ public class ChatController {
   private void addMapButtonHoverEffect(ImageView imageView) {
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), imageView);
 
-    scaleTransition.setFromX(1.0);
-    scaleTransition.setFromY(1.0);
+    scaleTransition.setFromX(1.0);//start 1.0 in x direction
+    scaleTransition.setFromY(1.0);//start 1.0 in y direction
 
+    // Increase the scale of the image view when hovered
     imageView.setOnMouseEntered(
         event -> {
-          scaleTransition.setToX(1.05);
-          scaleTransition.setToY(1.05);
+          scaleTransition.setToX(1.05);//increased it by 1.05 times in x direction
+          scaleTransition.setToY(1.05);//increased it by 1.05 times in y direction
           scaleTransition.playFromStart();
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.HAND);
+          Node node = (Node) event.getSource();//get the source of the event
+          node.setCursor(Cursor.HAND);//set the cursor to hand
         });
 
+    // Reset the scale of the image view when exited
     imageView.setOnMouseExited(
         event -> {
+          //reset the scale of the image view
           scaleTransition.setToX(1.0);
           scaleTransition.setToY(1.0);
           scaleTransition.playFromStart();
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.DEFAULT);
+          Node node = (Node) event.getSource();//get the source of the event
+          node.setCursor(Cursor.DEFAULT);//set the cursor to default
         });
   }
 
@@ -852,11 +859,11 @@ public class ChatController {
   public String getChatHistory(String profession) {
     switch (profession) {
       case "Cleaner":
-        return cleanerChatHistory;
+        return cleanerChatHistory;//return the chat history of cleaner
       case "Manager":
-        return managerChatHistory;
+        return managerChatHistory;//return the chat history of manager
       case "Rival":
-        return rivalChatHistory;
+        return rivalChatHistory;//return the chat history of rival
       default:
         return "";
     }
