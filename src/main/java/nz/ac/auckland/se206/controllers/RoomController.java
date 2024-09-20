@@ -1,15 +1,18 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import javafx.animation.ScaleTransition;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -39,6 +42,10 @@ public class RoomController {
   @FXML private Label timerLabel2;
   @FXML private Label introductoryInfo;
   @FXML private Label guessRequirementsLabel;
+  @FXML private ImageView logglow;
+  @FXML private ImageView computerglow;
+  @FXML private ImageView serverglow;
+  @FXML private ImageView mapsign;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
@@ -53,6 +60,10 @@ public class RoomController {
    */
   @FXML
   public void initialize() {
+    logglow.setVisible(false);
+    computerglow.setVisible(false);
+    serverglow.setVisible(false);
+
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
       TimeManager.startTimer(300, context);
@@ -144,14 +155,52 @@ public class RoomController {
     System.out.println("Key " + event.getCode() + " released");
   }
 
+  // Method to enlarge the map sign and text
+  private void enlargeElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.06);
+    scaleImage.setToY(1.06);
+
+    scaleImage.play();
+  }
+
+  // Method to shrink the map sign and text back to normal
+  private void shrinkElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.0);
+    scaleImage.setToY(1.0);
+
+    scaleImage.play();
+  }
+
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
+    // Check which button triggered the event
+    if (event.getSource() == rectComputer) {
+      computerglow.setVisible(true);
+    } else if (event.getSource() == rectServer) {
+      serverglow.setVisible(true);
+    } else if (event.getSource() == rectAccess) {
+      logglow.setVisible(true);
+    } else if (event.getSource() == rectDoor) {
+      enlargeElement(mapsign);
+    }
   }
 
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+    // Check which button triggered the event
+    if (event.getSource() == rectComputer) {
+      computerglow.setVisible(false);
+    } else if (event.getSource() == rectServer) {
+      serverglow.setVisible(false);
+    } else if (event.getSource() == rectAccess) {
+      logglow.setVisible(false);
+    } else if (event.getSource() == rectDoor) {
+      shrinkElement(mapsign);
+    }
   }
 
   @FXML

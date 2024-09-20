@@ -59,77 +59,76 @@ public class AccessController {
 
   private ObservableList<AccessLog> accessLogList;
 
-  // Predefined date for the game (26th December 2024)
-  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 30);
-  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 23th June 2007
+  // Date of the crime (29th June 2007)
+  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 29);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 22th June 2007
 
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
-    new AccessLog("Amy Moore", GAME_DATE, LocalTime.of(12, 01), "Cleaner", "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 19),
-        LocalTime.of(11, 58),
+        LocalDate.of(2007, 6, 29),
+        LocalTime.of(20, 01),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 25),
-        LocalTime.of(12, 5),
+        LocalDate.of(2007, 6, 28),
+        LocalTime.of(17, 01),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 24),
-        LocalTime.of(11, 59),
+        LocalDate.of(2007, 6, 27),
+        LocalTime.of(17, 03),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 23),
-        LocalTime.of(12, 02),
+        LocalDate.of(2007, 6, 26),
+        LocalTime.of(17, 02),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 22),
-        LocalTime.of(12, 10),
+        LocalDate.of(2007, 6, 25),
+        LocalTime.of(17, 02),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 21),
-        LocalTime.of(12, 13),
+        LocalDate.of(2007, 6, 24),
+        LocalTime.of(17, 06),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
-        LocalDate.of(2024, 12, 20),
-        LocalTime.of(11, 55),
+        LocalDate.of(2007, 6, 23),
+        LocalTime.of(17, 10),
         "Cleaner",
         "Routine Cleaning"),
-    new AccessLog("James Walker", GAME_DATE, LocalTime.of(15, 0), "Manager", "Server Check"),
     new AccessLog(
-        "James Walker", LocalDate.of(2024, 12, 25), LocalTime.of(12, 5), "Manager", "Audit"),
+        "Timothy Cooke", LocalDate.of(2007, 6, 29), LocalTime.of(19, 0), "Manager", "Server Check"),
     new AccessLog(
-        "James Walker",
-        LocalDate.of(2024, 12, 24),
-        LocalTime.of(15, 45),
+        "Timothy Cooke", LocalDate.of(2007, 6, 26), LocalTime.of(12, 5), "Manager", "Audit"),
+    new AccessLog(
+        "Timothy Cooke",
+        LocalDate.of(2007, 6, 23),
+        LocalTime.of(13, 45),
         "Manager",
         "Server Check"),
     new AccessLog(
-        "James Walker",
-        LocalDate.of(2024, 12, 19),
+        "Timothy Cooke",
+        LocalDate.of(2007, 6, 27),
         LocalTime.of(15, 30),
         "Manager",
         "Server Check"),
-    new AccessLog("David Brown", GAME_DATE, LocalTime.of(17, 0), "Security", "Security Check"),
     new AccessLog(
         "David Brown",
-        LocalDate.of(2024, 12, 25),
-        LocalTime.of(17, 10),
+        LocalDate.of(2007, 6, 29),
+        LocalTime.of(18, 11),
         "Security",
-        "Security Check")
+        "Security Check"),
   };
 
   // Lists for random data generation
@@ -256,7 +255,6 @@ public class AccessController {
     for (int i = 0; i < count; i++) {
       String randomName = names.get(random.nextInt(names.size()));
 
-      // String randomDepartment = departments.get(random.nextInt(departments.size()));
       // Check if the person already has a department assigned
       String randomDepartment =
           nameDepartmentMap.computeIfAbsent(
@@ -272,7 +270,8 @@ public class AccessController {
       for (int j = 0; j < logCount; j++) {
         LocalDate randomDate =
             START_DATE.plusDays(
-                random.nextInt((int) (GAME_DATE.toEpochDay() - START_DATE.toEpochDay() + 1)));
+                random.nextInt(
+                    (int) ((GAME_DATE.minusDays(2)).toEpochDay() - START_DATE.toEpochDay() + 1)));
         LocalTime randomTime = LocalTime.of(random.nextInt(24), random.nextInt(60)); // Random time
 
         accessLogList.add(
@@ -319,8 +318,8 @@ public class AccessController {
         dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
         showNoMatchAlert(
             "Invalid date or no match",
-            "Only previous 7 days of log data are viewable. Please select a date within 30/06/2007"
-                + " and 23/06/2007.");
+            "Only previous 7 days of log data are viewable. Please select a date within 29/06/2007"
+                + " and 22/06/2007.");
       }
     }
 
