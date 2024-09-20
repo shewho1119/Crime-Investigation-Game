@@ -40,6 +40,40 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ComputerController {
+  /** Represents a video log entry. */
+  public static class VideoLog {
+    // Fields
+    private final String date;
+    private final String time;
+    private final String fileName;
+    private final String status;
+
+    // Constructor
+    public VideoLog(String date, String time, String fileName, String status) {
+      this.date = date;
+      this.time = time;
+      this.fileName = fileName;
+      this.status = status;
+    }
+
+    // Getters
+    public String getDate() {
+      return date;
+    }
+
+    public String getTime() {
+      return time;
+    }
+
+    public String getFileName() {
+      return fileName;
+    }
+
+    public String getStatus() {
+      return status;
+    }
+  }
+
   private static GameStateContext context;
 
   @FXML private AnchorPane crimeSceneButtonPane;
@@ -117,7 +151,7 @@ public class ComputerController {
               new TableCell<VideoLog, String>() {
                 /**
                  * Updates the item in the cell with the date in the correct format.
-                 * 
+                 *
                  * @param item The item to update.
                  * @param empty Whether the item is empty.
                  */
@@ -132,7 +166,7 @@ public class ComputerController {
           cell.setAlignment(Pos.CENTER);
           return cell;
         });
-    
+
     // Set the cell factory for the time column
     timeColumn.setCellFactory(
         column -> {
@@ -141,7 +175,7 @@ public class ComputerController {
               new TableCell<VideoLog, String>() {
                 /**
                  * Updates the item in the cell with the time in the correct format.
-                 * 
+                 *
                  * @param item The item to update.
                  * @param empty Whether the item is empty.
                  */
@@ -156,7 +190,7 @@ public class ComputerController {
           cell.setAlignment(Pos.CENTER);
           return cell;
         });
-    
+
     // Set the cell factory for the file column
     fileColumn.setCellFactory(
         column -> {
@@ -165,7 +199,7 @@ public class ComputerController {
 
             /**
              * Updates the item in the cell with a button if the video is corrupted.
-             * 
+             *
              * @param item The item to update.
              * @param empty Whether the item is empty.
              */
@@ -193,7 +227,7 @@ public class ComputerController {
                         System.out.println("Corrupted video: " + item);
                         fileErrorGroup.setVisible(true);
                       });
-                  
+
                   // Set the button in the cell
                   StackPane stackPane = new StackPane();
                   stackPane.getChildren().add(btn);
@@ -209,7 +243,7 @@ public class ComputerController {
             }
           };
         });
-    
+
     // Set the cell factory for the status column
     statusColumn.setCellFactory(
         column -> {
@@ -217,7 +251,7 @@ public class ComputerController {
               new TableCell<VideoLog, String>() {
                 /**
                  * Updates the item in the cell with the status in the correct format.
-                 * 
+                 *
                  * @param item The item to update.
                  * @param empty Whether the item is empty.
                  */
@@ -245,7 +279,7 @@ public class ComputerController {
             }
           }
         };
-    
+
     // Set the key handlers
     txtFieldUser.setOnKeyPressed(enterKeyHandler);
     txtFieldPass.setOnKeyPressed(enterKeyHandler);
@@ -344,23 +378,24 @@ public class ComputerController {
       // Set the items in the table view
       tableView.setItems(logData);
 
-
       // Set the row factory
-      tableView.setRowFactory(tv -> new TableRow<VideoLog>() {
-        @Override
-        protected void updateItem(VideoLog item, boolean empty) {
-          super.updateItem(item, empty);
-          // Set the row style
-          if (item == null || empty) {
-            setStyle("");
-          } else if ("Corrupted".equals(item.getStatus())) {
-            setStyle("-fx-background-color: #ffcccc;");
-          } else {
-            setStyle("");
-          }
-        }
-      });
-      
+      tableView.setRowFactory(
+          tv ->
+              new TableRow<VideoLog>() {
+                @Override
+                protected void updateItem(VideoLog item, boolean empty) {
+                  super.updateItem(item, empty);
+                  // Set the row style
+                  if (item == null || empty) {
+                    setStyle("");
+                  } else if ("Corrupted".equals(item.getStatus())) {
+                    setStyle("-fx-background-color: #ffcccc;");
+                  } else {
+                    setStyle("");
+                  }
+                }
+              });
+
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
       // Manager login
@@ -449,40 +484,6 @@ public class ComputerController {
           Node node = (Node) event.getSource();
           node.setCursor(Cursor.DEFAULT);
         });
-  }
-
-  /** Represents a video log entry. */
-  public static class VideoLog {
-    // Fields
-    private final String date;
-    private final String time;
-    private final String fileName;
-    private final String status;
-
-    // Constructor
-    public VideoLog(String date, String time, String fileName, String status) {
-      this.date = date;
-      this.time = time;
-      this.fileName = fileName;
-      this.status = status;
-    }
-
-    // Getters
-    public String getDate() {
-      return date;
-    }
-
-    public String getTime() {
-      return time;
-    }
-
-    public String getFileName() {
-      return fileName;
-    }
-
-    public String getStatus() {
-      return status;
-    }
   }
 
   /**
