@@ -40,7 +40,7 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ComputerController {
-  private static GameStateContext context = GameStateContext.getInstance();
+  private static GameStateContext context;
 
   @FXML private AnchorPane crimeSceneButtonPane;
   @FXML private Arc arcTimer41;
@@ -89,6 +89,7 @@ public class ComputerController {
     // Set up the timer
     TimeManager.setLabel(timerLabel4);
     TimeManager.setArcs(arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45);
+    context = GameStateContext.getInstance();
 
     // Set up the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
@@ -111,64 +112,96 @@ public class ComputerController {
     // Set the cell factories
     dateColumn.setCellFactory(
         column -> {
+          // Set the cell alignment
           TableCell<VideoLog, String> cell =
               new TableCell<VideoLog, String>() {
+                /**
+                 * Updates the item in the cell with the date in the correct format.
+                 * 
+                 * @param item The item to update.
+                 * @param empty Whether the item is empty.
+                 */
                 @Override
                 protected void updateItem(String item, boolean empty) {
+                  // Update the item
                   super.updateItem(item, empty);
                   setText(empty ? null : item);
                 }
               };
+          // Set the cell alignment
           cell.setAlignment(Pos.CENTER);
           return cell;
         });
-
+    
+    // Set the cell factory for the time column
     timeColumn.setCellFactory(
         column -> {
+          // Set the cell alignment
           TableCell<VideoLog, String> cell =
               new TableCell<VideoLog, String>() {
+                /**
+                 * Updates the item in the cell with the time in the correct format.
+                 * 
+                 * @param item The item to update.
+                 * @param empty Whether the item is empty.
+                 */
                 @Override
                 protected void updateItem(String item, boolean empty) {
+                  // Update the item
                   super.updateItem(item, empty);
                   setText(empty ? null : item);
                 }
               };
+          // Set the cell alignment
           cell.setAlignment(Pos.CENTER);
           return cell;
         });
-
+    
+    // Set the cell factory for the file column
     fileColumn.setCellFactory(
         column -> {
           return new TableCell<VideoLog, String>() {
             private final Button btn = new Button();
 
+            /**
+             * Updates the item in the cell with a button if the video is corrupted.
+             * 
+             * @param item The item to update.
+             * @param empty Whether the item is empty.
+             */
             @Override
             protected void updateItem(String item, boolean empty) {
               super.updateItem(item, empty);
 
+              // Set the button if the video is corrupted
               if (empty || item == null) {
                 setGraphic(null);
               } else {
+                // Get the log
                 VideoLog log = getTableView().getItems().get(getIndex());
                 setAlignment(Pos.CENTER);
 
+                // Set the button if the video is corrupted
                 if ("Corrupted".equals(log.getStatus())) {
                   btn.setText(item);
                   btn.setPrefHeight(20);
                   btn.setStyle("-fx-padding: 2 4 2 4;");
 
+                  // Set the button action
                   btn.setOnAction(
                       event -> {
                         System.out.println("Corrupted video: " + item);
                         fileErrorGroup.setVisible(true);
                       });
-
+                  
+                  // Set the button in the cell
                   StackPane stackPane = new StackPane();
                   stackPane.getChildren().add(btn);
                   StackPane.setAlignment(btn, Pos.CENTER);
                   setText(null);
                   setGraphic(stackPane);
                 } else {
+                  // Set the text if the video is safe
                   setText(item);
                   setGraphic(null);
                 }
@@ -176,17 +209,26 @@ public class ComputerController {
             }
           };
         });
-
+    
+    // Set the cell factory for the status column
     statusColumn.setCellFactory(
         column -> {
           TableCell<VideoLog, String> cell =
               new TableCell<VideoLog, String>() {
+                /**
+                 * Updates the item in the cell with the status in the correct format.
+                 * 
+                 * @param item The item to update.
+                 * @param empty Whether the item is empty.
+                 */
                 @Override
                 protected void updateItem(String item, boolean empty) {
+                  // Update the item
                   super.updateItem(item, empty);
                   setText(empty ? null : item);
                 }
               };
+          // Set the cell alignment
           cell.setAlignment(Pos.CENTER);
           return cell;
         });
@@ -195,6 +237,7 @@ public class ComputerController {
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
+            // Log in the user when they click enter
             try {
               onLogIn(null);
             } catch (IOException e) {
@@ -202,9 +245,22 @@ public class ComputerController {
             }
           }
         };
-
+    
+    // Set the key handlers
     txtFieldUser.setOnKeyPressed(enterKeyHandler);
     txtFieldPass.setOnKeyPressed(enterKeyHandler);
+  }
+
+  /** Changes the cursor to a default when the mouse exits the button it is applied to. */
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
+  }
+
+  /** Changes the cursor to a hand when the mouse enters the button it is applied to. */
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    context.handleMouseEntered(event);
   }
 
   /**
@@ -215,62 +271,6 @@ public class ComputerController {
   @FXML
   private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
-  }
-
-  /** Changes the cursor to a hand when the mouse enters the button it is applied to. */
-  @FXML
-  public void handleMouseEntered(MouseEvent event) {
-    context.handleMouseEntered(event);
-  }
-
-  /** Changes the cursor to a default when the mouse exits the button it is applied to. */
-  @FXML
-  public void handleMouseExited(MouseEvent event) {
-    context.handleMouseExited(event);
-  }
-
-  /**
-   * Adds a pop-out hover effect to an anchor pane.
-   *
-   * @param anchorPane The anchor pane to apply the hover effect.
-   * @param imageView The image view to apply the hover effect.
-   */
-  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    // Set up the hover effect
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
-    ColorAdjust colorAdjust = new ColorAdjust();
-
-    // Set the initial scale
-    scaleTransition.setFromX(1.0);
-    scaleTransition.setFromY(1.0);
-
-    // Set the scale on mouse enter and exit
-    anchorPane.setOnMouseEntered(
-        event -> {
-          scaleTransition.setToX(1.05);
-          scaleTransition.setToY(1.05);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(0);
-          imageView.setEffect(colorAdjust);
-
-          // Change the cursor to a hand
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.HAND);
-        });
-
-    // Set the scale on mouse enter and exit
-    anchorPane.setOnMouseExited(
-        event -> {
-          scaleTransition.setToX(1.0);
-          scaleTransition.setToY(1.0);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(-1);
-          imageView.setEffect(colorAdjust);
-
-          // Change the cursor to the default
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.DEFAULT);
-        });
   }
 
   /**
@@ -344,23 +344,23 @@ public class ComputerController {
       // Set the items in the table view
       tableView.setItems(logData);
 
+
       // Set the row factory
-      tableView.setRowFactory(
-          tv ->
-              new TableRow<VideoLog>() {
-                @Override
-                protected void updateItem(VideoLog item, boolean empty) {
-                  super.updateItem(item, empty);
-                  // Set the row style
-                  if (item == null || empty) {
-                    setStyle("");
-                  } else if ("Corrupted".equals(item.getStatus())) {
-                    setStyle("-fx-background-color: #ffcccc;");
-                  } else {
-                    setStyle("");
-                  }
-                }
-              });
+      tableView.setRowFactory(tv -> new TableRow<VideoLog>() {
+        @Override
+        protected void updateItem(VideoLog item, boolean empty) {
+          super.updateItem(item, empty);
+          // Set the row style
+          if (item == null || empty) {
+            setStyle("");
+          } else if ("Corrupted".equals(item.getStatus())) {
+            setStyle("-fx-background-color: #ffcccc;");
+          } else {
+            setStyle("");
+          }
+        }
+      });
+      
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
       // Manager login
@@ -405,6 +405,50 @@ public class ComputerController {
       loginAttemptTimeline.setCycleCount(1);
       loginAttemptTimeline.play();
     }
+  }
+
+  /**
+   * Adds a pop-out hover effect to an anchor pane.
+   *
+   * @param anchorPane The anchor pane to apply the hover effect.
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    // Set up the hover effect
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
+
+    // Set the initial scale
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    // Set the scale on mouse enter and exit
+    anchorPane.setOnMouseEntered(
+        event -> {
+          scaleTransition.setToX(1.05);
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+
+          // Change the cursor to a hand
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
+        });
+
+    // Set the scale on mouse enter and exit
+    anchorPane.setOnMouseExited(
+        event -> {
+          scaleTransition.setToX(1.0);
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+
+          // Change the cursor to the default
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
+        });
   }
 
   /** Represents a video log entry. */
