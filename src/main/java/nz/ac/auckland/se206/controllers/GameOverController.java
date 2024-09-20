@@ -195,7 +195,7 @@ public class GameOverController {
    * @param event the action event triggered by clicking the reveal thief button
    */
   @FXML
-  void onRevealThief(ActionEvent event) {
+  private void onRevealThief(ActionEvent event) {
     btnRevealThief1.setDisable(true);
     revealBackground.setVisible(true);
     if (correctSuspect) {
@@ -212,7 +212,7 @@ public class GameOverController {
    * @throws IOException
    */
   @FXML
-  void onViewAnswer(ActionEvent event) throws IOException {
+  private void onViewAnswer(ActionEvent event) throws IOException {
     txtThiefInfo.setText("The thief was Timothy Cooke (the manager).");
     txtWhatHappened.setText(
         "Timothy Cooke was passed over for a promotion and because of this started looking"
@@ -270,7 +270,7 @@ public class GameOverController {
    * @param event
    */
   @FXML
-  void onHideAnswer(ActionEvent event) {
+  private void onHideAnswer(ActionEvent event) {
     tabPane.setVisible(false);
     btnViewAnswer.setVisible(true);
     btnViewAnswer1.setVisible(true);
@@ -286,7 +286,7 @@ public class GameOverController {
    * @param event the action event triggered by clicking the show feedback button
    */
   @FXML
-  void onShowFeedback(ActionEvent event) {
+  private void onShowFeedback(ActionEvent event) {
     txtAreaReason.setVisible(true);
     txtAreaReason.setText(reasonText);
     btnShowFeedback2.setVisible(false);
@@ -299,7 +299,7 @@ public class GameOverController {
    * @param event the action event triggered by clicking the hide feedback button
    */
   @FXML
-  void onHideFeedback(ActionEvent event) {
+  private void onHideFeedback(ActionEvent event) {
     txtAreaReason.setText("");
     txtAreaReason.setVisible(false);
     btnShowFeedback2.setVisible(true);

@@ -244,7 +244,7 @@ public class AccessController {
     nameSearch.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
-            handleSearch(); // Trigger the search when Enter is pressed
+            handleFilterLogs(); // Trigger the search when Enter is pressed
           }
         });
 
@@ -285,7 +285,8 @@ public class AccessController {
   }
 
   // Method to filter logs based on both name and date
-  private void filterLogs() {
+  @FXML
+  private void handleFilterLogs() {
     String searchName = nameSearch.getText().trim().toLowerCase();
     LocalDate selectedDate = dateFilter.getValue();
 
@@ -340,18 +341,6 @@ public class AccessController {
      */
     // Update the table with the filtered list
     tableView.setItems(filteredList);
-  }
-
-  // Existing method for searching by name, now calling the combined filter method
-  @FXML
-  private void handleSearch() {
-    filterLogs();
-  }
-
-  // Existing method for filtering by date, now calling the combined filter method
-  @FXML
-  private void handleFilter() {
-    filterLogs();
   }
 
   // Method to show a pop-up alert when no matching name is found

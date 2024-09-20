@@ -259,7 +259,7 @@ public class MakingGuessController {
    * @throws IOException
    */
   @FXML
-  public void onSubmitGuess() throws IOException {
+  private void onSubmitGuess() throws IOException {
     if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
       // If the user has not selected a suspect and has not provided reasoning
       GameOverController.setReasonGiven(false);

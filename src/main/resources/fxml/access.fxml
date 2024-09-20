@@ -23,9 +23,9 @@
             <Image url="@../images/LogScreen.png" />
          </image></ImageView>
       <TextField fx:id="nameSearch" layoutX="161.0" layoutY="176.0" promptText="Search By Name" />
-      <Button fx:id="btnSearch" layoutX="318.0" layoutY="176.0" mnemonicParsing="false" onAction="#handleSearch" text="Search" />
+      <Button fx:id="btnSearch" layoutX="318.0" layoutY="176.0" mnemonicParsing="false" onAction="#handleFilterLogs" text="Search" />
       <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="176.0" promptText="Filter By Date" />
-      <Button fx:id="btnFilter" layoutX="561.0" layoutY="176.0" mnemonicParsing="false" onAction="#handleFilter" text="Filter" />
+      <Button fx:id="btnFilter" layoutX="561.0" layoutY="176.0" mnemonicParsing="false" onAction="#handleFilterLogs" text="Filter" />
       <TableView fx:id="tableView" layoutX="141.0" layoutY="228.0" prefHeight="239.0" prefWidth="505.0">
         <columns>
           <TableColumn fx:id="userColumn" prefWidth="97.33338928222656" text="USER" />
