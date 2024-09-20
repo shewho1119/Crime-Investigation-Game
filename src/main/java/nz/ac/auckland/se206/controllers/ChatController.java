@@ -38,7 +38,7 @@ import nz.ac.auckland.se206.prompts.PromptEngineering;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ChatController {
-
+  // Static field
   private static GameStateContext context = GameStateContext.getInstance();
   private static String cleanerStartMessage =
       "You: Hi, I need to ask you some questions about a recent theft involving a revolutionary"
@@ -53,6 +53,13 @@ public class ChatController {
           + " briefly.\n\n";
 
   private static String rivalChatHistory = rivalStartMessage;
+
+  // Static method
+  public static void clearChatHistory() {
+    cleanerChatHistory = cleanerStartMessage;
+    managerChatHistory = managerStartMessage;
+    rivalChatHistory = rivalStartMessage;
+  }
 
   @FXML private AnchorPane mapButtonPane;
   @FXML private Arc arcTimer31;
@@ -97,12 +104,6 @@ public class ChatController {
   private int rivalImageIndex = 0;
   private String profession;
   private Timeline thinkingTimeline;
-
-  public static void clearChatHistory() {
-    cleanerChatHistory = cleanerStartMessage;
-    managerChatHistory = managerStartMessage;
-    rivalChatHistory = rivalStartMessage;
-  }
 
   /**
    * Initializes the chat controller. Sets the label for the timer.

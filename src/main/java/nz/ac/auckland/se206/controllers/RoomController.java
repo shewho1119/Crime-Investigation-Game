@@ -23,8 +23,15 @@ import nz.ac.auckland.se206.utils.TimeManager;
  * chat with customers and guess their profession.
  */
 public class RoomController {
+
+  // Static field
   private static boolean isFirstTimeInit = true;
   private static GameStateContext context = GameStateContext.getInstance();
+
+  // Static method
+  public static void setIsFirstTimeInit(boolean isFirstTime) {
+    isFirstTimeInit = isFirstTime;
+  }
 
   @FXML private Arc arcTimer21;
   @FXML private Arc arcTimer22;
@@ -49,9 +56,7 @@ public class RoomController {
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
 
-  public static void setIsFirstTimeInit(boolean isFirstTime) {
-    isFirstTimeInit = isFirstTime;
-  }
+  // Instance method
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions

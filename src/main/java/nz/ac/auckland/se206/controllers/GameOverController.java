@@ -29,6 +29,29 @@ public class GameOverController {
   private static GameStateContext context = new GameStateContext();
   private static String reasonText;
 
+  // Static methods
+  // Setters for the game over view
+  public static void setCorrectSuspect(boolean correct) {
+    correctSuspect = correct;
+  }
+
+  public static void setReasonGiven(boolean given) {
+    reasonGiven = given;
+  }
+
+  public static void setReasonValidity(boolean validity) {
+    reasonValidity = validity;
+  }
+
+  public static void setSelectedSuspect(boolean selected) {
+    selectedSuspect = selected;
+  }
+
+  public static void setText(String text) {
+    reasonText = text;
+  }
+
+  // Instance fields
   @FXML private Button btnExit;
   @FXML private Button btnExit1;
   @FXML private Button btnExit2;
@@ -63,26 +86,7 @@ public class GameOverController {
   @FXML private TextArea txtThiefInfo;
   @FXML private TextArea txtWhatHappened;
 
-  // Setters for the game over view
-  public static void setCorrectSuspect(boolean correct) {
-    correctSuspect = correct;
-  }
-
-  public static void setReasonGiven(boolean given) {
-    reasonGiven = given;
-  }
-
-  public static void setReasonValidity(boolean validity) {
-    reasonValidity = validity;
-  }
-
-  public static void setSelectedSuspect(boolean selected) {
-    selectedSuspect = selected;
-  }
-
-  public static void setText(String text) {
-    reasonText = text;
-  }
+  // Instance methods
 
   /** Initializes the game over view for both win or loss. */
   @FXML
