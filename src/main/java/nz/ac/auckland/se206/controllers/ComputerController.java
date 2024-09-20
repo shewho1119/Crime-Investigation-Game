@@ -245,7 +245,8 @@ public class ComputerController {
             }
           }
         };
-
+    
+    // Set the key handlers
     txtFieldUser.setOnKeyPressed(enterKeyHandler);
     txtFieldPass.setOnKeyPressed(enterKeyHandler);
   }
