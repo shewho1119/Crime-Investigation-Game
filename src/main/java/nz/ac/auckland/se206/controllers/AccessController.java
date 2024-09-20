@@ -373,11 +373,6 @@ public class AccessController {
     context.handleMouseEntered(event);
   }
 
-  @FXML
-  public void handleMouseExited(MouseEvent event) {
-    context.handleMouseExited(event);
-  }
-
   /**
    * Adds a pop-out hover effect to an anchor pane.
    *
@@ -415,6 +410,11 @@ public class AccessController {
           Node node = (Node) event.getSource();
           node.setCursor(Cursor.DEFAULT);
         });
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
   }
 
   /**
