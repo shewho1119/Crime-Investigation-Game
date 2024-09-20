@@ -16,17 +16,10 @@ import nz.ac.auckland.se206.states.Guessing;
  */
 public class GameStateContext {
 
+  // Static fields
   private static GameStateContext instance;
 
-  private final GameOver gameOverState;
-  private final GameStarted gameStartedState;
-  private final Guessing guessingState;
-
-  private GameState gameState;
-
-  private final String thiefToGuess;
-  private final Map<String, String> rectIdToProfessionMap;
-
+  // Static methods
   /**
    * Gets the singleton instance of the GameStateContext.
    *
@@ -38,6 +31,15 @@ public class GameStateContext {
     }
     return instance;
   }
+
+  private final GameOver gameOverState;
+  private final GameStarted gameStartedState;
+  private final Guessing guessingState;
+
+  private GameState gameState;
+
+  private final String thiefToGuess;
+  private final Map<String, String> rectIdToProfessionMap;
 
   /** Constructs a new GameStateContext and initializes the game states and professions. */
   public GameStateContext() {
