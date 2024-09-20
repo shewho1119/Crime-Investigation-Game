@@ -10,9 +10,9 @@ import nz.ac.auckland.se206.GameStateContext;
 /** A timer class for the game. */
 public class Timer {
 
+  private final int totalTime;
   private GameStateContext context;
   private int timeRemaining;
-  private final int totalTime;
   private Timeline timeline;
 
   /**

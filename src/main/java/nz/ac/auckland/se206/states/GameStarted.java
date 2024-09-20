@@ -17,11 +17,11 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class GameStarted implements GameState {
 
-  private final GameStateContext context;
+  private Boolean interactedCleaner = false;
   private Boolean interactedManager = false;
   private Boolean interactedNewEmployee = false;
-  private Boolean interactedCleaner = false;
   private Boolean interactedObject = false;
+  private final GameStateContext context;
 
   /**
    * Constructs a new GameStarted state with the given game state context.
