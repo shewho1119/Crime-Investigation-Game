@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
+
 import javafx.animation.ScaleTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -38,43 +39,50 @@ import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
+/**
+ * Controller class for the Access Log view.
+ * Manages the access logs, filters, and user interactions within the access log scene.
+ */
 public class AccessController {
+
+  // Static fields
+
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2007, 6, 29),
-        LocalTime.of(20, 01),
+        LocalTime.of(20, 1),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2007, 6, 28),
-        LocalTime.of(17, 01),
+        LocalTime.of(17, 1),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2007, 6, 27),
-        LocalTime.of(17, 03),
+        LocalTime.of(17, 3),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2007, 6, 26),
-        LocalTime.of(17, 02),
+        LocalTime.of(17, 2),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2007, 6, 25),
-        LocalTime.of(17, 02),
+        LocalTime.of(17, 2),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2007, 6, 24),
-        LocalTime.of(17, 06),
+        LocalTime.of(17, 6),
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
@@ -84,9 +92,17 @@ public class AccessController {
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
-        "Timothy Cooke", LocalDate.of(2007, 6, 29), LocalTime.of(19, 0), "Manager", "Server Check"),
+        "Timothy Cooke",
+        LocalDate.of(2007, 6, 29),
+        LocalTime.of(19, 0),
+        "Manager",
+        "Server Check"),
     new AccessLog(
-        "Timothy Cooke", LocalDate.of(2007, 6, 26), LocalTime.of(12, 5), "Manager", "Audit"),
+        "Timothy Cooke",
+        LocalDate.of(2007, 6, 26),
+        LocalTime.of(12, 5),
+        "Manager",
+        "Audit"),
     new AccessLog(
         "Timothy Cooke",
         LocalDate.of(2007, 6, 23),
@@ -172,8 +188,51 @@ public class AccessController {
           "Sales");
 
   // Date of the crime (29th June 2007)
-  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 29);
-  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 22th June 2007
+  private static final LocalDate GAME_DATE = LocalDate.of(2007, 6, 29);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 22nd June 2007
+
+  // Static methods
+
+  /**
+   * Adds a pop-out hover effect to an anchor pane.
+   *
+   * @param anchorPane The anchor pane to apply the hover effect.
+   * @param imageView The image view to apply the hover effect.
+   */
+  public static void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    // Create a scale transition for the hover effect
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
+    ColorAdjust colorAdjust = new ColorAdjust();
+
+    // Set the scale transition properties
+    scaleTransition.setFromX(1.0);
+    scaleTransition.setFromY(1.0);
+
+    // Add event listeners for mouse enter and exit
+    anchorPane.setOnMouseEntered(
+        event -> {
+          scaleTransition.setToX(1.05);
+          scaleTransition.setToY(1.05);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(0);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.HAND);
+        });
+
+    anchorPane.setOnMouseExited(
+        event -> {
+          scaleTransition.setToX(1.0);
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+          colorAdjust.setSaturation(-1);
+          imageView.setEffect(colorAdjust);
+          Node node = (Node) event.getSource();
+          node.setCursor(Cursor.DEFAULT);
+        });
+  }
+
+  // Instance fields
 
   @FXML private AnchorPane crimeSceneButtonPane;
   @FXML private Arc arcTimer61;
@@ -199,8 +258,13 @@ public class AccessController {
   private ObservableList<AccessLog> accessLogList;
   private Random random = new Random();
 
+  // Constructors (none)
+
+  // Instance methods
+
   /**
    * Initializes the access log view. This method can be used to set up initial state or perform any
+   * necessary configurations.
    */
   @FXML
   public void initialize() {
@@ -254,11 +318,15 @@ public class AccessController {
     // Load the predefined and random data
     accessLogList = FXCollections.observableArrayList(predefinedLogs);
     generateRandomLogs(30);
-    FXCollections.shuffle(accessLogList); // randomize the order of logs
+    FXCollections.shuffle(accessLogList); // Randomize the order of logs
     tableView.setItems(accessLogList);
   }
 
-  // Method to generate random logs for 30 entries within the specific date range
+  /**
+   * Generates random logs for the specified count within the specific date range.
+   *
+   * @param count the number of random logs to generate
+   */
   private void generateRandomLogs(int count) {
     for (int i = 0; i < count; i++) {
       String randomName = names.get(random.nextInt(names.size()));
@@ -267,9 +335,7 @@ public class AccessController {
       String randomDepartment =
           nameDepartmentMap.computeIfAbsent(
               randomName,
-              key -> {
-                return departments.get(random.nextInt(departments.size()));
-              });
+              key -> departments.get(random.nextInt(departments.size())));
 
       String randomAction = actions.get(random.nextInt(actions.size()));
 
@@ -288,7 +354,9 @@ public class AccessController {
     }
   }
 
-  // Method to filter logs based on both name and date
+  /**
+   * Filters logs based on both name and date.
+   */
   @FXML
   private void onFilterLogs() {
     String searchName = nameSearch.getText().trim().toLowerCase();
@@ -327,27 +395,20 @@ public class AccessController {
         dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
         showNoMatchAlert(
             "Invalid date or no match",
-            "Only previous 7 days of log data are viewable. Please select a date within 29/06/2007"
-                + " and 22/06/2007.");
+            "Only previous 7 days of log data are viewable. Please select a date within 22/06/2007 and 29/06/2007.");
       }
     }
 
-    /**
-     * // Apply date filter if a date is selected if (selectedDate != null &&
-     * !selectedDate.isAfter(GAME_DATE) && !selectedDate.isBefore(START_DATE)) { filteredList =
-     * filteredList.stream() .filter(log -> log.getDate().isEqual(selectedDate))
-     * .collect(Collectors.toCollection(FXCollections::observableArrayList));
-     *
-     * <p>} else if (selectedDate.isAfter(GAME_DATE) || selectedDate.isBefore(START_DATE)) {
-     * dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;"); showNoMatchAlert(
-     * "Invalid date or no match", "Only previous 7 days of log datas are viewable. Please select a
-     * date within 30/06/2007" + " and 27/06/2007."); } else { nameSearch.setStyle(null); }
-     */
     // Update the table with the filtered list
     tableView.setItems(filteredList);
   }
 
-  // Method to show a pop-up alert when no matching name is found
+  /**
+   * Shows a pop-up alert when no matching name or date is found.
+   *
+   * @param title the title of the alert
+   * @param content the content message of the alert
+   */
   private void showNoMatchAlert(String title, String content) {
     Alert alert = new Alert(AlertType.INFORMATION);
     alert.setTitle(title);
@@ -368,52 +429,23 @@ public class AccessController {
     App.setRoot("map");
   }
 
+  /**
+   * Handles mouse enter events to provide visual feedback.
+   *
+   * @param event the mouse event triggered when the mouse enters a component
+   */
   @FXML
-  public void handleMouseEntered(MouseEvent event) {
+  private void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
   }
 
   /**
-   * Adds a pop-out hover effect to an anchor pane.
+   * Handles mouse exit events to remove visual feedback.
    *
-   * @param anchorPane The anchor pane to apply the hover effect.
-   * @param imageView The image view to apply the hover effect.
+   * @param event the mouse event triggered when the mouse exits a component
    */
-  public static void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    // Create a scale transition for the hover effect
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
-    ColorAdjust colorAdjust = new ColorAdjust();
-
-    // Set the scale transition properties
-    scaleTransition.setFromX(1.0);
-    scaleTransition.setFromY(1.0);
-
-    // Add event listeners for mouse enter and exit
-    anchorPane.setOnMouseEntered(
-        event -> {
-          scaleTransition.setToX(1.05);
-          scaleTransition.setToY(1.05);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(0);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.HAND);
-        });
-
-    anchorPane.setOnMouseExited(
-        event -> {
-          scaleTransition.setToX(1.0);
-          scaleTransition.setToY(1.0);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(-1);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.DEFAULT);
-        });
-  }
-
   @FXML
-  public void handleMouseExited(MouseEvent event) {
+  private void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
   }
 
@@ -421,6 +453,7 @@ public class AccessController {
    * Handles the action of navigating back to the room.
    *
    * @param event the mouse event triggered by the crime scene button
+   * @throws IOException if there is an I/O error
    */
   @FXML
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
