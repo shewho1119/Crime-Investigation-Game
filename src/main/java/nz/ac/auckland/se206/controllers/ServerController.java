@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-
 import javafx.animation.KeyFrame;
 import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
@@ -30,6 +29,42 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ServerController {
+  // Inner classes
+
+  /** User class to hold the name, id, and password. */
+  public static class User {
+    private String name;
+    private String id;
+    private String password;
+
+    /**
+     * Constructs a new User with the specified name, id, and password.
+     *
+     * @param name the user's name
+     * @param id the user's ID
+     * @param password the user's password
+     */
+    public User(String name, String id, String password) {
+      this.name = name;
+      this.id = id;
+      this.password = password;
+    }
+
+    /** Gets the user's name. */
+    public String getName() {
+      return name;
+    }
+
+    /** Gets the user's ID. */
+    public String getId() {
+      return id;
+    }
+
+    /** Gets the user's password. */
+    public String getPassword() {
+      return password;
+    }
+  }
 
   // Static fields
   private static boolean cordDropped = false; // Static to persist across scenes
@@ -69,6 +104,14 @@ public class ServerController {
           "Eliana Blackwell",
           "Marcellus Davis");
 
+  // Boundary box limits
+  private static final double BOX_LEFT_X = 265;
+  private static final double BOX_RIGHT_X = 385;
+  private static final double BOX_TOP_Y = 235;
+  private static final double BOX_BOTTOM_Y = 275;
+  private static final double DROP_Y_LIMIT = 600;
+  private static final double DROP_INCREMENT = 30;
+
   // Static methods
 
   /** Resets the state of the server scene, specifically the cord and ID card visibility. */
@@ -103,61 +146,16 @@ public class ServerController {
   private double initialX;
   private double initialY;
 
-  // Boundary box limits
-  private static final double BOX_LEFT_X = 265;
-  private static final double BOX_RIGHT_X = 385;
-  private static final double BOX_TOP_Y = 235;
-  private static final double BOX_BOTTOM_Y = 275;
-  private static final double DROP_Y_LIMIT = 600;
-  private static final double DROP_INCREMENT = 30;
-
   private ObservableList<User> users = FXCollections.observableArrayList();
   private Timeline dropAnimation; // Declare dropAnimation as a class-level field
 
   // Constructors (none)
 
-  // Inner classes
-
-  /** User class to hold the name, id, and password. */
-  public static class User {
-    private String name;
-    private String id;
-    private String password;
-
-    /**
-     * Constructs a new User with the specified name, id, and password.
-     *
-     * @param name the user's name
-     * @param id the user's ID
-     * @param password the user's password
-     */
-    public User(String name, String id, String password) {
-      this.name = name;
-      this.id = id;
-      this.password = password;
-    }
-
-    /** Gets the user's name. */
-    public String getName() {
-      return name;
-    }
-
-    /** Gets the user's ID. */
-    public String getId() {
-      return id;
-    }
-
-    /** Gets the user's password. */
-    public String getPassword() {
-      return password;
-    }
-  }
-
   // Instance methods
 
   /**
-   * Initializes the server scene by setting up timers, images, and initial visibility of components.
-   * It also populates the user list for the table view.
+   * Initializes the server scene by setting up timers, images, and initial visibility of
+   * components. It also populates the user list for the table view.
    */
   @FXML
   public void initialize() {
@@ -183,7 +181,6 @@ public class ServerController {
         idCard.toFront(); // Bring ID card to the front
       }
     }
-  
 
     // Initialize the table columns
     nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
