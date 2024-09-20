@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
 import javafx.animation.KeyFrame;
-import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -13,9 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
-import javafx.scene.Cursor;
 import javafx.scene.Group;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableCell;
@@ -129,7 +126,7 @@ public class ComputerController {
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
-    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+    addCrimeSceneHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
     // Set up the security log table view
     dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate()));
@@ -380,21 +377,21 @@ public class ComputerController {
 
       // Set the row factory
       tableView.setRowFactory(
-          tv ->
-              new TableRow<VideoLog>() {
-                @Override
-                protected void updateItem(VideoLog item, boolean empty) {
-                  super.updateItem(item, empty);
-                  // Set the row style
-                  if (item == null || empty) {
-                    setStyle("");
-                  } else if ("Corrupted".equals(item.getStatus())) {
-                    setStyle("-fx-background-color: #ffcccc;");
-                  } else {
-                    setStyle("");
-                  }
-                }
-              });
+        tv ->
+          new TableRow<VideoLog>() {
+            @Override
+            protected void updateItem(VideoLog item, boolean empty) {
+              super.updateItem(item, empty);
+              // Set the row style
+              if (item == null || empty) {
+                setStyle("");
+              } else if ("Corrupted".equals(item.getStatus())) {
+                setStyle("-fx-background-color: #ffcccc;");
+              } else {
+                setStyle("");
+              }
+            }
+          });
 
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
@@ -448,42 +445,8 @@ public class ComputerController {
    * @param anchorPane The anchor pane to apply the hover effect.
    * @param imageView The image view to apply the hover effect.
    */
-  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    // Set up the hover effect
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
-    ColorAdjust colorAdjust = new ColorAdjust();
-
-    // Set the initial scale
-    scaleTransition.setFromX(1.0);
-    scaleTransition.setFromY(1.0);
-
-    // Set the scale on mouse enter and exit
-    anchorPane.setOnMouseEntered(
-        event -> {
-          scaleTransition.setToX(1.05);
-          scaleTransition.setToY(1.05);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(0);
-          imageView.setEffect(colorAdjust);
-
-          // Change the cursor to a hand
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.HAND);
-        });
-
-    // Set the scale on mouse enter and exit
-    anchorPane.setOnMouseExited(
-        event -> {
-          scaleTransition.setToX(1.0);
-          scaleTransition.setToY(1.0);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(-1);
-          imageView.setEffect(colorAdjust);
-
-          // Change the cursor to the default
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.DEFAULT);
-        });
+  private void addCrimeSceneHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    AccessController.addCrimeSceneButtonHoverEffect(anchorPane, imageView);
   }
 
   /**
