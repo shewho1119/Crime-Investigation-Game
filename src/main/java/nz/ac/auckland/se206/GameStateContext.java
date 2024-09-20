@@ -21,8 +21,8 @@ public class GameStateContext {
   private final GameOver gameOverState;
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
-  private final Map<String, String> rectIdToProfessionMap;
   private final String thiefToGuess;
+  private final Map<String, String> rectIdToProfessionMap;
   private GameState gameState;
 
   /**
