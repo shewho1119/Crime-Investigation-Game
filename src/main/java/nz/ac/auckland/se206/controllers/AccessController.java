@@ -60,8 +60,8 @@ public class AccessController {
   private ObservableList<AccessLog> accessLogList;
 
   // Date of the crime (29th June 2007)
-  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 30);
-  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 23th June 2007
+  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 29);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 22th June 2007
 
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
@@ -318,8 +318,8 @@ public class AccessController {
         dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
         showNoMatchAlert(
             "Invalid date or no match",
-            "Only previous 7 days of log data are viewable. Please select a date within 30/06/2007"
-                + " and 23/06/2007.");
+            "Only previous 7 days of log data are viewable. Please select a date within 29/06/2007"
+                + " and 22/06/2007.");
       }
     }
 
