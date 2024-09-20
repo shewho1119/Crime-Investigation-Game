@@ -15,9 +15,9 @@
 
 <Pane fx:id="makingGuess" focusTraversable="true" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #263440;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MakingGuessController">
    <children>
-      <ImageView fitHeight="485.0" fitWidth="845.0" layoutX="-56.0" preserveRatio="true">
+      <ImageView fitHeight="590.0" fitWidth="912.0" layoutX="-55.0" layoutY="-60.0" preserveRatio="true">
          <image>
-            <Image url="@../images/interrogationRoom.png" />
+            <Image url="@../images/newguessingimg.PNG" />
          </image>
       </ImageView>
       <Label alignment="CENTER" layoutX="270.0" layoutY="8.0" text="Making Guess" textFill="WHITE">
@@ -45,9 +45,9 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
-      <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="156.0" layoutY="78.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="147.0" />
-      <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="326.0" layoutY="98.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="186.0" />
-      <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="525.0" layoutY="102.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
+      <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="239.0" layoutX="139.0" layoutY="71.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="164.0" />
+      <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="326.0" layoutY="78.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="183.0" />
+      <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="267.0" layoutX="525.0" layoutY="87.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
       <TextArea fx:id="chatLog" editable="false" layoutX="10.0" layoutY="365.0" prefHeight="112.0" prefWidth="769.0" visible="false" wrapText="true" />
       <Label alignment="CENTER" layoutX="10.0" layoutY="484.0" prefHeight="20.0" prefWidth="769.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
          <font>

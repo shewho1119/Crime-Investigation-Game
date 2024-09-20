@@ -43,8 +43,7 @@
       <DialogPane fx:id="errorDialogPane" contentText="Only previous 7 days of log datas are viewable" headerText="Invalid date or no match" layoutX="215.0" layoutY="210.0" prefHeight="75.0" prefWidth="360.0" visible="false" />
       <Pane fx:id="datepane" layoutX="133.0" layoutY="101.0" prefHeight="25.0" prefWidth="518.5" style="-fx-background-color: #cecece;">
          <children>
-            <Text layoutX="405.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sat Jun 30 " />
-            <Text fx:id="time" layoutX="473.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
+            <Text layoutX="426.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sat Jun 30 2007 " />
          </children>
       </Pane>
       <Group layoutX="744.0" layoutY="44.0">

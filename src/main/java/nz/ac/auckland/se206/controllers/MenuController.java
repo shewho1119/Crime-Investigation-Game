@@ -25,8 +25,10 @@ public class MenuController {
   @FXML private Button btnManager;
   @FXML private Button btnPlay;
   @FXML private Button btnRival;
+  @FXML private ImageView exitglow;
   @FXML private ImageView mapImage;
   @FXML private ImageView menuImage;
+  @FXML private ImageView startglow;
 
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
@@ -35,16 +37,42 @@ public class MenuController {
   @FXML
   public void initialize() {
     AudioManager.playBackgroundAudio("src/main/resources/sounds/backgroundMusic.mp3");
+
+    // Initially hide the glow images
+    exitglow.setVisible(false);
+    startglow.setVisible(false);
   }
 
+  /**
+   * Handles the mouse entered event.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
+    // Check which button triggered the event
+    if (event.getSource() == btnExit) {
+      exitglow.setVisible(true); // Show the exit glow
+    } else if (event.getSource() == btnPlay) {
+      startglow.setVisible(true); // Show the start glow
+    }
   }
 
+  /**
+   * Handles the mouse exited event.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+    // Check which button triggered the event
+    if (event.getSource() == btnExit) {
+      exitglow.setVisible(false); // Hide the exit glow
+    } else if (event.getSource() == btnPlay) {
+      startglow.setVisible(false); // Hide the start glow
+    }
   }
 
   /**
