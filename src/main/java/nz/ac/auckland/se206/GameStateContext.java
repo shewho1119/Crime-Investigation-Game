@@ -21,9 +21,11 @@ public class GameStateContext {
   private final GameOver gameOverState;
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
+
+  private GameState gameState;
+
   private final String thiefToGuess;
   private final Map<String, String> rectIdToProfessionMap;
-  private GameState gameState;
 
   /**
    * Gets the singleton instance of the GameStateContext.
