@@ -163,6 +163,7 @@ public class GameOverController {
     txtAreaReason.setText("");
     txtAreaReason.setVisible(false);
     ChatController.clearChatHistory();
+    ServerController.resetServerScene();
     context.resetInteractions();
     RoomController.setIsFirstTimeInit(true);
 

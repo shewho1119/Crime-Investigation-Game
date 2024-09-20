@@ -58,8 +58,8 @@ public class ServerController {
 
   // Boolean flags to check the state of the cord and ID card
   private boolean hasCordMoved = false; // Track if cord has been moved
-  private boolean cordDropped = false; // Static to persist across scenes
-  private boolean idCardShown = false; // Static to track if ID card is shown
+  private static boolean cordDropped = false; // Static to persist across scenes
+  private static boolean idCardShown = false; // Static to track if ID card is shown
 
   // User list for TableView
   private static final List<String> names =
@@ -97,6 +97,11 @@ public class ServerController {
           "Marcellus Davis");
 
   private ObservableList<User> users = FXCollections.observableArrayList();
+
+  public static void resetServerScene() {
+    cordDropped = false;
+    idCardShown = false;
+  }
 
   @FXML
   public void initialize() {
