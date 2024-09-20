@@ -217,16 +217,6 @@ public class ComputerController {
     App.setRoot("map");
   }
 
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
-  }
-
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
-  }
-
   /** Changes the cursor to a hand when the mouse enters the button it is applied to. */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
