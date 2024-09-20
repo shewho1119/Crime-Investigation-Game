@@ -8,7 +8,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
@@ -24,28 +23,28 @@ import nz.ac.auckland.se206.utils.TimeManager;
  * chat with customers and guess their profession.
  */
 public class RoomController {
-  private static GameStateContext context = GameStateContext.getInstance();
   private static boolean isFirstTimeInit = true;
+  private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Button btnGuess;
-  @FXML private Button btnExit;
-  @FXML private Button btnOpenMap;
-  @FXML private Rectangle rectDoor;
-  @FXML private Rectangle rectComputer;
-  @FXML private Rectangle rectServer;
-  @FXML private Rectangle rectAccess;
   @FXML private Arc arcTimer21;
   @FXML private Arc arcTimer22;
   @FXML private Arc arcTimer23;
   @FXML private Arc arcTimer24;
   @FXML private Arc arcTimer25;
-  @FXML private Label timerLabel2;
-  @FXML private Label introductoryInfo;
-  @FXML private Label guessRequirementsLabel;
-  @FXML private ImageView logglow;
+  @FXML private Button btnExit;
+  @FXML private Button btnGuess;
+  @FXML private Button btnOpenMap;
   @FXML private ImageView computerglow;
-  @FXML private ImageView serverglow;
+  @FXML private ImageView logglow;
   @FXML private ImageView mapsign;
+  @FXML private ImageView serverglow;
+  @FXML private Label guessRequirementsLabel;
+  @FXML private Label introductoryInfo;
+  @FXML private Label timerLabel2;
+  @FXML private Rectangle rectAccess;
+  @FXML private Rectangle rectComputer;
+  @FXML private Rectangle rectDoor;
+  @FXML private Rectangle rectServer;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
@@ -66,7 +65,7 @@ public class RoomController {
 
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
-      TimeManager.startTimer(300, context);
+      TimeManager.startTimer(300, context, "roomTimer");
       AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3");
     }
     TimeManager.setLabel(timerLabel2);
@@ -133,26 +132,6 @@ public class RoomController {
   @FXML
   private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
-  }
-
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
-  }
-
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
   }
 
   // Method to enlarge the map sign and text

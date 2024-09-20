@@ -9,13 +9,11 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.utils.GuessTimeLimitManager;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 /**
@@ -24,54 +22,66 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class GameOverController {
 
+  private static boolean correctSuspect;
+  private static boolean reasonGiven;
+  private static boolean reasonValidity = false;
+  private static boolean selectedSuspect;
   private static GameStateContext context = new GameStateContext();
   private static String reasonText;
-  private static boolean selectedSuspect;
-  private static boolean reasonGiven;
-  private static boolean correctSuspect;
-  private static boolean reasonValidity = false;
 
-  @FXML
-  private Button btnPlayAgain,
-      btnExit,
-      btnViewAnswer,
-      btnHideAnswer,
-      btnPlayAgain1,
-      btnExit1,
-      btnViewAnswer1,
-      btnHideAnswer1,
-      btnRevealThief1,
-      btnPlayAgain2,
-      btnExit2,
-      btnViewAnswer2,
-      btnHideAnswer2,
-      btnShowFeedback2,
-      btnHideFeedback2;
-  @FXML private Group revealThiefButtons, noRevealThiefButtons, showFeedbackButtons;
-  @FXML private Label txtWrongSuspect, txtCorrectSuspect, noArrest;
+  @FXML private Button btnExit;
+  @FXML private Button btnExit1;
+  @FXML private Button btnExit2;
+  @FXML private Button btnHideAnswer;
+  @FXML private Button btnHideAnswer1;
+  @FXML private Button btnHideAnswer2;
+  @FXML private Button btnHideFeedback2;
+  @FXML private Button btnPlayAgain;
+  @FXML private Button btnPlayAgain1;
+  @FXML private Button btnPlayAgain2;
+  @FXML private Button btnRevealThief1;
+  @FXML private Button btnShowFeedback2;
+  @FXML private Button btnViewAnswer;
+  @FXML private Button btnViewAnswer1;
+  @FXML private Button btnViewAnswer2;
+  @FXML private Group noRevealThiefButtons;
+  @FXML private Group revealThiefButtons;
+  @FXML private Group showFeedbackButtons;
+  @FXML private Label noArrest;
+  @FXML private Label txtCorrectSuspect;
+  @FXML private Label txtWrongSuspect;
   @FXML private Rectangle revealBackground;
   @FXML private TabPane tabPane;
-  @FXML private Text noInfo, noSuspect, noReason, correctReveal, incorrectReveal;
-  @FXML private TextArea txtThiefInfo, txtWhatHappened, txtClues, txtOtherInfo, txtAreaReason;
+  @FXML private Text correctReveal;
+  @FXML private Text incorrectReveal;
+  @FXML private Text noInfo;
+  @FXML private Text noReason;
+  @FXML private Text noSuspect;
+  @FXML private TextArea txtAreaReason;
+  @FXML private TextArea txtClues;
+  @FXML private TextArea txtOtherInfo;
+  @FXML private TextArea txtThiefInfo;
+  @FXML private TextArea txtWhatHappened;
 
-  public static void setText(String text) {
-    reasonText = text;
-  }
-
-  public static void setSelectedSuspect(boolean selected) {
-    selectedSuspect = selected;
+  // Setters for the game over view
+  public static void setCorrectSuspect(boolean correct) {
+    correctSuspect = correct;
   }
 
   public static void setReasonGiven(boolean given) {
     reasonGiven = given;
   }
 
-  public static void setCorrectSuspect(boolean correct) {
-    correctSuspect = correct;
-  }
-
   public static void setReasonValidity(boolean validity) {
     reasonValidity = validity;
+  }
+
+  public static void setSelectedSuspect(boolean selected) {
+    selectedSuspect = selected;
+  }
+
+  public static void setText(String text) {
+    reasonText = text;
   }
 
   /** Initializes the game over view for both win or loss. */
@@ -120,26 +130,6 @@ public class GameOverController {
   }
 
   /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
-  }
-
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
-  }
-
-  /**
    * Handles mouse clicks on rectangles representing people in the room.
    *
    * @param event the mouse event triggered by clicking a rectangle
@@ -151,26 +141,40 @@ public class GameOverController {
     context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
+  /**
+   * Handles the play again button click event.
+   *
+   * @param event the action event triggered by clicking the play again button
+   */
   @FXML
   private void onPlayAgain(ActionEvent event) throws IOException {
+    // Resets the game state to be game started
     GameStateContext context = GameStateContext.getInstance();
     context.setState(context.getGameStartedState());
 
+    // Stops the timers
     TimeManager.stopTimer();
-    GuessTimeLimitManager.stopTimer();
 
+    // Resets all the game variables
     reasonText = "";
     txtAreaReason.setText("");
     txtAreaReason.setVisible(false);
     ChatController.clearChatHistory();
+    ServerController.resetServerScene();
     context.resetInteractions();
     RoomController.setIsFirstTimeInit(true);
 
+    // Switches the scene to the room view
     App.setRoot("room");
   }
 
+  /**
+   * Handles the reveal thief button click event to show if the user guessed correctly.
+   *
+   * @param event the action event triggered by clicking the reveal thief button
+   */
   @FXML
-  void onRevealThief(ActionEvent event) {
+  private void onRevealThief(ActionEvent event) {
     btnRevealThief1.setDisable(true);
     revealBackground.setVisible(true);
     if (correctSuspect) {
@@ -180,8 +184,14 @@ public class GameOverController {
     }
   }
 
+  /**
+   * Handles the view answer button click event to show the answer to the user.
+   *
+   * @param event
+   * @throws IOException
+   */
   @FXML
-  void onViewAnswer(ActionEvent event) throws IOException {
+  private void onViewAnswer(ActionEvent event) throws IOException {
     txtThiefInfo.setText("The thief was Timothy Cooke (the manager).");
     txtWhatHappened.setText(
         "Timothy Cooke was passed over for a promotion and because of this started looking"
@@ -233,8 +243,13 @@ public class GameOverController {
     btnHideAnswer2.setVisible(true);
   }
 
+  /**
+   * Handles the hide answer button click event to hide the answer from the user.
+   *
+   * @param event
+   */
   @FXML
-  void onHideAnswer(ActionEvent event) {
+  private void onHideAnswer(ActionEvent event) {
     tabPane.setVisible(false);
     btnViewAnswer.setVisible(true);
     btnViewAnswer1.setVisible(true);
@@ -244,16 +259,26 @@ public class GameOverController {
     btnHideAnswer2.setVisible(false);
   }
 
+  /**
+   * Handles the show feedback button click event to show the feedback to the user.
+   *
+   * @param event the action event triggered by clicking the show feedback button
+   */
   @FXML
-  void onShowFeedback(ActionEvent event) {
+  private void onShowFeedback(ActionEvent event) {
     txtAreaReason.setVisible(true);
     txtAreaReason.setText(reasonText);
     btnShowFeedback2.setVisible(false);
     btnHideFeedback2.setVisible(true);
   }
 
+  /**
+   * Handles the hide feedback button click event to hide the feedback from the user.
+   *
+   * @param event the action event triggered by clicking the hide feedback button
+   */
   @FXML
-  void onHideFeedback(ActionEvent event) {
+  private void onHideFeedback(ActionEvent event) {
     txtAreaReason.setText("");
     txtAreaReason.setVisible(false);
     btnShowFeedback2.setVisible(true);

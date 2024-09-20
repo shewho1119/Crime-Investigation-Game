@@ -4,11 +4,11 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class AccessLog {
-  private String user;
   private LocalDate date;
   private LocalTime time;
-  private String department;
   private String action;
+  private String department;
+  private String user;
 
   public AccessLog(String user, LocalDate date, LocalTime time, String department, String action) {
     this.user = user;

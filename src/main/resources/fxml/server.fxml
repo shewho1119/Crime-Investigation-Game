@@ -14,11 +14,11 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="server" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
+<Pane fx:id="server" focusTraversable="true" prefHeight="599.0" prefWidth="789.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ServerController">
 
   <children>
     <!-- ID Number Image -->
-    <ImageView fx:id="idNumber" fitHeight="261.0" fitWidth="424.0" layoutX="38.0" layoutY="97.0" onMouseClicked="#backwards" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
+    <ImageView fx:id="idNumber" fitHeight="261.0" fitWidth="424.0" layoutX="38.0" layoutY="97.0" onMouseClicked="#hideIdCard" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
         <Image url="@../images/IdNumber.png" />
       </image>
@@ -39,7 +39,7 @@
     </ImageView>
     
     <!-- ID Card, initially hidden -->
-    <ImageView fx:id="IdCard" fitHeight="63.0" fitWidth="71.0" layoutX="300.0" layoutY="235.0" onMouseClicked="#reveal" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
+    <ImageView fx:id="idCard" fitHeight="63.0" fitWidth="71.0" layoutX="300.0" layoutY="235.0" onMouseClicked="#showIdCard" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
         <Image url="@../images/IdCard.png" />
       </image>

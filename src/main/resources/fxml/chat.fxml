@@ -33,7 +33,7 @@
             <Image url="@../images/speechbubble.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="manager_initial" fitHeight="724.0" fitWidth="395.0" layoutX="462.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="managerInitial" fitHeight="724.0" fitWidth="395.0" layoutX="462.0" layoutY="11.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="@../images/managerface1.PNG" />
          </image>
@@ -58,7 +58,7 @@
             <Image url="@../images/managerface5.PNG" />
          </image>
       </ImageView>
-      <ImageView fx:id="rival_initial" fitHeight="476.0" fitWidth="485.0" layoutX="419.0" layoutY="142.0" pickOnBounds="true" preserveRatio="true" visible="false">
+      <ImageView fx:id="rivalInitial" fitHeight="476.0" fitWidth="485.0" layoutX="419.0" layoutY="142.0" pickOnBounds="true" preserveRatio="true" visible="false">
          <image>
             <Image url="@../images/rivalface5.PNG" />
          </image>
@@ -83,7 +83,7 @@
             <Image url="@../images/rivalface4.PNG" />
          </image>
       </ImageView>
-      <ImageView fx:id="cleaner_initial" fitHeight="549.0" fitWidth="304.0" layoutX="490.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="cleanerInitial" fitHeight="549.0" fitWidth="304.0" layoutX="490.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/cleaner1.PNG" />
          </image>

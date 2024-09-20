@@ -54,6 +54,7 @@ public class App extends Application {
           }
         };
 
+    // Set the callback functions for the task
     task.setOnSucceeded(e -> onSuccess.accept(task.getValue()));
     task.setOnFailed(e -> task.getException().printStackTrace());
 
@@ -80,6 +81,7 @@ public class App extends Application {
    * @throws IOException if the FXML file is not found
    */
   public static void openChat(MouseEvent event, String profession) throws IOException {
+    // Load the chat view and set the profession in the controller
     FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
     Parent root = loader.load();
 

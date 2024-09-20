@@ -29,7 +29,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Arc;
@@ -40,29 +39,6 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class AccessController {
-  private static GameStateContext context = GameStateContext.getInstance();
-
-  @FXML private AnchorPane crimeSceneButtonPane;
-  @FXML private Arc arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65;
-  @FXML private Button btnOpenMap;
-  @FXML private DatePicker dateFilter;
-  @FXML private DialogPane errorDialogPane;
-  @FXML private ImageView crimeSceneButtonImage;
-  @FXML private Label timerLabel6;
-  @FXML private TableColumn<AccessLog, String> userColumn;
-  @FXML private TableColumn<AccessLog, LocalDate> dateColumn;
-  @FXML private TableColumn<AccessLog, LocalTime> timeColumn;
-  @FXML private TableColumn<AccessLog, String> departmentColumn;
-  @FXML private TableColumn<AccessLog, String> actionColumn;
-  @FXML private TableView<AccessLog> tableView;
-  @FXML private TextField nameSearch;
-
-  private ObservableList<AccessLog> accessLogList;
-
-  // Date of the crime (29th June 2007)
-  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 29);
-  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 22th June 2007
-
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
     new AccessLog(
@@ -131,7 +107,23 @@ public class AccessController {
         "Security Check"),
   };
 
+  private static GameStateContext context = GameStateContext.getInstance();
+
   // Lists for random data generation
+  private static final List<String> actions =
+      Arrays.asList(
+          "Server Maintenance",
+          "Security Checks",
+          "Data Backup and Recovery",
+          "System Monitoring",
+          "Network Maintenance",
+          "Power System Checks",
+          "Inventory Management",
+          "Cabling Management",
+          "Rack Management",
+          "System Audits",
+          "Incident Response");
+
   private static final List<String> names =
       Arrays.asList(
           "Paityn Yates",
@@ -179,37 +171,53 @@ public class AccessController {
           "Production",
           "Sales");
 
-  private static final List<String> actions =
-      Arrays.asList(
-          "Server Maintenance",
-          "Security Checks",
-          "Data Backup and Recovery",
-          "System Monitoring",
-          "Network Maintenance",
-          "Power System Checks",
-          "Inventory Management",
-          "Cabling Management",
-          "Rack Management",
-          "System Audits",
-          "Incident Response");
+  // Date of the crime (29th June 2007)
+  private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 29);
+  private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 22th June 2007
 
-  private Random random = new Random();
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer61;
+  @FXML private Arc arcTimer62;
+  @FXML private Arc arcTimer63;
+  @FXML private Arc arcTimer64;
+  @FXML private Arc arcTimer65;
+  @FXML private Button btnOpenMap;
+  @FXML private DatePicker dateFilter;
+  @FXML private DialogPane errorDialogPane;
+  @FXML private ImageView crimeSceneButtonImage;
+  @FXML private Label timerLabel6;
+  @FXML private TableView<AccessLog> tableView;
+  @FXML private TableColumn<AccessLog, LocalDate> dateColumn;
+  @FXML private TableColumn<AccessLog, LocalTime> timeColumn;
+  @FXML private TableColumn<AccessLog, String> actionColumn;
+  @FXML private TableColumn<AccessLog, String> departmentColumn;
+  @FXML private TableColumn<AccessLog, String> userColumn;
+  @FXML private TextField nameSearch;
 
   // Map to store name-to-department mapping
   private Map<String, String> nameDepartmentMap = new HashMap<>();
+  private ObservableList<AccessLog> accessLogList;
+  private Random random = new Random();
 
+  /**
+   * Initializes the access log view. This method can be used to set up initial state or perform any
+   */
   @FXML
   public void initialize() {
+    // Set the timer label and arcs for the crime scene button
     TimeManager.setLabel(timerLabel6);
     TimeManager.setArcs(arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65);
 
+    // Set the color effect and hover effect for the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
     addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
+    // Hide the error dialog pane
     errorDialogPane.setVisible(false);
 
+    // Set the cell value factories for the table columns
     userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
     dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
     timeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));
@@ -239,7 +247,7 @@ public class AccessController {
     nameSearch.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
-            handleSearch(); // Trigger the search when Enter is pressed
+            handleFilterLogs(); // Trigger the search when Enter is pressed
           }
         });
 
@@ -281,7 +289,8 @@ public class AccessController {
   }
 
   // Method to filter logs based on both name and date
-  private void filterLogs() {
+  @FXML
+  private void handleFilterLogs() {
     String searchName = nameSearch.getText().trim().toLowerCase();
     LocalDate selectedDate = dateFilter.getValue();
 
@@ -338,18 +347,6 @@ public class AccessController {
     tableView.setItems(filteredList);
   }
 
-  // Existing method for searching by name, now calling the combined filter method
-  @FXML
-  private void handleSearch() {
-    filterLogs();
-  }
-
-  // Existing method for filtering by date, now calling the combined filter method
-  @FXML
-  private void handleFilter() {
-    filterLogs();
-  }
-
   // Method to show a pop-up alert when no matching name is found
   private void showNoMatchAlert(String title, String content) {
     Alert alert = new Alert(AlertType.INFORMATION);
@@ -371,26 +368,6 @@ public class AccessController {
     App.setRoot("map");
   }
 
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
-  }
-
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
-  }
-
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
@@ -408,12 +385,15 @@ public class AccessController {
    * @param imageView The image view to apply the hover effect.
    */
   private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    // Create a scale transition for the hover effect
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
     ColorAdjust colorAdjust = new ColorAdjust();
 
+    // Set the scale transition properties
     scaleTransition.setFromX(1.0);
     scaleTransition.setFromY(1.0);
 
+    // Add event listeners for mouse enter and exit
     anchorPane.setOnMouseEntered(
         event -> {
           scaleTransition.setToX(1.05);
@@ -437,6 +417,11 @@ public class AccessController {
         });
   }
 
+  /**
+   * Handles the action of navigating back to the room.
+   *
+   * @param event the mouse event triggered by the crime scene button
+   */
   @FXML
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
     App.setRoot("room"); // Switches to room.fxml

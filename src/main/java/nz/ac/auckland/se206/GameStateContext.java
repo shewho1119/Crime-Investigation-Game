@@ -18,11 +18,11 @@ public class GameStateContext {
 
   private static GameStateContext instance;
 
-  private final String thiefToGuess;
-  private final Map<String, String> rectIdToProfessionMap;
   private final GameOver gameOverState;
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
+  private final Map<String, String> rectIdToProfessionMap;
+  private final String thiefToGuess;
   private GameState gameState;
 
   /**
@@ -133,18 +133,36 @@ public class GameStateContext {
     gameState.handleGuessClick();
   }
 
+  /**
+   * Handles the event when a person is clicked.
+   *
+   * @param event
+   * @throws ApiProxyException
+   * @throws IOException
+   */
   public void interactWithPerson(MouseEvent event) throws ApiProxyException, IOException {
     gameState.interactWithPerson(event);
   }
 
+  /** Resets the interactions in the game. */
   public void resetInteractions() {
     gameState.resetInteractions();
   }
 
+  /**
+   * Handles the event when the mouse enters a node.
+   *
+   * @param event the mouse event triggered by entering a node
+   */
   public void handleMouseEntered(MouseEvent event) {
     gameState.handleMouseEntered(event);
   }
 
+  /**
+   * Handles the event when the mouse exits a node.
+   *
+   * @param event the mouse event triggered by exiting a node
+   */
   public void handleMouseExited(MouseEvent event) {
     gameState.handleMouseEntered(event);
   }

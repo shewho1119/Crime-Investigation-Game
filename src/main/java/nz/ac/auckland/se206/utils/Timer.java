@@ -1,18 +1,21 @@
 package nz.ac.auckland.se206.utils;
 
+import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.controllers.MakingGuessController;
 
 /** A timer class for the game. */
 public class Timer {
 
+  private final int totalTime;
   private GameStateContext context;
   private int timeRemaining;
-  private final int totalTime;
+  private String timerName;
   private Timeline timeline;
 
   /**
@@ -21,10 +24,11 @@ public class Timer {
    * @param seconds the number of seconds for the timer
    * @param context the context of the game state
    */
-  public Timer(int seconds, GameStateContext context) {
-    this.timeRemaining = seconds;
-    this.totalTime = seconds;
+  public Timer(int seconds, GameStateContext context, String timerName) {
     this.context = context;
+    this.timeRemaining = seconds;
+    this.timerName = timerName;
+    this.totalTime = seconds;
     timeline =
         new Timeline(
             new KeyFrame(
@@ -53,11 +57,24 @@ public class Timer {
 
   /** When the timer finishes, the root view is set to makingGuess and the guessing state is set. */
   private void onTimerFinished() {
-    Platform.runLater(
-        () -> {
-          App.setRoot("makingGuess");
-          context.setState(context.getGuessingState());
-        });
+    if (timerName.equals("roomTimer")) {
+      Platform.runLater(
+          () -> {
+            App.setRoot("makingGuess");
+            context.setState(context.getGuessingState());
+          });
+    } else if (timerName.equals("guessTimer")) {
+      MakingGuessController controller = MakingGuessController.getInstance();
+      if (controller != null) {
+        try {
+          controller.onSubmitGuess();
+        } catch (IOException e) {
+          e.printStackTrace();
+        }
+      } else {
+        System.err.println("Controller instance is null.");
+      }
+    }
   }
 
   /**

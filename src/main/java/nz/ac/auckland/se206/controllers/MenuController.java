@@ -6,7 +6,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -20,15 +19,15 @@ import nz.ac.auckland.se206.utils.AudioManager;
 public class MenuController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Button btnPlay;
-  @FXML private Button btnExit;
-  @FXML private Button btnCrimeScene;
-  @FXML private Button btnManager;
   @FXML private Button btnCleaner;
+  @FXML private Button btnCrimeScene;
+  @FXML private Button btnExit;
+  @FXML private Button btnManager;
+  @FXML private Button btnPlay;
   @FXML private Button btnRival;
-  @FXML private ImageView menuImage;
-  @FXML private ImageView mapImage;
   @FXML private ImageView exitglow;
+  @FXML private ImageView mapImage;
+  @FXML private ImageView menuImage;
   @FXML private ImageView startglow;
 
   /**
@@ -42,26 +41,6 @@ public class MenuController {
     // Initially hide the glow images
     exitglow.setVisible(false);
     startglow.setVisible(false);
-  }
-
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
-  }
-
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
   }
 
   /**
