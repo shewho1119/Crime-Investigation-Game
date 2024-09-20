@@ -247,7 +247,7 @@ public class AccessController {
     nameSearch.setOnKeyPressed(
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
-            handleFilterLogs(); // Trigger the search when Enter is pressed
+            onFilterLogs(); // Trigger the search when Enter is pressed
           }
         });
 
@@ -290,7 +290,7 @@ public class AccessController {
 
   // Method to filter logs based on both name and date
   @FXML
-  private void handleFilterLogs() {
+  private void onFilterLogs() {
     String searchName = nameSearch.getText().trim().toLowerCase();
     LocalDate selectedDate = dateFilter.getValue();
 
