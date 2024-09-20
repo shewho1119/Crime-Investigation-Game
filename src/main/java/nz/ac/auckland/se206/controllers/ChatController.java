@@ -55,52 +55,48 @@ public class ChatController {
   private static String rivalChatHistory = rivalStartMessage;
 
   @FXML private AnchorPane mapButtonPane;
-  @FXML private TextArea txtaChat;
-  @FXML private TextField txtInput;
-  @FXML private Button btnSend;
-  @FXML private Label timerLabel3;
-  @FXML private ImageView cleanerImage;
-  @FXML private ImageView managerImage;
-  @FXML private ImageView managerInitial;
-  @FXML private ImageView manager1;
-  @FXML private ImageView manager2;
-  @FXML private ImageView manager3;
-  @FXML private ImageView manager4;
-  @FXML private ImageView rivalInitial;
-  @FXML private ImageView rival1;
-  @FXML private ImageView rival2;
-  @FXML private ImageView rival3;
-  @FXML private ImageView rival4;
-  @FXML private ImageView cleanerInitial;
-  @FXML private ImageView cleaner1;
-  @FXML private ImageView cleaner2;
-  @FXML private ImageView cleaner3;
-  @FXML private ImageView cleaner4;
-  @FXML private ImageView rivalImage;
-  @FXML private ImageView mapButtonImage;
   @FXML private Arc arcTimer31;
   @FXML private Arc arcTimer32;
   @FXML private Arc arcTimer33;
   @FXML private Arc arcTimer34;
   @FXML private Arc arcTimer35;
-  @FXML private Button startbtn;
+  @FXML private Button btnSend;
   @FXML private Button contbtn;
+  @FXML private Button startbtn;
+  @FXML private ImageView cleaner1;
+  @FXML private ImageView cleaner2;
+  @FXML private ImageView cleaner3;
+  @FXML private ImageView cleaner4;
+  @FXML private ImageView cleanerImage;
+  @FXML private ImageView cleanerInitial;
+  @FXML private ImageView mapButtonImage;
+  @FXML private ImageView manager1;
+  @FXML private ImageView manager2;
+  @FXML private ImageView manager3;
+  @FXML private ImageView manager4;
+  @FXML private ImageView managerImage;
+  @FXML private ImageView managerInitial;
+  @FXML private ImageView rival1;
+  @FXML private ImageView rival2;
+  @FXML private ImageView rival3;
+  @FXML private ImageView rival4;
+  @FXML private ImageView rivalImage;
+  @FXML private ImageView rivalInitial;
   @FXML private ImageView speechbubble;
+  @FXML private Label timerLabel3;
+  @FXML private TextArea txtaChat;
+  @FXML private TextField txtInput;
 
-  private ChatCompletionRequest chatCompletionRequest;
-  private String profession;
-  private Timeline thinkingTimeline;
-  private boolean isThinking;
-
-  // Counters to track the current image index for each suspect
-  private int cleanerImageIndex = 0;
-  private int managerImageIndex = 0;
-  private int rivalImageIndex = 0;
-
-  // Variables to track if it's the first visit to each suspect
   private boolean hasVisitedCleaner = false;
   private boolean hasVisitedManager = false;
   private boolean hasVisitedRival = false;
+  private boolean isThinking;
+  private ChatCompletionRequest chatCompletionRequest;
+  private int cleanerImageIndex = 0;
+  private int managerImageIndex = 0;
+  private int rivalImageIndex = 0;
+  private String profession;
+  private Timeline thinkingTimeline;
 
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerStartMessage;

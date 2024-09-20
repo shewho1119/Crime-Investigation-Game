@@ -29,44 +29,9 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ServerController {
-  private static GameStateContext context = GameStateContext.getInstance();
-
-  @FXML private AnchorPane crimeSceneButtonPane;
-  @FXML private Arc arcTimer51;
-  @FXML private Arc arcTimer52;
-  @FXML private Arc arcTimer53;
-  @FXML private Arc arcTimer54;
-  @FXML private Arc arcTimer55;
-  @FXML private ImageView crimeSceneButtonImage;
-  @FXML private Label timerLabel5;
-  @FXML private ImageView cord2;
-  @FXML private ImageView leoServerRoom;
-  @FXML private ImageView idCard;
-  @FXML private ImageView idNumber;
-  @FXML private TableView<User> tableView;
-  @FXML private TableColumn<User, String> nameColumn;
-  @FXML private TableColumn<User, String> idColumn;
-  @FXML private TableColumn<User, String> passwordColumn;
-  @FXML private Button btnExitTable;
-
-  // Variables to track drag status
-  private double initialX;
-  private double initialY;
-  private boolean isDragging = false; // Track if the cord is being dragged
-  private boolean idNumberVisible = false; // Track if idNumber is visible
-  private Timeline dropAnimation; // Declare dropAnimation as a class-level field
-
-  // Boundary box limits
-  private final double boxLeftX = 265;
-  private final double boxRightX = 385;
-  private final double boxTopY = 235;
-  private final double boxBottomY = 275;
-
-  // Boolean flags to check the state of the cord and ID card
-  private boolean hasCordMoved = false; // Track if cord has been moved
   private static boolean cordDropped = false; // Static to persist across scenes
   private static boolean idCardShown = false; // Static to track if ID card is shown
-
+  private static GameStateContext context = GameStateContext.getInstance();
   // User list for TableView
   private static final List<String> names =
       Arrays.asList(
@@ -102,7 +67,37 @@ public class ServerController {
           "Eliana Blackwell",
           "Marcellus Davis");
 
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer51;
+  @FXML private Arc arcTimer52;
+  @FXML private Arc arcTimer53;
+  @FXML private Arc arcTimer54;
+  @FXML private Arc arcTimer55;
+  @FXML private Button btnExitTable;
+  @FXML private ImageView cord2;
+  @FXML private ImageView crimeSceneButtonImage;
+  @FXML private ImageView idCard;
+  @FXML private ImageView idNumber;
+  @FXML private ImageView leoServerRoom;
+  @FXML private Label timerLabel5;
+  @FXML private TableView<User> tableView;
+  @FXML private TableColumn<User, String> idColumn;
+  @FXML private TableColumn<User, String> nameColumn;
+  @FXML private TableColumn<User, String> passwordColumn;
+
+  // Variables to track drag status
+  private boolean isDragging = false; // Track if the cord is being dragged
+  private boolean hasCordMoved = false; // Track if cord has been moved
+  private boolean idNumberVisible = false; // Track if idNumber is visible
+  private double initialX;
+  private double initialY;
+  // Boundary box limits
+  private final double boxLeftX = 265;
+  private final double boxRightX = 385;
+  private final double boxTopY = 235;
+  private final double boxBottomY = 275;
   private ObservableList<User> users = FXCollections.observableArrayList();
+  private Timeline dropAnimation; // Declare dropAnimation as a class-level field
 
   public static void resetServerScene() {
     cordDropped = false;
@@ -111,17 +106,21 @@ public class ServerController {
 
   @FXML
   public void initialize() {
+    // Set the timer label and arcs
     TimeManager.setLabel(timerLabel5);
     TimeManager.setArcs(arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55);
 
+    // Set the image of the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
     addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
+    // Hide the cord and id card initially
     idCard.setVisible(false); // Hide ID card initially
     idNumber.setVisible(false); // Hide idNumber initially
 
+    // Hide or show the cord and id card initially
     if (cordDropped) {
       cord2.setVisible(false); // Hide the cord if it has been dropped
       if (idCardShown) {

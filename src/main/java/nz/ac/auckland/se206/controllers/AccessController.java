@@ -41,27 +41,6 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class AccessController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private AnchorPane crimeSceneButtonPane;
-  @FXML private Arc arcTimer61;
-  @FXML private Arc arcTimer62;
-  @FXML private Arc arcTimer63;
-  @FXML private Arc arcTimer64;
-  @FXML private Arc arcTimer65;
-  @FXML private Button btnOpenMap;
-  @FXML private DatePicker dateFilter;
-  @FXML private DialogPane errorDialogPane;
-  @FXML private ImageView crimeSceneButtonImage;
-  @FXML private Label timerLabel6;
-  @FXML private TableColumn<AccessLog, String> userColumn;
-  @FXML private TableColumn<AccessLog, LocalDate> dateColumn;
-  @FXML private TableColumn<AccessLog, LocalTime> timeColumn;
-  @FXML private TableColumn<AccessLog, String> departmentColumn;
-  @FXML private TableColumn<AccessLog, String> actionColumn;
-  @FXML private TableView<AccessLog> tableView;
-  @FXML private TextField nameSearch;
-
-  private ObservableList<AccessLog> accessLogList;
-
   // Predefined date for the game (26th December 2024)
   private static final LocalDate GAME_DATE = LocalDate.of(2007, 06, 30);
   private static final LocalDate START_DATE = GAME_DATE.minusDays(7); // 23th June 2007
@@ -197,23 +176,49 @@ public class AccessController {
           "System Audits",
           "Incident Response");
 
-  private Random random = new Random();
+  @FXML private AnchorPane crimeSceneButtonPane;
+  @FXML private Arc arcTimer61;
+  @FXML private Arc arcTimer62;
+  @FXML private Arc arcTimer63;
+  @FXML private Arc arcTimer64;
+  @FXML private Arc arcTimer65;
+  @FXML private Button btnOpenMap;
+  @FXML private DatePicker dateFilter;
+  @FXML private DialogPane errorDialogPane;
+  @FXML private ImageView crimeSceneButtonImage;
+  @FXML private Label timerLabel6;
+  @FXML private TableView<AccessLog> tableView;
+  @FXML private TableColumn<AccessLog, LocalDate> dateColumn;
+  @FXML private TableColumn<AccessLog, LocalTime> timeColumn;
+  @FXML private TableColumn<AccessLog, String> actionColumn;
+  @FXML private TableColumn<AccessLog, String> departmentColumn;
+  @FXML private TableColumn<AccessLog, String> userColumn;
+  @FXML private TextField nameSearch;
 
   // Map to store name-to-department mapping
   private Map<String, String> nameDepartmentMap = new HashMap<>();
+  private ObservableList<AccessLog> accessLogList;
+  private Random random = new Random();
 
+  /**
+   * Initializes the access log view. This method can be used to set up initial state or perform any
+   */
   @FXML
   public void initialize() {
+    // Set the timer label and arcs for the crime scene button
     TimeManager.setLabel(timerLabel6);
     TimeManager.setArcs(arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65);
 
+    // Set the color effect and hover effect for the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
     addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
+    // Hide the error dialog pane
     errorDialogPane.setVisible(false);
 
+    // Set the cell value factories for the table columns
     userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
     dateColumn.setCellValueFactory(new PropertyValueFactory<>("date"));
     timeColumn.setCellValueFactory(new PropertyValueFactory<>("time"));

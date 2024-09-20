@@ -45,29 +45,29 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class MakingGuessController {
 
-  private static GameStateContext context = new GameStateContext();
   private static ChatController chatController = new ChatController();
+  private static GameStateContext context = new GameStateContext();
   private static MakingGuessController instance;
 
-  @FXML private ChoiceBox<String> thiefDropDown;
-  @FXML private TextArea evidenceTextArea;
-  @FXML private Label guessTimerLabel;
   @FXML private Arc guessArcTimer1;
   @FXML private Arc guessArcTimer2;
   @FXML private Arc guessArcTimer3;
   @FXML private Arc guessArcTimer4;
   @FXML private Arc guessArcTimer5;
-  @FXML private TextArea chatLog;
-  @FXML private ImageView btnCloseChat;
   @FXML private Button btnSubmitGuess;
-  @FXML private ProgressIndicator loadingWheel;
+  @FXML private ChoiceBox<String> thiefDropDown;
+  @FXML private ImageView btnCloseChat;
+  @FXML private Label guessTimerLabel;
   @FXML private Label loadingText;
   @FXML private Label submitRequirements;
+  @FXML private ProgressIndicator loadingWheel;
   @FXML private Rectangle loadingBackground;
+  @FXML private TextArea chatLog;
+  @FXML private TextArea evidenceTextArea;
 
   private List<String> loadingMessages = new ArrayList<>();
-  private Timeline textCycleTimeline;
   private Random random = new Random();
+  private Timeline textCycleTimeline;
 
   public static MakingGuessController getInstance() {
     return instance;

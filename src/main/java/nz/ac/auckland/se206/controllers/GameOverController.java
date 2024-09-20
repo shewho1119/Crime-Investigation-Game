@@ -22,66 +22,66 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class GameOverController {
 
+  private static boolean correctSuspect;
+  private static boolean reasonGiven;
+  private static boolean reasonValidity = false;
+  private static boolean selectedSuspect;
   private static GameStateContext context = new GameStateContext();
   private static String reasonText;
-  private static boolean selectedSuspect;
-  private static boolean reasonGiven;
-  private static boolean correctSuspect;
-  private static boolean reasonValidity = false;
 
-  @FXML private Button btnPlayAgain;
   @FXML private Button btnExit;
-  @FXML private Button btnViewAnswer;
-  @FXML private Button btnHideAnswer;
-  @FXML private Button btnPlayAgain1;
   @FXML private Button btnExit1;
-  @FXML private Button btnViewAnswer1;
-  @FXML private Button btnHideAnswer1;
-  @FXML private Button btnRevealThief1;
-  @FXML private Button btnPlayAgain2;
   @FXML private Button btnExit2;
-  @FXML private Button btnViewAnswer2;
+  @FXML private Button btnHideAnswer;
+  @FXML private Button btnHideAnswer1;
   @FXML private Button btnHideAnswer2;
-  @FXML private Button btnShowFeedback2;
   @FXML private Button btnHideFeedback2;
-  @FXML private Group revealThiefButtons;
+  @FXML private Button btnPlayAgain;
+  @FXML private Button btnPlayAgain1;
+  @FXML private Button btnPlayAgain2;
+  @FXML private Button btnRevealThief1;
+  @FXML private Button btnShowFeedback2;
+  @FXML private Button btnViewAnswer;
+  @FXML private Button btnViewAnswer1;
+  @FXML private Button btnViewAnswer2;
   @FXML private Group noRevealThiefButtons;
+  @FXML private Group revealThiefButtons;
   @FXML private Group showFeedbackButtons;
-  @FXML private Label txtWrongSuspect;
-  @FXML private Label txtCorrectSuspect;
   @FXML private Label noArrest;
+  @FXML private Label txtCorrectSuspect;
+  @FXML private Label txtWrongSuspect;
   @FXML private Rectangle revealBackground;
   @FXML private TabPane tabPane;
-  @FXML private Text noInfo;
-  @FXML private Text noSuspect;
-  @FXML private Text noReason;
   @FXML private Text correctReveal;
   @FXML private Text incorrectReveal;
-  @FXML private TextArea txtThiefInfo;
-  @FXML private TextArea txtWhatHappened;
+  @FXML private Text noInfo;
+  @FXML private Text noReason;
+  @FXML private Text noSuspect;
+  @FXML private TextArea txtAreaReason;
   @FXML private TextArea txtClues;
   @FXML private TextArea txtOtherInfo;
-  @FXML private TextArea txtAreaReason;
+  @FXML private TextArea txtThiefInfo;
+  @FXML private TextArea txtWhatHappened;
 
   // Setters for the game over view
-  public static void setText(String text) {
-    reasonText = text;
-  }
-
-  public static void setSelectedSuspect(boolean selected) {
-    selectedSuspect = selected;
+  public static void setCorrectSuspect(boolean correct) {
+    correctSuspect = correct;
   }
 
   public static void setReasonGiven(boolean given) {
     reasonGiven = given;
   }
 
-  public static void setCorrectSuspect(boolean correct) {
-    correctSuspect = correct;
-  }
-
   public static void setReasonValidity(boolean validity) {
     reasonValidity = validity;
+  }
+
+  public static void setSelectedSuspect(boolean selected) {
+    selectedSuspect = selected;
+  }
+
+  public static void setText(String text) {
+    reasonText = text;
   }
 
   /** Initializes the game over view for both win or loss. */

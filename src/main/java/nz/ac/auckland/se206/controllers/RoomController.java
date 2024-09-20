@@ -20,24 +20,24 @@ import nz.ac.auckland.se206.utils.TimeManager;
  * chat with customers and guess their profession.
  */
 public class RoomController {
-  private static GameStateContext context = GameStateContext.getInstance();
   private static boolean isFirstTimeInit = true;
+  private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Button btnGuess;
-  @FXML private Button btnExit;
-  @FXML private Button btnOpenMap;
-  @FXML private Rectangle rectDoor;
-  @FXML private Rectangle rectComputer;
-  @FXML private Rectangle rectServer;
-  @FXML private Rectangle rectAccess;
   @FXML private Arc arcTimer21;
   @FXML private Arc arcTimer22;
   @FXML private Arc arcTimer23;
   @FXML private Arc arcTimer24;
   @FXML private Arc arcTimer25;
-  @FXML private Label timerLabel2;
-  @FXML private Label introductoryInfo;
+  @FXML private Button btnExit;
+  @FXML private Button btnGuess;
+  @FXML private Button btnOpenMap;
   @FXML private Label guessRequirementsLabel;
+  @FXML private Label introductoryInfo;
+  @FXML private Label timerLabel2;
+  @FXML private Rectangle rectAccess;
+  @FXML private Rectangle rectComputer;
+  @FXML private Rectangle rectDoor;
+  @FXML private Rectangle rectServer;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;

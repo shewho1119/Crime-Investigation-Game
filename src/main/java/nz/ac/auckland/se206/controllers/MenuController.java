@@ -19,14 +19,14 @@ import nz.ac.auckland.se206.utils.AudioManager;
 public class MenuController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Button btnPlay;
-  @FXML private Button btnExit;
-  @FXML private Button btnCrimeScene;
-  @FXML private Button btnManager;
   @FXML private Button btnCleaner;
+  @FXML private Button btnCrimeScene;
+  @FXML private Button btnExit;
+  @FXML private Button btnManager;
+  @FXML private Button btnPlay;
   @FXML private Button btnRival;
-  @FXML private ImageView menuImage;
   @FXML private ImageView mapImage;
+  @FXML private ImageView menuImage;
 
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any

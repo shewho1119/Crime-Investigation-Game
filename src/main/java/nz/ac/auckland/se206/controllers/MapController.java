@@ -25,28 +25,28 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class MapController {
   private static GameStateContext context = GameStateContext.getInstance();
 
-  @FXML private Button btnPlay;
-  @FXML private Button btnExit;
-  @FXML private Button btnCrimeScene;
-  @FXML private Button btnManager;
-  @FXML private Button btnCleaner;
-  @FXML private Button btnRival;
-  @FXML private ImageView menuImage;
-  @FXML private ImageView mapImage;
-  @FXML private Label timerLabel1;
   @FXML private Arc arcTimer11;
   @FXML private Arc arcTimer12;
   @FXML private Arc arcTimer13;
   @FXML private Arc arcTimer14;
   @FXML private Arc arcTimer15;
+  @FXML private Button btnCleaner;
+  @FXML private Button btnCrimeScene;
+  @FXML private Button btnExit;
+  @FXML private Button btnManager;
+  @FXML private Button btnPlay;
+  @FXML private Button btnRival;
   @FXML private ImageView bankglow;
-  @FXML private ImageView sunsangglow;
-  @FXML private ImageView serverglow;
-  @FXML private ImageView securityglow;
-  @FXML private ImageView rivalpop;
-  @FXML private ImageView crimeScenePop;
-  @FXML private ImageView managerpop;
   @FXML private ImageView cleanerpop;
+  @FXML private ImageView crimeScenePop;
+  @FXML private ImageView mapImage;
+  @FXML private ImageView managerpop;
+  @FXML private ImageView menuImage;
+  @FXML private ImageView rivalpop;
+  @FXML private ImageView securityglow;
+  @FXML private ImageView serverglow;
+  @FXML private ImageView sunsangglow;
+  @FXML private Label timerLabel1;
 
   /**
    * Initializes the menu view. This method can be used to set up initial state or perform any
