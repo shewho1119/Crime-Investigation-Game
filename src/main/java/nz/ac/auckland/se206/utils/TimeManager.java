@@ -25,8 +25,8 @@ public class TimeManager {
    * @param seconds the number of seconds for the timer
    * @param context the context of the game state
    */
-  public static void startTimer(int seconds, GameStateContext context) {
-    timer = new Timer(seconds, context);
+  public static void startTimer(int seconds, GameStateContext context, String timerName) {
+    timer = new Timer(seconds, context, timerName);
   }
 
   /**

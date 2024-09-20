@@ -54,7 +54,7 @@ public class RoomController {
   public void initialize() {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
-      TimeManager.startTimer(300, context);
+      TimeManager.startTimer(300, context, "roomTimer");
       AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3");
     }
     TimeManager.setLabel(timerLabel2);

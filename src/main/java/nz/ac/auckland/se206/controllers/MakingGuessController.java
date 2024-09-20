@@ -83,7 +83,7 @@ public class MakingGuessController {
     // + 60
     int timeRemaining = TimeManager.getTimeRemaining();
     context.setState(context.getGuessingState());
-    TimeManager.startTimer(60 + timeRemaining, context);
+    TimeManager.startTimer(60 + timeRemaining, context, "guessTimer");
 
     // Set the timer label and arcs
     TimeManager.setLabel(guessTimerLabel);
@@ -239,7 +239,7 @@ public class MakingGuessController {
    * @throws IOException
    */
   @FXML
-  private void onSubmitGuess() throws IOException {
+  public void onSubmitGuess() throws IOException {
     if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
       // If the user has not selected a suspect and has not provided reasoning
       GameOverController.setReasonGiven(false);
