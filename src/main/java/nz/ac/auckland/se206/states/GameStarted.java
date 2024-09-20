@@ -123,6 +123,8 @@ public class GameStarted implements GameState {
    */
   @Override
   public String checkGuessRequirements() {
+    // Return a string representation of the interactions with the characters and objects, separated
+    // by spaces
     return (interactedManager.toString()
         + " "
         + interactedNewEmployee.toString()

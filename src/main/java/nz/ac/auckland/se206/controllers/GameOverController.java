@@ -179,8 +179,11 @@ public class GameOverController {
    */
   @FXML
   private void onRevealThief(ActionEvent event) {
+    // Disables the reveal thief button and shows the reveal background
     btnRevealThief1.setDisable(true);
     revealBackground.setVisible(true);
+
+    // Shows the correct or incorrect reveal text
     if (correctSuspect) {
       correctReveal.setVisible(true);
     } else {
@@ -191,12 +194,15 @@ public class GameOverController {
   /**
    * Handles the view answer button click event to show the answer to the user.
    *
-   * @param event
-   * @throws IOException
+   * @param event the action event triggered by clicking the view answer button
+   * @throws IOException if there is an I/O error
    */
   @FXML
   private void onViewAnswer(ActionEvent event) throws IOException {
+    // Shows the answer to the user
     txtThiefInfo.setText("The thief was Timothy Cooke (the manager).");
+
+    // Shows the what ahppened text
     txtWhatHappened.setText(
         "Timothy Cooke was passed over for a promotion and because of this started looking"
             + " for work elsewhere. He was offered a job by Abble's main competitor, Sunsang, but"
@@ -209,7 +215,7 @@ public class GameOverController {
             + " investigator. Later that night, Timothy went to the security room to delete the"
             + " footage of him in the server room and just as he was finishing up, the investigator"
             + " walked in question him.");
-
+    // Shows the clues text
     txtClues.setText(
         "1. Through logging into the security account on the computer, you can see a video file was"
             + " deleted remotely from the security room and you can see the time of the video which"
@@ -223,6 +229,8 @@ public class GameOverController {
             + " day of the theft.\n"
             + "4. By interacting with the server, you can find someone's id card which you can"
             + " match up to the manager by checking the employee database.");
+
+    // Shows the other info text
     txtOtherInfo.setText(
         "Both Amy Moore (the cleaner) and David Brown (the new employee) may have appeared to have"
             + " strong motives due to Amy's tough financial situation and David's previous working"
@@ -238,6 +246,8 @@ public class GameOverController {
             + "Through talking to the suspects, Timothy Cooke will tell you that he is in the"
             + " security room trying to figure out who the thief is, because Amy told him the drive"
             + " was stolen, but if you ask Amy, she will tell you that she never told Timothy.");
+
+    // Shows the tab pane and hides the view answer button
     tabPane.setVisible(true);
     btnViewAnswer.setVisible(false);
     btnViewAnswer1.setVisible(false);
