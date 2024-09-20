@@ -12,7 +12,7 @@ David Brown is the newest employee at Abble. He recently left his job at SUNSANG
 ### New Employee’s Motives and Clues:
 - **Alibi**: Claims he was unpacking and settling into his new workspace at Abble.
 - **Motive**: Left SUNSANG for vague reasons; possible link to SUNSANG’s interest in Abble’s new technology.
-- **Log Clue**: He was taken on a tour around Abble’s office around 6pm on the day of the crime.
+- **Log Clue**: He was taken on a tour around Abble’s office on the day of the crime. They showed him the server room, around 6pm that day.
 - **SUNSANG Connection**: He previously worked at SUNSANG, the same competitor eyeing Abble's technology.
 - **Suspicious Observation**: He saw Timothy Cooke, the manager, in the lobby at SUNSANG before joining Abble.
 
