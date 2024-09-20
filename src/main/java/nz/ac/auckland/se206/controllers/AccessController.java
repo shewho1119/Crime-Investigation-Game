@@ -43,7 +43,11 @@ public class AccessController {
   private static GameStateContext context = GameStateContext.getInstance();
 
   @FXML private AnchorPane crimeSceneButtonPane;
-  @FXML private Arc arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65;
+  @FXML private Arc arcTimer61;
+  @FXML private Arc arcTimer62;
+  @FXML private Arc arcTimer63;
+  @FXML private Arc arcTimer64;
+  @FXML private Arc arcTimer65;
   @FXML private Button btnOpenMap;
   @FXML private DatePicker dateFilter;
   @FXML private DialogPane errorDialogPane;

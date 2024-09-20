@@ -33,10 +33,17 @@ public class ServerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
   @FXML private AnchorPane crimeSceneButtonPane;
-  @FXML private Arc arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55;
+  @FXML private Arc arcTimer51;
+  @FXML private Arc arcTimer52;
+  @FXML private Arc arcTimer53;
+  @FXML private Arc arcTimer54;
+  @FXML private Arc arcTimer55;
   @FXML private ImageView crimeSceneButtonImage;
   @FXML private Label timerLabel5;
-  @FXML private ImageView cord2, leoServerRoom, IdCard, idNumber;
+  @FXML private ImageView cord2;
+  @FXML private ImageView leoServerRoom;
+  @FXML private ImageView IdCard;
+  @FXML private ImageView idNumber;
   @FXML private TableView<User> tableView;
   @FXML private TableColumn<User, String> nameColumn;
   @FXML private TableColumn<User, String> idColumn;

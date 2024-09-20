@@ -40,12 +40,10 @@ public class MapController {
   @FXML private Arc arcTimer13;
   @FXML private Arc arcTimer14;
   @FXML private Arc arcTimer15;
-
   @FXML private ImageView bankglow;
   @FXML private ImageView sunsangglow;
   @FXML private ImageView serverglow;
   @FXML private ImageView securityglow;
-
   @FXML private ImageView rivalpop;
   @FXML private ImageView crimescene_pop;
   @FXML private ImageView managerpop;

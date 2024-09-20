@@ -43,25 +43,39 @@ public class ComputerController {
   private static GameStateContext context = GameStateContext.getInstance();
 
   @FXML private AnchorPane crimeSceneButtonPane;
-  @FXML private Arc arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45;
-  @FXML private Button btnNotePad, btnLogIn, btnLogOut, btnLogOut1, btnCalendarTab, btnEmailTab;
+  @FXML private Arc arcTimer41;
+  @FXML private Arc arcTimer42;
+  @FXML private Arc arcTimer43;
+  @FXML private Arc arcTimer44;
+  @FXML private Arc arcTimer45;
+  @FXML private Button btnNotePad;
+  @FXML private Button btnLogIn;
+  @FXML private Button btnLogOut;
+  @FXML private Button btnLogOut1;
+  @FXML private Button btnCalendarTab;
+  @FXML private Button btnEmailTab;
   @FXML private Group fileErrorGroup;
-  @FXML
-  private ImageView closedBook,
-      openBook,
-      emailView,
-      calendarView,
-      errorGroupX,
-      crimeSceneButtonImage;
-  @FXML private Label timerLabel4, wrongUserOrPassLabel;
+  @FXML private ImageView closedBook;
+  @FXML private ImageView openBook;
+  @FXML private ImageView emailView;
+  @FXML private ImageView calendarView;
+  @FXML private ImageView errorGroupX;
+  @FXML private ImageView crimeSceneButtonImage;
+  @FXML private Label timerLabel4;
+  @FXML private Label wrongUserOrPassLabel;
   @FXML private Rectangle securityLogBanner;
   @FXML private TableView<VideoLog> tableView;
   @FXML private TableColumn<VideoLog, String> dateColumn;
   @FXML private TableColumn<VideoLog, String> timeColumn;
   @FXML private TableColumn<VideoLog, String> fileColumn;
   @FXML private TableColumn<VideoLog, String> statusColumn;
-  @FXML private Text txtSecUser, txtSecPass, txtMngUser, txtMngPass, txtSecurity;
-  @FXML private TextField txtFieldUser, txtFieldPass;
+  @FXML private Text txtSecUser;
+  @FXML private Text txtSecPass;
+  @FXML private Text txtMngUser;
+  @FXML private Text txtMngPass;
+  @FXML private Text txtSecurity;
+  @FXML private TextField txtFieldUser;
+  @FXML private TextField txtFieldPass;
 
   private Timeline loginAttemptTimeline;
   private final String mngUser = "Tim Cooke";
@@ -315,7 +329,6 @@ public class ComputerController {
                   }
                 }
               });
-
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
       System.out.println("Logged in: Manager");

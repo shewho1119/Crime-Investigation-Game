@@ -60,27 +60,30 @@ public class ChatController {
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
   @FXML private Label timerLabel3;
-  @FXML
-  private ImageView cleanerImage,
-      managerImage,
-      manager_initial,
-      manager1,
-      manager2,
-      manager3,
-      manager4,
-      rival_initial,
-      rival1,
-      rival2,
-      rival3,
-      rival4,
-      cleaner_initial,
-      cleaner1,
-      cleaner2,
-      cleaner3,
-      cleaner4,
-      rivalImage,
-      mapButtonImage;
-  @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
+  @FXML private ImageView cleanerImage;
+  @FXML private ImageView managerImage;
+  @FXML private ImageView manager_initial;
+  @FXML private ImageView manager1;
+  @FXML private ImageView manager2;
+  @FXML private ImageView manager3;
+  @FXML private ImageView manager4;
+  @FXML private ImageView rival_initial;
+  @FXML private ImageView rival1;
+  @FXML private ImageView rival2;
+  @FXML private ImageView rival3;
+  @FXML private ImageView rival4;
+  @FXML private ImageView cleaner_initial;
+  @FXML private ImageView cleaner1;
+  @FXML private ImageView cleaner2;
+  @FXML private ImageView cleaner3;
+  @FXML private ImageView cleaner4;
+  @FXML private ImageView rivalImage;
+  @FXML private ImageView mapButtonImage;
+  @FXML private Arc arcTimer31;
+  @FXML private Arc arcTimer32;
+  @FXML private Arc arcTimer33;
+  @FXML private Arc arcTimer34;
+  @FXML private Arc arcTimer35;
   @FXML private Button startbtn;
   @FXML private Button contbtn;
   @FXML private ImageView speechbubble;

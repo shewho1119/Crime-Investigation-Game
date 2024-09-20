@@ -31,28 +31,39 @@ public class GameOverController {
   private static boolean correctSuspect;
   private static boolean reasonValidity = false;
 
-  @FXML
-  private Button btnPlayAgain,
-      btnExit,
-      btnViewAnswer,
-      btnHideAnswer,
-      btnPlayAgain1,
-      btnExit1,
-      btnViewAnswer1,
-      btnHideAnswer1,
-      btnRevealThief1,
-      btnPlayAgain2,
-      btnExit2,
-      btnViewAnswer2,
-      btnHideAnswer2,
-      btnShowFeedback2,
-      btnHideFeedback2;
-  @FXML private Group revealThiefButtons, noRevealThiefButtons, showFeedbackButtons;
-  @FXML private Label txtWrongSuspect, txtCorrectSuspect, noArrest;
+  @FXML private Button btnPlayAgain;
+  @FXML private Button btnExit;
+  @FXML private Button btnViewAnswer;
+  @FXML private Button btnHideAnswer;
+  @FXML private Button btnPlayAgain1;
+  @FXML private Button btnExit1;
+  @FXML private Button btnViewAnswer1;
+  @FXML private Button btnHideAnswer1;
+  @FXML private Button btnRevealThief1;
+  @FXML private Button btnPlayAgain2;
+  @FXML private Button btnExit2;
+  @FXML private Button btnViewAnswer2;
+  @FXML private Button btnHideAnswer2;
+  @FXML private Button btnShowFeedback2;
+  @FXML private Button btnHideFeedback2;
+  @FXML private Group revealThiefButtons;
+  @FXML private Group noRevealThiefButtons;
+  @FXML private Group showFeedbackButtons;
+  @FXML private Label txtWrongSuspect;
+  @FXML private Label txtCorrectSuspect;
+  @FXML private Label noArrest;
   @FXML private Rectangle revealBackground;
   @FXML private TabPane tabPane;
-  @FXML private Text noInfo, noSuspect, noReason, correctReveal, incorrectReveal;
-  @FXML private TextArea txtThiefInfo, txtWhatHappened, txtClues, txtOtherInfo, txtAreaReason;
+  @FXML private Text noInfo;
+  @FXML private Text noSuspect;
+  @FXML private Text noReason;
+  @FXML private Text correctReveal;
+  @FXML private Text incorrectReveal;
+  @FXML private TextArea txtThiefInfo;
+  @FXML private TextArea txtWhatHappened;
+  @FXML private TextArea txtClues;
+  @FXML private TextArea txtOtherInfo;
+  @FXML private TextArea txtAreaReason;
 
   public static void setText(String text) {
     reasonText = text;
