@@ -37,7 +37,6 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.utils.GuessTimeLimitManager;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 /**
@@ -84,11 +83,11 @@ public class MakingGuessController {
     // + 60
     int timeRemaining = TimeManager.getTimeRemaining();
     context.setState(context.getGuessingState());
-    GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
+    TimeManager.startTimer(60 + timeRemaining, context);
 
     // Set the timer label and arcs
-    GuessTimeLimitManager.setLabel(guessTimerLabel);
-    GuessTimeLimitManager.setArcs(
+    TimeManager.setLabel(guessTimerLabel);
+    TimeManager.setArcs(
         guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
 
     // Set the items in the choice box
@@ -315,7 +314,7 @@ public class MakingGuessController {
                 Platform.runLater(
                     () -> {
                       stopLoadingAnimation();
-                      GuessTimeLimitManager.stopTimer();
+                      TimeManager.stopTimer();
                       if (validityBool) {
                         // If the reasoning is valid
                         context.setState(context.getGameOverState());
@@ -355,7 +354,7 @@ public class MakingGuessController {
                     () -> {
                       stopLoadingAnimation();
                       GameOverController.setCorrectSuspect(false);
-                      GuessTimeLimitManager.stopTimer();
+                      TimeManager.stopTimer();
                       context.setState(context.getGameOverState());
                       App.setRoot("gameOverLoss");
                     });

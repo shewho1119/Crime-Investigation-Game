@@ -15,7 +15,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.utils.GuessTimeLimitManager;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 /**
@@ -176,7 +175,6 @@ public class GameOverController {
 
     // Stops the timers
     TimeManager.stopTimer();
-    GuessTimeLimitManager.stopTimer();
 
     // Resets all the game variables
     reasonText = "";
