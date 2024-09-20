@@ -379,7 +379,7 @@ public class AccessController {
    * @param anchorPane The anchor pane to apply the hover effect.
    * @param imageView The image view to apply the hover effect.
    */
-  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+  public static void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
     // Create a scale transition for the hover effect
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
     ColorAdjust colorAdjust = new ColorAdjust();
