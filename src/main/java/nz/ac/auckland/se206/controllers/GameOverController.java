@@ -65,6 +65,7 @@ public class GameOverController {
   @FXML private TextArea txtOtherInfo;
   @FXML private TextArea txtAreaReason;
 
+  // Setters for the game over view
   public static void setText(String text) {
     reasonText = text;
   }
@@ -162,14 +163,22 @@ public class GameOverController {
     context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
+  /**
+   * Handles the play again button click event.
+   *
+   * @param event the action event triggered by clicking the play again button
+   */
   @FXML
   private void onPlayAgain(ActionEvent event) throws IOException {
+    // Resets the game state to be game started
     GameStateContext context = GameStateContext.getInstance();
     context.setState(context.getGameStartedState());
 
+    // Stops the timers
     TimeManager.stopTimer();
     GuessTimeLimitManager.stopTimer();
 
+    // Resets all the game variables
     reasonText = "";
     txtAreaReason.setText("");
     txtAreaReason.setVisible(false);
@@ -178,9 +187,15 @@ public class GameOverController {
     context.resetInteractions();
     RoomController.setIsFirstTimeInit(true);
 
+    // Switches the scene to the room view
     App.setRoot("room");
   }
 
+  /**
+   * Handles the reveal thief button click event to show if the user guessed correctly.
+   *
+   * @param event the action event triggered by clicking the reveal thief button
+   */
   @FXML
   void onRevealThief(ActionEvent event) {
     btnRevealThief1.setDisable(true);
@@ -192,6 +207,12 @@ public class GameOverController {
     }
   }
 
+  /**
+   * Handles the view answer button click event to show the answer to the user.
+   *
+   * @param event
+   * @throws IOException
+   */
   @FXML
   void onViewAnswer(ActionEvent event) throws IOException {
     txtThiefInfo.setText("The thief was Timothy Cooke (the manager).");
@@ -245,6 +266,11 @@ public class GameOverController {
     btnHideAnswer2.setVisible(true);
   }
 
+  /**
+   * Handles the hide answer button click event to hide the answer from the user.
+   *
+   * @param event
+   */
   @FXML
   void onHideAnswer(ActionEvent event) {
     tabPane.setVisible(false);
@@ -256,6 +282,11 @@ public class GameOverController {
     btnHideAnswer2.setVisible(false);
   }
 
+  /**
+   * Handles the show feedback button click event to show the feedback to the user.
+   *
+   * @param event the action event triggered by clicking the show feedback button
+   */
   @FXML
   void onShowFeedback(ActionEvent event) {
     txtAreaReason.setVisible(true);
@@ -264,6 +295,11 @@ public class GameOverController {
     btnHideFeedback2.setVisible(true);
   }
 
+  /**
+   * Handles the hide feedback button click event to hide the feedback from the user.
+   *
+   * @param event the action event triggered by clicking the hide feedback button
+   */
   @FXML
   void onHideFeedback(ActionEvent event) {
     txtAreaReason.setText("");

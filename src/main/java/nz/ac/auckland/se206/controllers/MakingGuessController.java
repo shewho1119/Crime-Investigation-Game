@@ -50,8 +50,8 @@ public class MakingGuessController {
   private static ChatController chatController = new ChatController();
   private static MakingGuessController instance;
 
-  @FXML public ChoiceBox<String> thiefDropDown;
-  @FXML public TextArea evidenceTextArea;
+  @FXML private ChoiceBox<String> thiefDropDown;
+  @FXML private TextArea evidenceTextArea;
   @FXML private Label guessTimerLabel;
   @FXML private Arc guessArcTimer1;
   @FXML private Arc guessArcTimer2;
@@ -77,14 +77,21 @@ public class MakingGuessController {
   /** Initializes the making guess view and sets the time limit for guessing. */
   @FXML
   public void initialize() {
+    // Set the instance of the controller
     instance = this;
+
+    // Gets the time remaining from the previous timer and starts a new one with the remaining time
+    // + 60
     int timeRemaining = TimeManager.getTimeRemaining();
     context.setState(context.getGuessingState());
     GuessTimeLimitManager.startTimer(60 + timeRemaining, context);
+
+    // Set the timer label and arcs
     GuessTimeLimitManager.setLabel(guessTimerLabel);
     GuessTimeLimitManager.setArcs(
         guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
 
+    // Set the items in the choice box
     thiefDropDown
         .getItems()
         .addAll(
@@ -92,6 +99,8 @@ public class MakingGuessController {
             "Amy Moore - Cleaner (Middle)",
             "David Brown - New Employee (Right)");
 
+    // Bind the submit button to the choice box and text area so it can only be clicked when both
+    // are filled
     btnSubmitGuess
         .disableProperty()
         .bind(
@@ -101,6 +110,7 @@ public class MakingGuessController {
                 thiefDropDown.valueProperty(),
                 evidenceTextArea.textProperty()));
 
+    // Handle the enter key press event to submit the users guess
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
@@ -153,24 +163,38 @@ public class MakingGuessController {
     context.handleMouseExited(event);
   }
 
+  /**
+   * Shows the submit requirements label when the mouse enters the submit button.
+   *
+   * @param event the mouse event triggered by entering the submit button
+   */
   @FXML
   public void showSubmitRequirements(MouseEvent event) {
     submitRequirements.setVisible(true);
     if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+      // If the user has not selected a suspect and has not provided reasoning
       submitRequirements.setText(
           "Please select a suspect and provide reasoning before submitting.");
       evidenceTextArea.setPrefHeight(50);
     } else if (thiefDropDown.getValue() == null) {
+      // If the user has not selected a suspect
       submitRequirements.setText("Please select a suspect before submitting.");
       evidenceTextArea.setPrefHeight(50);
     } else if (evidenceTextArea.getText().isEmpty()) {
+      // If the user has not provided reasoning
       submitRequirements.setText("Please provide reasoning before submitting.");
       evidenceTextArea.setPrefHeight(50);
     } else {
+      // If the user has selected a suspect and provided reasoning
       submitRequirements.setText("");
     }
   }
 
+  /**
+   * Hides the submit requirements label when the mouse exits the submit button.
+   *
+   * @param event the mouse event triggered by exiting the submit button
+   */
   @FXML
   public void hideSubmitRequirements(MouseEvent event) {
     submitRequirements.setVisible(false);
@@ -189,18 +213,33 @@ public class MakingGuessController {
     context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
+  /**
+   * Handles the event when the chat button is clicked. Displays the chat log for the clicked
+   * person.
+   *
+   * @param event the mouse event triggered by clicking the chat button
+   */
   @FXML
   private void onCloseChat(MouseEvent event) {
     chatLog.setVisible(false);
     btnCloseChat.setVisible(false);
   }
 
+  /**
+   * Handles the event when the chat button is clicked. Displays the chat log for the clicked
+   * person.
+   *
+   * @param event the mouse event triggered by clicking the chat button
+   * @throws IOException if there is an I/O error
+   */
   @FXML
   private void handleSuspectClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
     chatLog.setVisible(true);
     btnCloseChat.setVisible(true);
     chatLog.clear();
+
+    // Display the chat log for the clicked person
     switch (clickedRectangle.getId()) {
       case "rectManager":
         chatLog.setText(chatController.getChatHistory("Manager"));
@@ -214,20 +253,28 @@ public class MakingGuessController {
     }
   }
 
+  /**
+   * Handles the event when the submit button is clicked. Submits the user's guess and reasoning to
+   * the AI for evaluation.
+   *
+   * @throws IOException
+   */
   @FXML
   public void onSubmitGuess() throws IOException {
-    String selectedThief = "";
     if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+      // If the user has not selected a suspect and has not provided reasoning
       GameOverController.setReasonGiven(false);
       GameOverController.setSelectedSuspect(false);
       App.setRoot("gameOverLoss");
       return;
     } else if (thiefDropDown.getValue() == null) {
+      // If the user has not selected a suspect
       GameOverController.setSelectedSuspect(false);
       GameOverController.setReasonGiven(true);
       App.setRoot("gameOverLoss");
       return;
     } else if (evidenceTextArea.getText().isEmpty()) {
+      // If the user has not provided reasoning
       GameOverController.setReasonGiven(false);
       GameOverController.setSelectedSuspect(true);
       if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
@@ -240,35 +287,42 @@ public class MakingGuessController {
         return;
       }
     } else {
+      // If the user has selected a suspect and provided reasoning
       GameOverController.setReasonGiven(true);
       GameOverController.setSelectedSuspect(true);
-      selectedThief = thiefDropDown.getValue();
     }
 
+    // Start the loading animation
     startLoadingAnimation();
 
-    if (selectedThief.equals("Timothy Cooke - Manager (Left)")) {
+    if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
+      // If the user has selected the correct suspect
       Task<Void> task =
           new Task<Void>() {
             @Override
             protected Void call() throws Exception {
               try {
+                // Check if the reasoning is valid
                 String reasoningValid = isReasoningValid();
                 GameOverController.setText(reasoningValid);
 
+                // Set the validity of the reasoning
                 String[] split = reasoningValid.trim().split(" ");
                 boolean validityBool = split[0].toLowerCase().contains("yes");
                 GameOverController.setReasonValidity(validityBool);
 
+                // Check if the reasoning is valid
                 Platform.runLater(
                     () -> {
                       stopLoadingAnimation();
                       GuessTimeLimitManager.stopTimer();
                       if (validityBool) {
+                        // If the reasoning is valid
                         context.setState(context.getGameOverState());
                         GameOverController.setCorrectSuspect(true);
                         App.setRoot("gameOverWin");
                       } else {
+                        // If the reasoning is invalid
                         context.setState(context.getGameOverState());
                         GameOverController.setCorrectSuspect(true);
                         App.setRoot("gameOverLoss");
@@ -286,14 +340,17 @@ public class MakingGuessController {
 
       new Thread(task).start();
     } else {
+      // If the user has selected the wrong suspect
       Task<Void> task =
           new Task<Void>() {
             @Override
             protected Void call() throws Exception {
               try {
+                // Get the reasoning for the wrong suspect
                 String wrongSuspectReason = getReasonForWrongSuspect();
                 GameOverController.setText(wrongSuspectReason);
 
+                // Check if the reasoning is valid
                 Platform.runLater(
                     () -> {
                       stopLoadingAnimation();
@@ -316,42 +373,32 @@ public class MakingGuessController {
     }
   }
 
+  /** Checks if the reasoning provided by the user is valid using AI. */
   private String isReasoningValid() throws ApiProxyException {
     try {
+      // Read the prompt from the file
       String evidencePrompt =
           new String(Files.readAllBytes(Paths.get("src/main/resources/prompts/Evidence.txt")));
 
+      // Combine the prompt with the user's reasoning
       String fullPrompt =
           evidencePrompt + "\nUser Reasoning:\n" + evidenceTextArea.getText() + "\n";
 
-      ChatCompletionRequest request =
-          new ChatCompletionRequest(ApiProxyConfig.readConfig())
-              .setN(1)
-              .setTemperature(0.2)
-              .setTopP(0.5)
-              .setMaxTokens(150)
-              .addMessage(
-                  new ChatMessage(
-                      "system",
-                      "You are an expert at evaluating reasoning based on clues and evidence."));
-
-      request.addMessage(new ChatMessage("user", fullPrompt));
-
-      ChatCompletionResult result = request.execute();
-      String response = result.getChoices().iterator().next().getChatMessage().getContent().trim();
-
-      return response;
-    } catch (IOException | ApiProxyException e) {
+      return completeChatRequest(fullPrompt);
+    } catch (IOException e) {
       e.printStackTrace();
       return null;
     }
   }
 
+  /** Gets the reasoning for the wrong suspect using AI. */
   private String getReasonForWrongSuspect() throws ApiProxyException {
     try {
+      // Read the prompt from the file
       String wrongSuspectPrompt =
           new String(Files.readAllBytes(Paths.get("src/main/resources/prompts/WrongSuspect.txt")));
 
+      // Combine the prompt with the user's reasoning and their guess
       String fullPrompt =
           wrongSuspectPrompt
               + "\nUser Guess:\n"
@@ -361,6 +408,16 @@ public class MakingGuessController {
               + evidenceTextArea.getText()
               + "\n";
 
+      return completeChatRequest(fullPrompt);
+    } catch (IOException e) {
+      e.printStackTrace();
+      return null;
+    }
+  }
+
+  private String completeChatRequest(String prompt) {
+    try {
+      // Create a new chat completion request
       ChatCompletionRequest request =
           new ChatCompletionRequest(ApiProxyConfig.readConfig())
               .setN(1)
@@ -372,17 +429,20 @@ public class MakingGuessController {
                       "system",
                       "You are an expert at evaluating reasoning based on clues and evidence."));
 
-      request.addMessage(new ChatMessage("user", fullPrompt));
+      request.addMessage(new ChatMessage("user", prompt));
 
+      // Execute the request and get the response
       ChatCompletionResult result = request.execute();
       String response = result.getChoices().iterator().next().getChatMessage().getContent().trim();
+
       return response;
-    } catch (IOException | ApiProxyException e) {
+    } catch (ApiProxyException e) {
       e.printStackTrace();
       return null;
     }
   }
 
+  /** Loads the loading messages from the file into the list. */
   private void loadMessagesFromFile() throws IOException {
     InputStream inputStream = getClass().getResourceAsStream("/prompts/LoadingTexts.txt");
 
@@ -390,6 +450,7 @@ public class MakingGuessController {
       throw new FileNotFoundException("File not found: prompts/LoadingTexts.txt");
     }
 
+    // Read the file line by line and add each line to the list
     BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream));
     String line;
     while ((line = reader.readLine()) != null) {
@@ -398,13 +459,16 @@ public class MakingGuessController {
     reader.close();
   }
 
+  /** Starts the loading animation. */
   public void startLoadingAnimation() {
+    // Toggle fxml item visibility
     btnCloseChat.setVisible(false);
     chatLog.setVisible(false);
     loadingWheel.setVisible(true);
     loadingText.setVisible(true);
     loadingBackground.setVisible(true);
 
+    // Start the text cycle timeline
     textCycleTimeline =
         new Timeline(
             new KeyFrame(
@@ -420,6 +484,7 @@ public class MakingGuessController {
     textCycleTimeline.play();
   }
 
+  // Stops the loading animation.
   private void stopLoadingAnimation() {
     if (textCycleTimeline != null) {
       textCycleTimeline.stop();
@@ -429,6 +494,7 @@ public class MakingGuessController {
     loadingBackground.setVisible(false);
   }
 
+  /** Handles the exit button click event. */
   @FXML
   private void onExit(ActionEvent event) {
     Platform.exit();

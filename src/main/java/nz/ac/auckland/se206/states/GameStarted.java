@@ -70,15 +70,27 @@ public class GameStarted implements GameState {
    */
   @Override
   public void handleGuessClick() throws IOException {
+    // Stop the timer and transition to the guessing state if the player has interacted with a
+    // person and an object
     TimeManager.stopTimer();
     App.setRoot("makingGuess");
+
+    // Transition to the guessing state if the player has interacted with a person and an object
     context.setState(context.getGuessingState());
   }
 
+  /**
+   * Handles the event when a person is clicked. Opens the chat view with the corresponding
+   * profession.
+   *
+   * @param event the mouse event triggered by clicking a person
+   */
   @Override
   public void interactWithPerson(MouseEvent event) throws ApiProxyException, IOException {
+    // Get the ID of the clicked button
     String buttonId = ((Button) event.getSource()).getId();
 
+    // Open the chat view with the corresponding profession
     switch (buttonId) {
       case "btnManager":
         interactedManager = true;
@@ -95,6 +107,7 @@ public class GameStarted implements GameState {
     }
   }
 
+  /** Resets the interactions with the characters and objects so it can be played again. */
   @Override
   public void resetInteractions() {
     interactedManager = false;
@@ -103,6 +116,11 @@ public class GameStarted implements GameState {
     interactedObject = false;
   }
 
+  /**
+   * Checks if the player has interacted with a person and an object.
+   *
+   * @return a string representation of the interactions with the characters and objects
+   */
   @Override
   public String checkGuessRequirements() {
     return (interactedManager.toString()

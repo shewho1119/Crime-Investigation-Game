@@ -45,7 +45,7 @@ public class MapController {
   @FXML private ImageView serverglow;
   @FXML private ImageView securityglow;
   @FXML private ImageView rivalpop;
-  @FXML private ImageView crimescene_pop;
+  @FXML private ImageView crimeScenePop;
   @FXML private ImageView managerpop;
   @FXML private ImageView cleanerpop;
 
@@ -70,7 +70,7 @@ public class MapController {
 
   private void hideAllPops() {
     cleanerpop.setVisible(false);
-    crimescene_pop.setVisible(false);
+    crimeScenePop.setVisible(false);
     managerpop.setVisible(false);
     rivalpop.setVisible(false);
   }
@@ -144,8 +144,8 @@ public class MapController {
       playPopOutAnimation(managerpop, btnManager);
     } else if (event.getSource() == btnCrimeScene) {
       serverglow.setVisible(true); // Show serverglow when hovering over Crime Scene button
-      crimescene_pop.setVisible(true); // Show crimescene_pop when hovering over Crime Scene button
-      playPopOutAnimation(crimescene_pop, btnCrimeScene);
+      crimeScenePop.setVisible(true); // Show crimescene_pop when hovering over Crime Scene button
+      playPopOutAnimation(crimeScenePop, btnCrimeScene);
     }
   }
 
@@ -157,12 +157,12 @@ public class MapController {
   }
 
   @FXML
-  private void onCrimeScene(ActionEvent event) throws ApiProxyException, IOException {
+  private void onCrimeSceneClicked(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("room");
   }
 
   @FXML
-  private void onPerson(MouseEvent event) throws ApiProxyException, IOException {
+  private void onPersonClicked(MouseEvent event) throws ApiProxyException, IOException {
     context.interactWithPerson(event);
   }
 }

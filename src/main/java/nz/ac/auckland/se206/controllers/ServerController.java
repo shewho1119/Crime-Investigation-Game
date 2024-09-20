@@ -42,7 +42,7 @@ public class ServerController {
   @FXML private Label timerLabel5;
   @FXML private ImageView cord2;
   @FXML private ImageView leoServerRoom;
-  @FXML private ImageView IdCard;
+  @FXML private ImageView idCard;
   @FXML private ImageView idNumber;
   @FXML private TableView<User> tableView;
   @FXML private TableColumn<User, String> nameColumn;
@@ -120,14 +120,14 @@ public class ServerController {
     crimeSceneButtonImage.setEffect(colorAdjust);
     addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
-    IdCard.setVisible(false); // Hide ID card initially
+    idCard.setVisible(false); // Hide ID card initially
     idNumber.setVisible(false); // Hide idNumber initially
 
     if (cordDropped) {
       cord2.setVisible(false); // Hide the cord if it has been dropped
       if (idCardShown) {
-        IdCard.setVisible(true); // Show the ID card if it was previously shown
-        IdCard.toFront(); // Bring ID card to the front
+        idCard.setVisible(true); // Show the ID card if it was previously shown
+        idCard.toFront(); // Bring ID card to the front
       }
     }
 
@@ -198,8 +198,8 @@ public class ServerController {
       cord2.setVisible(false); // Hide the cord for the rest of the game
       cordDropped = true; // Mark the cord as dropped
       idCardShown = true; // Ensure the ID card is shown after the cord drops
-      IdCard.setVisible(true); // Show the ID card
-      IdCard.toFront(); // Bring ID card to the front
+      idCard.setVisible(true); // Show the ID card
+      idCard.toFront(); // Bring ID card to the front
       return;
     }
 
@@ -209,8 +209,8 @@ public class ServerController {
         || currentY < boxTopY
         || currentY > boxBottomY) {
       // Show the ID card when the cord exits the box
-      IdCard.setVisible(true);
-      IdCard.toFront(); // Bring ID card to the front
+      idCard.setVisible(true);
+      idCard.toFront(); // Bring ID card to the front
       idCardShown = true; // Mark that the ID card should remain visible
 
       if (dropAnimation != null) {
@@ -248,7 +248,7 @@ public class ServerController {
   private void accessTable(MouseEvent event) {
     tableView.setVisible(true);
     btnExitTable.setVisible(true);
-    IdCard.setVisible(false);
+    idCard.setVisible(false);
     idNumber.setVisible(false);
   }
 
@@ -264,14 +264,14 @@ public class ServerController {
         idNumber.setVisible(true);
         idNumber.toFront();
       } else {
-        IdCard.setVisible(true);
-        IdCard.toFront();
+        idCard.setVisible(true);
+        idCard.toFront();
       }
     } else {
 
       // Hide both idNumber and IdCard if the cord has not been moved
       idNumber.setVisible(false);
-      IdCard.setVisible(false);
+      idCard.setVisible(false);
     }
   }
 
@@ -296,18 +296,18 @@ public class ServerController {
   }
 
   @FXML
-  private void reveal(MouseEvent event) {
-    IdCard.setVisible(false);
+  private void showIdCard(MouseEvent event) {
+    idCard.setVisible(false);
     idNumber.setVisible(true);
     idNumber.toFront();
     idNumberVisible = true;
   }
 
   @FXML
-  private void backwards(MouseEvent event) {
+  private void hideIdCard(MouseEvent event) {
     idNumber.setVisible(false);
-    IdCard.setVisible(true);
-    IdCard.toFront();
+    idCard.setVisible(true);
+    idCard.toFront();
     idNumberVisible = false;
   }
 

@@ -42,6 +42,16 @@ public class TimeManager {
     }
   }
 
+  /**
+   * Sets the arcs to be updated with the time remaining. The arcs will change colour when the time
+   * remaining is less than the warning time.
+   *
+   * @param arc1 the first arc
+   * @param arc2 the second arc
+   * @param arc3 the third arc
+   * @param arc4 the fourth arc
+   * @param arc5 the fifth arc
+   */
   public static void setArcs(Arc arc1, Arc arc2, Arc arc3, Arc arc4, Arc arc5) {
     localArc1 = arc1;
     localArc2 = arc2;
@@ -62,17 +72,24 @@ public class TimeManager {
     }
   }
 
+  /**
+   * Updates the arcs with the time remaining on the timer. The arcs will change colour when the
+   * time
+   */
   private static void updateArcs() {
+    // Calculate the angle of the arc based on the time remaining
     int timeRemaining = timer.getTimeRemaining();
     double totalTime = timer.getTotalTime();
     double angle = (timeRemaining / totalTime) * 360;
 
+    // Change the colour of the arcs when the time remaining is less than the warning time
     Color color = START_COLOUR;
     if (timeRemaining <= WARNING_TIME) {
       double fraction = timeRemaining / WARNING_TIME;
       color = interpolateColor(END_COLOUR, START_COLOUR, fraction);
     }
 
+    // Update the arcs with the new colour and angle
     Arc[] arcs = {localArc1, localArc2, localArc3, localArc4, localArc5};
     for (Arc arc : arcs) {
       arc.setStroke(color);
@@ -80,6 +97,14 @@ public class TimeManager {
     }
   }
 
+  /**
+   * Interpolates the colour between two colours.
+   *
+   * @param start the start colour
+   * @param end the end colour
+   * @param fraction the fraction of the colour
+   * @return the interpolated colour
+   */
   private static Color interpolateColor(Color start, Color end, double fraction) {
     double r = start.getRed() + (end.getRed() - start.getRed()) * fraction;
     double g = start.getGreen() + (end.getGreen() - start.getGreen()) * fraction;

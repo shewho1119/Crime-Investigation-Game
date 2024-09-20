@@ -62,17 +62,17 @@ public class ChatController {
   @FXML private Label timerLabel3;
   @FXML private ImageView cleanerImage;
   @FXML private ImageView managerImage;
-  @FXML private ImageView manager_initial;
+  @FXML private ImageView managerInitial;
   @FXML private ImageView manager1;
   @FXML private ImageView manager2;
   @FXML private ImageView manager3;
   @FXML private ImageView manager4;
-  @FXML private ImageView rival_initial;
+  @FXML private ImageView rivalInitial;
   @FXML private ImageView rival1;
   @FXML private ImageView rival2;
   @FXML private ImageView rival3;
   @FXML private ImageView rival4;
-  @FXML private ImageView cleaner_initial;
+  @FXML private ImageView cleanerInitial;
   @FXML private ImageView cleaner1;
   @FXML private ImageView cleaner2;
   @FXML private ImageView cleaner3;
@@ -255,7 +255,7 @@ public class ChatController {
 
     // Play both transitions simultaneously
     fadeOut.play();
-    cleaner_initial.setVisible(false);
+    cleanerInitial.setVisible(false);
     fadeIn.play();
   }
 
@@ -271,34 +271,41 @@ public class ChatController {
       case 3:
         return cleaner4;
       default:
-        return cleaner_initial;
+        return cleanerInitial;
     }
   }
 
   // Method to cycle through the manager images
   private void updateManagerImage() {
+    // Get the current and next manager images based on the index
     ImageView currentImage = getManagerCurrentImage();
     managerImageIndex = (managerImageIndex + 1) % 4;
     ImageView nextImage = getManagerCurrentImage();
 
+    // Make sure the next image starts invisible
     nextImage.setVisible(true);
     nextImage.setOpacity(0);
 
+    // Create a fade-out transition for the current image
     FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
     fadeOut.setFromValue(1.0);
     fadeOut.setToValue(0.0);
 
+    // Create a fade-in transition for the next image
     FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
     fadeIn.setFromValue(0.0);
     fadeIn.setToValue(1.0);
 
+    // When the fade-out finishes, hide the current image to prevent glitching
     fadeOut.setOnFinished(event -> currentImage.setVisible(false));
 
+    // Play both transitions simultaneously
     fadeOut.play();
-    manager_initial.setVisible(false);
+    managerInitial.setVisible(false);
     fadeIn.play();
   }
 
+  // Helper method to get the current manager ImageView based on the index
   private ImageView getManagerCurrentImage() {
     switch (managerImageIndex) {
       case 0:
@@ -310,34 +317,41 @@ public class ChatController {
       case 3:
         return manager4;
       default:
-        return manager_initial;
+        return managerInitial;
     }
   }
 
   // Method to cycle through the rival images
   private void updateRivalImage() {
+    // Get the current and next rival images based on the index
     ImageView currentImage = getRivalCurrentImage();
     rivalImageIndex = (rivalImageIndex + 1) % 4;
     ImageView nextImage = getRivalCurrentImage();
 
+    // Make sure the next image starts invisible
     nextImage.setVisible(true);
     nextImage.setOpacity(0);
 
+    // Create a fade-out transition for the current image
     FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
     fadeOut.setFromValue(1.0);
     fadeOut.setToValue(0.0);
 
+    // Create a fade-in transition for the next image
     FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
     fadeIn.setFromValue(0.0);
     fadeIn.setToValue(1.0);
 
+    // When the fade-out finishes, hide the current image to prevent glitching
     fadeOut.setOnFinished(event -> currentImage.setVisible(false));
 
+    // Play both transitions simultaneously
     fadeOut.play();
-    rival_initial.setVisible(false);
+    rivalInitial.setVisible(false);
     fadeIn.play();
   }
 
+  // Helper method to get the current rival ImageView based on the index
   private ImageView getRivalCurrentImage() {
     switch (rivalImageIndex) {
       case 0:
@@ -349,7 +363,7 @@ public class ChatController {
       case 3:
         return rival4;
       default:
-        return rival_initial;
+        return rivalInitial;
     }
   }
 
@@ -413,83 +427,93 @@ public class ChatController {
    * @param profession the profession to set
    */
   public void setProfession(String profession) {
+    // Set the profession and initialize the chat completion request
     this.profession = profession;
     boolean firstInteraction = true;
 
     switch (profession) {
       case "Cleaner":
+        // Show the cleaner image and initial message
         cleanerImage.setVisible(true);
-        cleaner_initial.setVisible(true);
-        playPopOutAnimation(cleaner_initial);
+        cleanerInitial.setVisible(true);
+        playPopOutAnimation(cleanerInitial);
         cleaner1.setVisible(false);
         cleaner2.setVisible(false);
         cleaner3.setVisible(false);
         cleaner4.setVisible(false);
         managerImage.setVisible(false);
-        manager_initial.setVisible(false);
+        managerInitial.setVisible(false);
         manager1.setVisible(false);
         manager2.setVisible(false);
         manager3.setVisible(false);
         manager4.setVisible(false);
         rivalImage.setVisible(false);
-        rival_initial.setVisible(false);
+        rivalInitial.setVisible(false);
         rival1.setVisible(false);
         rival2.setVisible(false);
         rival3.setVisible(false);
         rival4.setVisible(false);
         appendChatHistory(cleanerChatHistory);
+
+        // Check if the cleaner has been visited before
         if (!cleanerChatHistory.equals(cleanerStartMessage)) {
           firstInteraction = false;
           hasVisitedCleaner = true;
         }
         break;
       case "Manager":
+        // Show the manager image and initial message
         cleanerImage.setVisible(false);
-        cleaner_initial.setVisible(false);
+        cleanerInitial.setVisible(false);
         cleaner1.setVisible(false);
         cleaner2.setVisible(false);
         cleaner3.setVisible(false);
         cleaner4.setVisible(false);
         managerImage.setVisible(true);
-        manager_initial.setVisible(true);
-        playPopOutAnimation(manager_initial);
+        managerInitial.setVisible(true);
+        playPopOutAnimation(managerInitial);
         manager1.setVisible(false);
         manager2.setVisible(false);
         manager3.setVisible(false);
         manager4.setVisible(false);
         rivalImage.setVisible(false);
-        rival_initial.setVisible(false);
+        rivalInitial.setVisible(false);
         rival1.setVisible(false);
         rival2.setVisible(false);
         rival3.setVisible(false);
         rival4.setVisible(false);
         appendChatHistory(managerChatHistory);
+
+        // Check if the manager has been visited before
         if (!managerChatHistory.equals(managerStartMessage)) {
           firstInteraction = false;
           hasVisitedManager = true;
         }
         break;
       case "Rival":
+        // Show the rival image and initial message
         cleanerImage.setVisible(false);
-        cleaner_initial.setVisible(false);
+        cleanerInitial.setVisible(false);
         cleaner1.setVisible(false);
         cleaner2.setVisible(false);
         cleaner3.setVisible(false);
         cleaner4.setVisible(false);
         managerImage.setVisible(false);
-        manager_initial.setVisible(false);
+        managerInitial.setVisible(false);
         manager1.setVisible(false);
         manager2.setVisible(false);
         manager3.setVisible(false);
         manager4.setVisible(false);
         rivalImage.setVisible(true);
-        rival_initial.setVisible(true);
-        playPopOutAnimation(rival_initial);
+        rivalInitial.setVisible(true);
+        playPopOutAnimation(rivalInitial);
         rival1.setVisible(false);
         rival2.setVisible(false);
         rival3.setVisible(false);
         rival4.setVisible(false);
         appendChatHistory(rivalChatHistory);
+
+        // Check if the rival has been visited before
         if (!rivalChatHistory.equals(rivalStartMessage)) {
           firstInteraction = false;
           hasVisitedRival = true;
@@ -497,29 +521,30 @@ public class ChatController {
         break;
     }
 
+    // Show the start or continue button based on the visit status
     switch (profession) {
+      // Show the start button if the player is visiting the suspect for the first time
       case "Cleaner":
         if (!hasVisitedCleaner) {
           showStartButton();
-          // hasVisitedCleaner = true;
         } else {
           showContinueButton();
         }
         break;
 
+      // Show the start button if the player is visiting the suspect for the first time
       case "Manager":
         if (!hasVisitedManager) {
           showStartButton();
-          // hasVisitedManager = true;
         } else {
           showContinueButton();
         }
         break;
 
+      // Show the start button if the player is visiting the suspect for the first time
       case "Rival":
         if (!hasVisitedRival) {
           showStartButton();
-          // hasVisitedRival = true;
         } else {
           showContinueButton();
         }
@@ -527,6 +552,7 @@ public class ChatController {
     }
 
     try {
+      // Initialize the ChatCompletionRequest with the API configuration
       ApiProxyConfig config = ApiProxyConfig.readConfig();
       chatCompletionRequest =
           new ChatCompletionRequest(config)
@@ -535,6 +561,7 @@ public class ChatController {
               .setTopP(0.5)
               .setMaxTokens(100);
 
+      // Start the conversation with the system prompt
       if (firstInteraction) {
         Task<Void> task =
             new Task<Void>() {
@@ -549,6 +576,7 @@ public class ChatController {
               }
             };
 
+        // Disable the send button while the GPT model is thinking
         btnSend.setDisable(true);
         startThinking(txtaChat);
         new Thread(task).start();
@@ -711,9 +739,13 @@ public class ChatController {
    * @param msg the chat message to append
    */
   private void appendChatMessage(ChatMessage msg) {
+    // Stops the dot animation
     Platform.runLater(() -> stopThinking(txtaChat, msg.getContent()));
+
+    // Appends the message with a typing animation
     String content = msg.getContent();
 
+    // Append the message to the chat history
     switch (profession) {
       case "Cleaner":
         cleanerChatHistory += content + "\n\n";
@@ -726,6 +758,7 @@ public class ChatController {
         break;
     }
 
+    // Typing animation
     Timeline timeline = new Timeline();
 
     for (int i = 0; i < content.length(); i++) {
@@ -765,10 +798,12 @@ public class ChatController {
   private ChatMessage runGpt(ChatMessage msg) throws ApiProxyException {
     chatCompletionRequest.addMessage(msg);
     try {
+      // Send the message to the GPT model and retrieve the response
       ChatCompletionResult chatCompletionResult = chatCompletionRequest.execute();
       Choice result = chatCompletionResult.getChoices().iterator().next();
       chatCompletionRequest.addMessage(result.getChatMessage());
 
+      // Disable the send button while the GPT model is thinking and append the chat message
       btnSend.setDisable(true);
       Platform.runLater(() -> appendChatMessage(result.getChatMessage()));
 
@@ -785,6 +820,7 @@ public class ChatController {
    * @param textArea the TextArea where the thinking animation will be displayed
    */
   private void startThinking(TextArea textArea) {
+    // Starts the thinking dot animation
     thinkingTimeline =
         new Timeline(
             new KeyFrame(Duration.ZERO, event -> textArea.appendText(".")),
@@ -809,11 +845,13 @@ public class ChatController {
    * @param finalMessage the final message to be displayed (optional)
    */
   private void stopThinking(TextArea textArea, String finalMessage) {
+    // Stops the thinking animation timeline if it exists
     if (thinkingTimeline != null) {
       thinkingTimeline.stop();
       thinkingTimeline = null;
     }
 
+    // Stops the animation and removes the thinking dots from the chat text area
     if (isThinking) {
       String currentText = textArea.getText();
       int dotCount = 3;
@@ -829,6 +867,12 @@ public class ChatController {
     }
   }
 
+  /**
+   * Gets the chat history for a given profession.
+   *
+   * @param profession the profession to get the chat history for
+   * @return the chat history for the given profession
+   */
   public String getChatHistory(String profession) {
     switch (profession) {
       case "Cleaner":

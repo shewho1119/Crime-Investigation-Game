@@ -46,7 +46,7 @@
             <Image url="@../images/managerpop.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="crimescene_pop" fitHeight="244.0" fitWidth="252.0" layoutX="83.0" layoutY="270.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="crimeScenePop" fitHeight="244.0" fitWidth="252.0" layoutX="83.0" layoutY="270.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/crimescenepop.png" />
          </image>
@@ -56,10 +56,10 @@
             <Image url="@../images/rivalpop.png" />
          </image>
       </ImageView>
-      <Button fx:id="btnCleaner" layoutX="246.0" layoutY="428.0" mnemonicParsing="false" onMouseClicked="#onPerson" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="88.0" prefWidth="129.0" text="Button" />
-      <Button fx:id="btnRival" layoutX="596.0" layoutY="139.0" mnemonicParsing="false" onMouseClicked="#onPerson" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="121.0" prefWidth="61.0" text="Button" />
-      <Button fx:id="btnManager" layoutX="366.0" layoutY="235.0" mnemonicParsing="false" onMouseClicked="#onPerson" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="43.0" prefWidth="129.0" text="Button" />
-      <Button fx:id="btnCrimeScene" layoutX="175.0" layoutY="192.0" mnemonicParsing="false" onAction="#onCrimeScene" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="43.0" prefWidth="116.0" text="Button" />
+      <Button fx:id="btnCleaner" layoutX="246.0" layoutY="428.0" mnemonicParsing="false" onMouseClicked="#onPersonClicked" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="88.0" prefWidth="129.0" text="Button" />
+      <Button fx:id="btnRival" layoutX="596.0" layoutY="139.0" mnemonicParsing="false" onMouseClicked="#onPersonClicked" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="121.0" prefWidth="61.0" text="Button" />
+      <Button fx:id="btnManager" layoutX="366.0" layoutY="235.0" mnemonicParsing="false" onMouseClicked="#onPersonClicked" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="43.0" prefWidth="129.0" text="Button" />
+      <Button fx:id="btnCrimeScene" layoutX="175.0" layoutY="192.0" mnemonicParsing="false" onAction="#onCrimeSceneClicked" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="43.0" prefWidth="116.0" text="Button" />
       <Group layoutX="744.0" layoutY="44.0">
          <children>
             <Arc length="360.0" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="TRANSPARENT" strokeLineJoin="ROUND" strokeWidth="2.0" />

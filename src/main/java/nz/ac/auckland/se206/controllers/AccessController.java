@@ -260,7 +260,6 @@ public class AccessController {
     for (int i = 0; i < count; i++) {
       String randomName = names.get(random.nextInt(names.size()));
 
-      // String randomDepartment = departments.get(random.nextInt(departments.size()));
       // Check if the person already has a department assigned
       String randomDepartment =
           nameDepartmentMap.computeIfAbsent(
@@ -413,12 +412,15 @@ public class AccessController {
    * @param imageView The image view to apply the hover effect.
    */
   private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    // Create a scale transition for the hover effect
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
     ColorAdjust colorAdjust = new ColorAdjust();
 
+    // Set the scale transition properties
     scaleTransition.setFromX(1.0);
     scaleTransition.setFromY(1.0);
 
+    // Add event listeners for mouse enter and exit
     anchorPane.setOnMouseEntered(
         event -> {
           scaleTransition.setToX(1.05);
@@ -442,6 +444,11 @@ public class AccessController {
         });
   }
 
+  /**
+   * Handles the action of navigating back to the room.
+   *
+   * @param event the mouse event triggered by the crime scene button
+   */
   @FXML
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
     App.setRoot("room"); // Switches to room.fxml

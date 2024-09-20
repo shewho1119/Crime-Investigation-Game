@@ -83,26 +83,32 @@ public class ComputerController {
   private final String secUser = "Security";
   private final String secPass = "@bbleSec";
 
+  /** Initializes the computer clue scene. */
   @FXML
   public void initialize() {
+    // Set up the timer
     TimeManager.setLabel(timerLabel4);
     TimeManager.setArcs(arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45);
 
+    // Set up the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
     addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
+    // Set up the security log table view
     dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate()));
     timeColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getTime()));
     fileColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getFileName()));
     statusColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getStatus()));
 
+    // Set the column widths
     dateColumn.setPrefWidth(110);
     timeColumn.setPrefWidth(80);
     fileColumn.setPrefWidth(160);
     statusColumn.setPrefWidth(105);
 
+    // Set the cell factories
     dateColumn.setCellFactory(
         column -> {
           TableCell<VideoLog, String> cell =
@@ -185,6 +191,7 @@ public class ComputerController {
           return cell;
         });
 
+    // Allow enter to be used for logging in
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {
@@ -200,6 +207,11 @@ public class ComputerController {
     txtFieldPass.setOnKeyPressed(enterKeyHandler);
   }
 
+  /**
+   * Opens the map scene.
+   *
+   * @param event The action event.
+   */
   @FXML
   private void onOpenMap(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
@@ -215,11 +227,13 @@ public class ComputerController {
     System.out.println("Key " + event.getCode() + " released");
   }
 
+  /** Changes the cursor to a hand when the mouse enters the button it is applied to. */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
   }
 
+  /** Changes the cursor to a default when the mouse exits the button it is applied to. */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -232,12 +246,15 @@ public class ComputerController {
    * @param imageView The image view to apply the hover effect.
    */
   private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
+    // Set up the hover effect
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
     ColorAdjust colorAdjust = new ColorAdjust();
 
+    // Set the initial scale
     scaleTransition.setFromX(1.0);
     scaleTransition.setFromY(1.0);
 
+    // Set the scale on mouse enter and exit
     anchorPane.setOnMouseEntered(
         event -> {
           scaleTransition.setToX(1.05);
@@ -245,10 +262,13 @@ public class ComputerController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(0);
           imageView.setEffect(colorAdjust);
+
+          // Change the cursor to a hand
           Node node = (Node) event.getSource();
           node.setCursor(Cursor.HAND);
         });
 
+    // Set the scale on mouse enter and exit
     anchorPane.setOnMouseExited(
         event -> {
           scaleTransition.setToX(1.0);
@@ -256,19 +276,28 @@ public class ComputerController {
           scaleTransition.playFromStart();
           colorAdjust.setSaturation(-1);
           imageView.setEffect(colorAdjust);
+
+          // Change the cursor to the default
           Node node = (Node) event.getSource();
           node.setCursor(Cursor.DEFAULT);
         });
   }
 
+  /**
+   * Opens the notepad to show the login information.
+   *
+   * @param event The action event.
+   */
   @FXML
   private void onNotePadClick(ActionEvent event) throws IOException {
     if (txtMngUser.isVisible()) {
+      // If the user clicks when the manager login is visible, switch to the security login
       txtMngUser.setVisible(false);
       txtMngPass.setVisible(false);
       txtSecUser.setVisible(true);
       txtSecPass.setVisible(true);
     } else if (txtSecUser.isVisible()) {
+      // If the user clicks when the security login is visible, switch to the closed book
       openBook.setVisible(false);
       closedBook.setVisible(true);
       txtSecUser.setVisible(false);
@@ -276,6 +305,7 @@ public class ComputerController {
       txtMngUser.setVisible(false);
       txtMngPass.setVisible(false);
     } else {
+      // If the user clicks when the closed book is visible, switch to the manager login
       openBook.setVisible(true);
       closedBook.setVisible(false);
       txtMngUser.setVisible(true);
@@ -283,14 +313,20 @@ public class ComputerController {
     }
   }
 
+  /**
+   * Logs in the user.
+   *
+   * @param event The action event.
+   */
   @FXML
   private void onLogIn(ActionEvent event) throws IOException {
+    // If the login attempt timeline is running, stop it
     if (loginAttemptTimeline != null) {
       loginAttemptTimeline.stop();
     }
     wrongUserOrPassLabel.setVisible(false);
     if (txtFieldUser.getText().equals(secUser) && txtFieldPass.getText().equals(secPass)) {
-      System.out.println("Logged in: Security");
+      // Security login
       txtFieldUser.clear();
       txtFieldPass.clear();
       txtFieldUser.setVisible(false);
@@ -300,26 +336,32 @@ public class ComputerController {
       btnLogOut.setVisible(true);
       txtSecurity.setVisible(true);
 
+      // Set up the security log table view
       ObservableList<VideoLog> logData = FXCollections.observableArrayList();
       String date = "29-06-2007";
       LocalTime time = LocalTime.of(0, 0);
       DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
 
+      // Add the video logs
       for (int i = 0; i < 24; i++) {
+        // The 20th video is corrupted
         String status = (i == 19) ? "Corrupted" : "Safe";
         String fileName = "video" + (i + 1) + ".mp4";
         logData.add(new VideoLog(date, time.format(formatter), fileName, status));
         time = time.plusMinutes(60);
       }
 
+      // Set the items in the table view
       tableView.setItems(logData);
 
+      // Set the row factory
       tableView.setRowFactory(
           tv ->
               new TableRow<VideoLog>() {
                 @Override
                 protected void updateItem(VideoLog item, boolean empty) {
                   super.updateItem(item, empty);
+                  // Set the row style
                   if (item == null || empty) {
                     setStyle("");
                   } else if ("Corrupted".equals(item.getStatus())) {
@@ -331,7 +373,7 @@ public class ComputerController {
               });
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
-      System.out.println("Logged in: Manager");
+      // Manager login
       txtFieldUser.clear();
       txtFieldPass.clear();
       txtFieldUser.setVisible(false);
@@ -342,6 +384,7 @@ public class ComputerController {
       btnEmailTab.setVisible(true);
       btnLogOut1.setVisible(true);
     } else if (txtFieldUser.getText().equals(secUser) || txtFieldUser.getText().equals(mngUser)) {
+      // Incorrect password
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect password");
       txtFieldPass.clear();
@@ -351,6 +394,7 @@ public class ComputerController {
       loginAttemptTimeline.setCycleCount(1);
       loginAttemptTimeline.play();
     } else if (txtFieldPass.getText().equals(secPass) || txtFieldPass.getText().equals(mngPass)) {
+      // Incorrect username
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect username");
       txtFieldUser.clear();
@@ -360,6 +404,7 @@ public class ComputerController {
       loginAttemptTimeline.setCycleCount(1);
       loginAttemptTimeline.play();
     } else {
+      // Incorrect username and password
       wrongUserOrPassLabel.setVisible(true);
       wrongUserOrPassLabel.setText("Incorrect username and password");
       txtFieldUser.clear();
@@ -372,12 +417,15 @@ public class ComputerController {
     }
   }
 
+  /** Represents a video log entry. */
   public static class VideoLog {
+    // Fields
     private final String date;
     private final String time;
     private final String fileName;
     private final String status;
 
+    // Constructor
     public VideoLog(String date, String time, String fileName, String status) {
       this.date = date;
       this.time = time;
@@ -385,6 +433,7 @@ public class ComputerController {
       this.status = status;
     }
 
+    // Getters
     public String getDate() {
       return date;
     }
@@ -402,9 +451,14 @@ public class ComputerController {
     }
   }
 
+  /**
+   * Logs out the user.
+   *
+   * @param event The action event.
+   */
   @FXML
   private void onLogOut(ActionEvent event) throws IOException {
-    System.out.println("Logged out");
+    // Log out the user
     txtFieldUser.setVisible(true);
     txtFieldPass.setVisible(true);
     btnLogIn.setVisible(true);
@@ -420,23 +474,43 @@ public class ComputerController {
     fileErrorGroup.setVisible(false);
   }
 
+  /**
+   * Switches to the calendar tab.
+   *
+   * @param event The action event.
+   */
   @FXML
   private void onCalendarTab(ActionEvent event) throws IOException {
     calendarView.setVisible(true);
     emailView.setVisible(false);
   }
 
+  /**
+   * Switches to the email tab.
+   *
+   * @param event The action event.
+   */
   @FXML
   private void onEmailTab(ActionEvent event) throws IOException {
     emailView.setVisible(true);
     calendarView.setVisible(false);
   }
 
+  /**
+   * Closes the error group popup.
+   *
+   * @param event The action event.
+   */
   @FXML
   private void closeErrorGroup(MouseEvent event) {
     fileErrorGroup.setVisible(false);
   }
 
+  /**
+   * Returns to the room scene.
+   *
+   * @param event The mouse event.
+   */
   @FXML
   private void handleCrimesceneReturn(MouseEvent event) throws IOException {
     App.setRoot("room");
