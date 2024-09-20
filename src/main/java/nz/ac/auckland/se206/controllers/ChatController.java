@@ -259,15 +259,15 @@ public class ChatController {
   private ImageView getCleanerCurrentImage() {
     switch (cleanerImageIndex) {
       case 0:
-        return cleaner1;//show cleaner1 image
+        return cleaner1; // show cleaner1 image
       case 1:
-        return cleaner2;//show cleaner2 image
+        return cleaner2; // show cleaner2 image
       case 2:
-        return cleaner3;//show cleaner3 image
+        return cleaner3; // show cleaner3 image
       case 3:
-        return cleaner4;//show cleaner4 image
+        return cleaner4; // show cleaner4 image
       default:
-        return cleanerInitial;//at the start show cleanerInitial image
+        return cleanerInitial; // at the start show cleanerInitial image
     }
   }
 
@@ -305,15 +305,15 @@ public class ChatController {
   private ImageView getManagerCurrentImage() {
     switch (managerImageIndex) {
       case 0:
-        return manager1;//show manager1 image
+        return manager1; // show manager1 image
       case 1:
-        return manager2;//show manager2 image
+        return manager2; // show manager2 image
       case 2:
-        return manager3;//show manager3 image
+        return manager3; // show manager3 image
       case 3:
-        return manager4;//show manager4 image
+        return manager4; // show manager4 image
       default:
-        return managerInitial;//at the start show managerInitial image
+        return managerInitial; // at the start show managerInitial image
     }
   }
 
@@ -351,15 +351,15 @@ public class ChatController {
   private ImageView getRivalCurrentImage() {
     switch (rivalImageIndex) {
       case 0:
-        return rival1;//show rival1 image
+        return rival1; // show rival1 image
       case 1:
-        return rival2;//show rival2 image
+        return rival2; // show rival2 image
       case 2:
-        return rival3;//show rival3 image
+        return rival3; // show rival3 image
       case 3:
-        return rival4;//show rival4 image
+        return rival4; // show rival4 image
       default:
-        return rivalInitial;//at the start show rivalInitial image
+        return rivalInitial; // at the start show rivalInitial image
     }
   }
 
@@ -659,28 +659,28 @@ public class ChatController {
   private void addMapButtonHoverEffect(ImageView imageView) {
     ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), imageView);
 
-    scaleTransition.setFromX(1.0);//start 1.0 in x direction
-    scaleTransition.setFromY(1.0);//start 1.0 in y direction
+    scaleTransition.setFromX(1.0); // start 1.0 in x direction
+    scaleTransition.setFromY(1.0); // start 1.0 in y direction
 
     // Increase the scale of the image view when hovered
     imageView.setOnMouseEntered(
         event -> {
-          scaleTransition.setToX(1.05);//increased it by 1.05 times in x direction
-          scaleTransition.setToY(1.05);//increased it by 1.05 times in y direction
+          scaleTransition.setToX(1.05); // increased it by 1.05 times in x direction
+          scaleTransition.setToY(1.05); // increased it by 1.05 times in y direction
           scaleTransition.playFromStart();
-          Node node = (Node) event.getSource();//get the source of the event
-          node.setCursor(Cursor.HAND);//set the cursor to hand
+          Node node = (Node) event.getSource(); // get the source of the event
+          node.setCursor(Cursor.HAND); // set the cursor to hand
         });
 
     // Reset the scale of the image view when exited
     imageView.setOnMouseExited(
         event -> {
-          //reset the scale of the image view
+          // reset the scale of the image view
           scaleTransition.setToX(1.0);
           scaleTransition.setToY(1.0);
           scaleTransition.playFromStart();
-          Node node = (Node) event.getSource();//get the source of the event
-          node.setCursor(Cursor.DEFAULT);//set the cursor to default
+          Node node = (Node) event.getSource(); // get the source of the event
+          node.setCursor(Cursor.DEFAULT); // set the cursor to default
         });
   }
 
@@ -859,11 +859,11 @@ public class ChatController {
   public String getChatHistory(String profession) {
     switch (profession) {
       case "Cleaner":
-        return cleanerChatHistory;//return the chat history of cleaner
+        return cleanerChatHistory; // return the chat history of cleaner
       case "Manager":
-        return managerChatHistory;//return the chat history of manager
+        return managerChatHistory; // return the chat history of manager
       case "Rival":
-        return rivalChatHistory;//return the chat history of rival
+        return rivalChatHistory; // return the chat history of rival
       default:
         return "";
     }
