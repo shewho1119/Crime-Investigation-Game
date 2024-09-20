@@ -45,10 +45,17 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class MakingGuessController {
 
+  // Static fields
   private static ChatController chatController = new ChatController();
   private static GameStateContext context = new GameStateContext();
   private static MakingGuessController instance;
 
+  // Static methods
+  public static MakingGuessController getInstance() {
+    return instance;
+  }
+
+  // Instance fields
   @FXML private Arc guessArcTimer1;
   @FXML private Arc guessArcTimer2;
   @FXML private Arc guessArcTimer3;
@@ -69,9 +76,9 @@ public class MakingGuessController {
   private Random random = new Random();
   private Timeline textCycleTimeline;
 
-  public static MakingGuessController getInstance() {
-    return instance;
-  }
+  // Constructors (none)
+
+  // Instance methods
 
   /** Initializes the making guess view and sets the time limit for guessing. */
   @FXML
@@ -109,7 +116,7 @@ public class MakingGuessController {
                 thiefDropDown.valueProperty(),
                 evidenceTextArea.textProperty()));
 
-    // Handle the enter key press event to submit the users guess
+    // Handle the enter key press event to submit the user's guess
     EventHandler<KeyEvent> enterKeyHandler =
         event -> {
           if (event.getCode() == KeyCode.ENTER) {

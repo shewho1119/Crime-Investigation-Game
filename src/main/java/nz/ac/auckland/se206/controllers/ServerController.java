@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
@@ -29,53 +30,6 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ServerController {
-
-  /** User class to hold the name, id, and password. */
-  public static class User {
-    private String name;
-    private String id;
-    private String password;
-
-    /**
-     * Constructs a new User with the specified name, id, and password.
-     *
-     * @param name the user's name
-     * @param id the user's ID
-     * @param password the user's password
-     */
-    public User(String name, String id, String password) {
-      this.name = name;
-      this.id = id;
-      this.password = password;
-    }
-
-    /**
-     * Gets the user's name.
-     *
-     * @return the user's name
-     */
-    public String getName() {
-      return name;
-    }
-
-    /**
-     * Gets the user's ID.
-     *
-     * @return the user's ID
-     */
-    public String getId() {
-      return id;
-    }
-
-    /**
-     * Gets the user's password.
-     *
-     * @return the user's password
-     */
-    public String getPassword() {
-      return password;
-    }
-  }
 
   // Static fields
   private static boolean cordDropped = false; // Static to persist across scenes
@@ -160,27 +114,68 @@ public class ServerController {
   private ObservableList<User> users = FXCollections.observableArrayList();
   private Timeline dropAnimation; // Declare dropAnimation as a class-level field
 
+  // Constructors (none)
+
+  // Inner classes
+
+  /** User class to hold the name, id, and password. */
+  public static class User {
+    private String name;
+    private String id;
+    private String password;
+
+    /**
+     * Constructs a new User with the specified name, id, and password.
+     *
+     * @param name the user's name
+     * @param id the user's ID
+     * @param password the user's password
+     */
+    public User(String name, String id, String password) {
+      this.name = name;
+      this.id = id;
+      this.password = password;
+    }
+
+    /** Gets the user's name. */
+    public String getName() {
+      return name;
+    }
+
+    /** Gets the user's ID. */
+    public String getId() {
+      return id;
+    }
+
+    /** Gets the user's password. */
+    public String getPassword() {
+      return password;
+    }
+  }
+
+  // Instance methods
+
   /**
-   * Initializes the server scene by setting up timers, images, and initial visibility of
-   * components. It also populates the user list for the table view.
+   * Initializes the server scene by setting up timers, images, and initial visibility of components.
+   * It also populates the user list for the table view.
    */
   @FXML
   public void initialize() {
-    // Set the timer label and arcs
+    // Set up the timer label and arcs
     TimeManager.setLabel(timerLabel5);
     TimeManager.setArcs(arcTimer51, arcTimer52, arcTimer53, arcTimer54, arcTimer55);
 
-    // Set the image of the crime scene button
+    // Configure the crime scene button image with a grayscale effect
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
     addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
 
-    // Hide the cord and id card initially
-    idCard.setVisible(false); // Hide ID card initially
-    idNumber.setVisible(false); // Hide idNumber initially
+    // Initially hide the ID card and ID number
+    idCard.setVisible(false);
+    idNumber.setVisible(false);
 
-    // Hide or show the cord and id card initially
+    // Restore the state of the cord and ID card if previously changed
     if (cordDropped) {
       cord2.setVisible(false); // Hide the cord if it has been dropped
       if (idCardShown) {
@@ -188,6 +183,7 @@ public class ServerController {
         idCard.toFront(); // Bring ID card to the front
       }
     }
+  
 
     // Initialize the table columns
     nameColumn.setCellValueFactory(new PropertyValueFactory<>("name"));
