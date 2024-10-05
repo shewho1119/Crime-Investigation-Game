@@ -8,6 +8,8 @@ public class AudioManager {
   private static MediaPlayer backgroundMediaPlayer;
   private static MediaPlayer mediaPlayer;
 
+  private static boolean isPlayingIntro = false;
+
   /**
    * Play audio file
    * 
@@ -27,8 +29,9 @@ public class AudioManager {
    * 
    * @param introAudioFilePath path to intro audio file
    */
-  public static void playIntroAudio(String introAudioFilePath) {
+  public static void playIntroAudio(String introAudioFilePath, Runnable onIntroFinished) {
     // Create a Media object from the intro audio file
+    isPlayingIntro = true;
     Media media = new Media(new File(introAudioFilePath).toURI().toString());
     mediaPlayer = new MediaPlayer(media);
 
@@ -39,7 +42,15 @@ public class AudioManager {
     // Set background volume back to normal after intro audio finishes
     mediaPlayer.setOnEndOfMedia(
         () -> {
-          backgroundMediaPlayer.setVolume(0.25);
+          isPlayingIntro = false;
+          if (backgroundMediaPlayer != null) {
+            backgroundMediaPlayer.setVolume(0.25);
+          }
+          // Execute callback to notify the controller
+          if (onIntroFinished != null) {
+            System.out.println(0);
+            onIntroFinished.run();
+          }
         });
   }
 
@@ -65,6 +76,7 @@ public class AudioManager {
   public static void skipIntroAudio() {
     // Stop the intro audio file
     if (mediaPlayer != null) {
+      isPlayingIntro = false;
       mediaPlayer.stop();
       if (!backgroundMediaPlayer.isMute()) {
         backgroundMediaPlayer.setVolume(0.25);
@@ -92,5 +104,13 @@ public class AudioManager {
     if (mediaPlayer != null) {
       mediaPlayer.setMute(false);
     }
+  }
+
+  public static Boolean isMuted() {
+    return backgroundMediaPlayer.isMute();
+  }
+
+  public static Boolean isPlayingIntro() {
+    return isPlayingIntro;
   }
 }

@@ -41,6 +41,7 @@ public class RoomController {
   @FXML private Button btnExit;
   @FXML private Button btnGuess;
   @FXML private Button btnOpenMap;
+  @FXML private ImageView skipIntroButton;
   @FXML private ImageView computerglow;
   @FXML private ImageView logglow;
   @FXML private ImageView mapsign;
@@ -54,6 +55,7 @@ public class RoomController {
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectDoor;
   @FXML private Rectangle rectServer;
+  @FXML private Rectangle skipIntroBackground;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
@@ -73,7 +75,7 @@ public class RoomController {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
       TimeManager.startTimer(300, context, "roomTimer");
-      AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3");
+      AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3", this::onIntroFinished);
     }
     TimeManager.setLabel(timerLabel2);
     TimeManager.setArcs(arcTimer21, arcTimer22, arcTimer23, arcTimer24, arcTimer25);
@@ -83,6 +85,7 @@ public class RoomController {
 
     btnGuess.setDisable(!readyToGuess);
 
+    
     String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");
     if (splitGuessRequirements.length == 4) {
       int numSuspectInteractionsNeeded = 0;
@@ -93,42 +96,58 @@ public class RoomController {
       }
       if (numSuspectInteractionsNeeded == 0) {
         guessRequirementsTextToDisplay =
-            ("You still need to interact with a clue in the crime scene before you can make a"
-                + " guess.");
+        ("You still need to interact with a clue in the crime scene before you can make a"
+        + " guess.");
       } else if (splitGuessRequirements[3].equals("false")) {
         if (numSuspectInteractionsNeeded == 1) {
           guessRequirementsTextToDisplay =
-              "You need to interact with one more suspect and a clue before you can make a guess.";
+          "You need to interact with one more suspect and a clue before you can make a guess.";
         } else if (numSuspectInteractionsNeeded == 2) {
           guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " more suspects and a clue before you can make a guess.";
+          "You need to interact with "
+          + numSuspectInteractionsNeeded
+          + " more suspects and a clue before you can make a guess.";
         } else {
           guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " suspects and a clue before you can make a guess.";
+          "You need to interact with "
+          + numSuspectInteractionsNeeded
+          + " suspects and a clue before you can make a guess.";
         }
       } else {
         if (numSuspectInteractionsNeeded == 1) {
           guessRequirementsTextToDisplay =
-              "You need to interact with 1 more suspect before you can make a guess.";
+          "You need to interact with 1 more suspect before you can make a guess.";
         } else if (numSuspectInteractionsNeeded == 2) {
           guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " more suspects before you can make a guess.";
+          "You need to interact with "
+          + numSuspectInteractionsNeeded
+          + " more suspects before you can make a guess.";
         } else {
           guessRequirementsTextToDisplay =
-              "You need to interact with "
-                  + numSuspectInteractionsNeeded
-                  + " suspects before you can make a guess.";
+          "You need to interact with "
+          + numSuspectInteractionsNeeded
+          + " suspects before you can make a guess.";
         }
       }
     }
+    
+    if (AudioManager.isMuted()) {
+      mutedIcon.setVisible(true);
+      unmutedIcon.setVisible(false);
+    } else {
+      mutedIcon.setVisible(false);
+      unmutedIcon.setVisible(true);
+    }
+  
+    if (AudioManager.isPlayingIntro()) {
+      skipIntroBackground.setVisible(true);
+      skipIntroButton.setVisible(true);
+    } else {
+      skipIntroBackground.setVisible(false);
+      skipIntroButton.setVisible(false);
+    }
   }
-
+  
   /**
    * Handles the action of navigating back to the map.
    *
@@ -244,6 +263,25 @@ public class RoomController {
       mutedIcon.setVisible(true);
       unmutedIcon.setVisible(false);
     }
+  }
+
+  /**
+   * Handles the skip intro button click event.
+   * 
+   * @param event the mouse event triggered by clicking the skip intro button
+   */
+  @FXML
+  private void onSkipIntro(MouseEvent event) {
+    AudioManager.skipIntroAudio();
+    skipIntroBackground.setVisible(false);
+    skipIntroButton.setVisible(false);
+  }
+
+  private void onIntroFinished() {
+    Platform.runLater(() -> {
+      skipIntroBackground.setVisible(false);
+      skipIntroButton.setVisible(false);
+    });
   }
 
   /**
