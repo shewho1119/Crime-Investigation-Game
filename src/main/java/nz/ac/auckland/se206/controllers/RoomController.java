@@ -44,6 +44,8 @@ public class RoomController {
   @FXML private ImageView computerglow;
   @FXML private ImageView logglow;
   @FXML private ImageView mapsign;
+  @FXML private ImageView mutedIcon;
+  @FXML private ImageView unmutedIcon;
   @FXML private ImageView serverglow;
   @FXML private Label guessRequirementsLabel;
   @FXML private Label introductoryInfo;
@@ -224,6 +226,24 @@ public class RoomController {
   @FXML
   private void handleGuessClick(ActionEvent event) throws IOException {
     context.handleGuessClick();
+  }
+
+  /**
+   * Handles the mute button click event.
+   *
+   * @param event the mouse event triggered by clicking the mute button
+   */
+  @FXML
+  private void onMute(MouseEvent event) {
+    if (mutedIcon.isVisible()) {
+      AudioManager.unmuteAudio();
+      mutedIcon.setVisible(false);
+      unmutedIcon.setVisible(true);
+    } else {
+      AudioManager.muteAudio();
+      mutedIcon.setVisible(true);
+      unmutedIcon.setVisible(false);
+    }
   }
 
   /**

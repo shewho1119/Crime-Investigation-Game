@@ -91,5 +91,20 @@
             </Label>
          </children>
       </Group>
+      <Pane fx:id="btnMute" layoutX="6.0" layoutY="8.0" onMouseClicked="#onMute" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="50.0" prefWidth="67.0">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#5ca494" height="50.0" layoutX="2.0" layoutY="1.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="61.0" />
+            <ImageView fx:id="unmutedIcon" fitHeight="55.0" fitWidth="50.0" layoutX="8.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/Audio.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="mutedIcon" fitHeight="55.0" fitWidth="50.0" layoutX="6.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true" visible="false">
+               <image>
+                  <Image url="@../images/MuteAudio.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
    </children>
 </Pane>

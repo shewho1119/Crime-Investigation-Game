@@ -60,30 +60,37 @@ public class AudioManager {
   }
 
   /**
-   *  Stop audio file
+   * Skip intro audio file
    */
-  public static void stopAudio() {
-    // Stop the audio file
+  public static void skipIntroAudio() {
+    // Stop the intro audio file
     if (mediaPlayer != null) {
       mediaPlayer.stop();
+      if (!backgroundMediaPlayer.isMute()) {
+        backgroundMediaPlayer.setVolume(0.25);
+      }
     }
   }
 
   /**
-   * Pause audio file
+   * Mute audio file
    */
-  public static void pauseAudio() {
+  public static void muteAudio() {
+    if (backgroundMediaPlayer != null) {
+      backgroundMediaPlayer.setMute(true);
+      mediaPlayer.setMute(true);
+    }
+  }
+
+  /**
+   * Unmute audio file
+   */
+  public static void unmuteAudio() {
+    if (backgroundMediaPlayer != null) {
+      backgroundMediaPlayer.setMute(false);
+    }
     if (mediaPlayer != null) {
-      mediaPlayer.pause();
-    }
-  }
-
-  /**
-   * Resume audio file
-   */
-  public static void resumeAudio() {
-    if (mediaPlayer != null && mediaPlayer.getStatus() == MediaPlayer.Status.PAUSED) {
-      mediaPlayer.play();
+      mediaPlayer.setMute(false);
     }
   }
 }
