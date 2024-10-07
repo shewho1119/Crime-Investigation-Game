@@ -1,0 +1,65 @@
+/* tableStyles.css */
+.table-view {
+  -fx-border-color: transparent;
+  -fx-background-insets: 0;
+  -fx-padding: 0;
+  -fx-background-color: transparent;
+  -fx-table-cell-border-color: transparent;
+}
+
+.table-view .column-header-background {
+  -fx-background-color: #95A5A6;
+  -fx-border-color: transparent; /* Remove border from header background */
+  -fx-border-width: 0;
+}
+
+/* Header */
+.table-view .column-header {
+  -fx-background-color: #95A5A6; /* Ensure header columns have consistent background */
+  -fx-border-color: transparent; /* Remove borders between column headers */
+  -fx-border-width: 0; /* Ensure no border lines appear */
+}
+
+/*Header*/
+.table-view .column-header .label {
+  -fx-font-size: 10px;
+  -fx-font-weight: bold;
+  -fx-text-fill: rgb(0, 0, 0);
+  -fx-background-color: #95A5A6;
+  -fx-text-transform: uppercase;
+  -fx-padding: 5px;
+  -fx-background-radius: 2px; /*round edges for header*/
+  -fx-border-color: transparent; /* Remove borders between column headers */
+}
+
+.table-view .table-row-cell {
+  -fx-background-color: #ffffff;
+  -fx-padding: 10px; /* Increase top and bottom padding within the row*/
+  -fx-background-insets: 5px;
+  -fx-border-color: transparent;
+  -fx-border-radius: 1px;
+  -fx-background-radius: 5px; /*round edges for rows*/
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.205), 5, 0, 0, 1);
+}
+
+/*when row is clicked*/
+.table-view .table-row-cell:filled:selected, 
+.table-view .table-row-cell:focused:selected {
+  -fx-background-color: #569aec;
+}
+
+/*inner cell*/
+.table-view .table-cell {
+  -fx-font-size: 10px; /*content font size*/
+  -fx-padding: 1px;
+  -fx-alignment: center-left;
+}
+
+.table-view .table-cell:filled:selected, 
+.table-view .table-cell:focused:selected {
+  -fx-background-color: #dfe4ea;
+}
+
+.table-view .table-row-cell:hover {
+  -fx-background-color: #f0f0f0;
+}
