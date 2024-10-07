@@ -23,27 +23,33 @@
             <Image url="@../images/LogScreen.png" />
          </image></ImageView>
       <TextField fx:id="nameSearch" layoutX="161.0" layoutY="176.0" promptText="Search By Name" />
-      <Button fx:id="btnSearch" layoutX="318.0" layoutY="176.0" mnemonicParsing="false" onAction="#onFilterLogs" text="Search" />
-      <DatePicker fx:id="dateFilter" layoutX="377.0" layoutY="176.0" promptText="Filter By Date" />
+      <Button fx:id="btnSearch" layoutX="318.0" layoutY="176.0" mnemonicParsing="false" onAction="#onFilterLogs" text="Search">
+         <font>
+            <Font name="Segoe UI Black" size="12.0" />
+         </font></Button>
+      <DatePicker fx:id="dateFilter" layoutX="380.0" layoutY="176.0" promptText="Filter By Date" />
       <Button fx:id="btnFilter" layoutX="561.0" layoutY="176.0" mnemonicParsing="false" onAction="#onFilterLogs" text="Filter" />
-      <TableView fx:id="tableView" layoutX="141.0" layoutY="214.0" prefHeight="253.0" prefWidth="505.0" stylesheets="@../css/table.css">
+      <TableView fx:id="tableView" layoutX="141.0" layoutY="214.0" prefHeight="253.0" prefWidth="501.0" stylesheets="@../css/table.css">
         <columns>
-          <TableColumn fx:id="userColumn" prefWidth="97.33338928222656" text="USER" />
-          <TableColumn fx:id="dateColumn" prefWidth="68.66670227050781" text="DATE" />
-            <TableColumn fx:id="timeColumn" prefWidth="55.33331298828125" text="TIME" />
-            <TableColumn fx:id="departmentColumn" prefWidth="134.0" text="DEPARTMENT" />
-            <TableColumn fx:id="actionColumn" prefWidth="147.66668701171875" text="ACTION" />
+          <TableColumn fx:id="userColumn" prefWidth="97.0" text="USER" />
+          <TableColumn fx:id="dateColumn" prefWidth="68.0" text="DATE" />
+            <TableColumn fx:id="timeColumn" prefWidth="55.0" text="TIME" />
+            <TableColumn fx:id="departmentColumn" prefWidth="130.0" text="DEPARTMENT" />
+            <TableColumn fx:id="actionColumn" prefWidth="151.0" text="ACTION" />
         </columns>
       </TableView>
-      <Text layoutX="160.0" layoutY="155.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">
+      <Text layoutX="160.0" layoutY="159.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">
          <font>
-            <Font name="Arial Bold" size="18.0" />
+            <Font name="Segoe UI Black" size="18.0" />
          </font>
       </Text>
       <DialogPane fx:id="errorDialogPane" contentText="Only previous 7 days of log datas are viewable" headerText="Invalid date or no match" layoutX="215.0" layoutY="210.0" prefHeight="75.0" prefWidth="360.0" visible="false" />
       <Pane fx:id="datepane" layoutX="133.0" layoutY="101.0" prefHeight="25.0" prefWidth="518.5" style="-fx-background-color: #cecece;">
          <children>
-            <Text layoutX="426.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sat Jun 30 2007 " />
+            <Text layoutX="413.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sat  Jun 29  2007 ">
+               <font>
+                  <Font name="Segoe UI Bold" size="12.0" />
+               </font></Text>
          </children>
       </Pane>
       <Group layoutX="744.0" layoutY="44.0">

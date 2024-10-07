@@ -31,6 +31,7 @@ import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Arc;
 import javafx.util.Duration;
@@ -271,6 +272,13 @@ public class AccessController {
     // Set the timer label and arcs for the crime scene button
     TimeManager.setLabel(timerLabel6);
     TimeManager.setArcs(arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65);
+
+    // Disable horizontal scrolling in the table view
+    tableView.addEventFilter(ScrollEvent.ANY, event -> {
+    if (event.getDeltaX() != 0) {
+        event.consume();
+    }
+    });
 
     // Set the color effect and hover effect for the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
