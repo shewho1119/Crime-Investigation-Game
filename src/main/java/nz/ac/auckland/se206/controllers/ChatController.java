@@ -44,15 +44,15 @@ public class ChatController {
 
   private static GameStateContext context = GameStateContext.getInstance();
   private static String cleanerStartMessage =
-      "You: Hi, I need to ask you some questions about a recent theft involving a revolutionary"
+      "Hi, I need to ask you some questions about a recent theft involving a revolutionary"
           + " prototype.\n\n";
   private static String cleanerChatHistory = cleanerStartMessage;
   private static String managerStartMessage =
-      "You: Hi, I just need a moment of your time to ask about the missing prototype stolen from"
+      "Hi, I just need a moment of your time to ask about the missing prototype stolen from"
           + " Abble.\n\n";
   private static String managerChatHistory = managerStartMessage;
   private static String rivalStartMessage =
-      "You: We’re investigating the theft of a prototype, and I need to speak with you"
+      "We’re investigating the theft of a prototype, and I need to speak with you"
           + " briefly.\n\n";
 
   private static String rivalChatHistory = rivalStartMessage;
