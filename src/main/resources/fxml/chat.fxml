@@ -111,7 +111,7 @@
          </image>
       </ImageView>
     <TextArea fx:id="txtaChat" editable="false" layoutX="27.0" layoutY="32.0" prefHeight="331.0" prefWidth="475.0" stylesheets="@../css/styles.css" wrapText="true" />
-      <ScrollPane layoutX="25.0" layoutY="35.0">
+      <ScrollPane fx:id="vBoxScrollPane" layoutX="25.0" layoutY="35.0">
          <content>
             <VBox fx:id="chatContainer" prefHeight="313.0" prefWidth="461.0" />
          </content>
@@ -136,8 +136,6 @@
             </Label>
          </children>
       </Group>
-      <Button fx:id="startbtn" layoutX="186.0" layoutY="204.0" mnemonicParsing="false" onAction="#onStart" stylesheets="@../css/buttons.css" text="Start the Conversation!" />
-      <Button fx:id="contbtn" layoutX="182.0" layoutY="204.0" mnemonicParsing="false" onAction="#onContinue" stylesheets="@../css/buttons.css" text="Continue the Conversation!" />
       <ImageView fx:id="mapButtonImage" fitHeight="79.0" fitWidth="97.0" layoutX="7.0" layoutY="513.0" onMouseClicked="#handleOpenMap" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/mapIcon.png" />

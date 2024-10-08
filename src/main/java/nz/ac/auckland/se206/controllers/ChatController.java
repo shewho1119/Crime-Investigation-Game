@@ -18,6 +18,7 @@ import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
@@ -71,8 +72,6 @@ public class ChatController {
   @FXML private Arc arcTimer34;
   @FXML private Arc arcTimer35;
   @FXML private Button btnSend;
-  @FXML private Button contbtn;
-  @FXML private Button startbtn;
   @FXML private ImageView cleaner1;
   @FXML private ImageView cleaner2;
   @FXML private ImageView cleaner3;
@@ -96,13 +95,11 @@ public class ChatController {
   @FXML private Label timerLabel3;
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
+  @FXML private ScrollPane vBoxScrollPane;
   @FXML private VBox chatContainer;
   @FXML private Label thinkingLabel;
   @FXML private HBox thinkingBox;
 
-  private boolean hasVisitedCleaner = false;
-  private boolean hasVisitedManager = false;
-  private boolean hasVisitedRival = false;
   private boolean isThinking;
   private ChatCompletionRequest chatCompletionRequest;
   private int cleanerImageIndex = 0;
@@ -122,12 +119,12 @@ public class ChatController {
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
 
     // Initially hide the conversation elements
-    txtaChat.setVisible(false);
-    speechbubble.setVisible(false);
-    txtInput.setVisible(false);
-    btnSend.setVisible(false);
-    contbtn.setVisible(false);
-    startbtn.setVisible(false);
+    txtaChat.setVisible(true); //FIX THISSSSSSSS
+    speechbubble.setVisible(true);
+    txtInput.setVisible(true);
+    btnSend.setVisible(true);
+    chatContainer.setVisible(true);
+    vBoxScrollPane.setVisible(true);
 
     addMapButtonHoverEffect(mapButtonImage);
 
@@ -143,38 +140,6 @@ public class ChatController {
         });
 
     txtaChat.setStyle("-fx-background-color: white;");
-  }
-
-  /**
-   * Handles the start of the conversation.
-   *
-   * <p>This method makes the chat elements visible and hides the start button.
-   */
-  @FXML
-  private void onStart(ActionEvent event) {
-    // Make chat-related elements visible and interactive
-    enableChatElements();
-    txtaChat.setVisible(true);
-    speechbubble.setVisible(true);
-    txtInput.setVisible(true);
-    btnSend.setVisible(true);
-
-    // Hide the start button
-    startbtn.setVisible(false);
-  }
-
-  /**
-   * Handles the action of continuing the conversation after revisiting.
-   *
-   * @param event the action event triggered by the continue button
-   */
-  @FXML
-  private void onContinue(ActionEvent event) {
-    // Enable chat elements and allow the user to continue the conversation
-    enableChatElements();
-
-    // Hide the continue button
-    contbtn.setVisible(false);
   }
 
   /**
@@ -442,11 +407,6 @@ public class ChatController {
         rival4.setVisible(false);
         appendChatHistory(cleanerChatHistory);
 
-        // Check if the cleaner has been visited before
-        if (!cleanerChatHistory.equals(cleanerStartMessage)) {
-          firstInteraction = false;
-          hasVisitedCleaner = true;
-        }
         break;
       case "Manager":
         // Show the manager image and initial message
@@ -471,11 +431,6 @@ public class ChatController {
         rival4.setVisible(false);
         appendChatHistory(managerChatHistory);
 
-        // Check if the manager has been visited before
-        if (!managerChatHistory.equals(managerStartMessage)) {
-          firstInteraction = false;
-          hasVisitedManager = true;
-        }
         break;
       case "Rival":
         // Show the rival image and initial message
@@ -500,41 +455,6 @@ public class ChatController {
         rival4.setVisible(false);
         appendChatHistory(rivalChatHistory);
 
-        // Check if the rival has been visited before
-        if (!rivalChatHistory.equals(rivalStartMessage)) {
-          firstInteraction = false;
-          hasVisitedRival = true;
-        }
-        break;
-    }
-
-    // Show the start or continue button based on the visit status
-    switch (profession) {
-      // Show the start button if the player is visiting the suspect for the first time
-      case "Cleaner":
-        if (!hasVisitedCleaner) {
-          showStartButton();
-        } else {
-          showContinueButton();
-        }
-        break;
-
-      // Show the start button if the player is visiting the suspect for the first time
-      case "Manager":
-        if (!hasVisitedManager) {
-          showStartButton();
-        } else {
-          showContinueButton();
-        }
-        break;
-
-      // Show the start button if the player is visiting the suspect for the first time
-      case "Rival":
-        if (!hasVisitedRival) {
-          showStartButton();
-        } else {
-          showContinueButton();
-        }
         break;
     }
 
@@ -573,21 +493,8 @@ public class ChatController {
     }
   }
 
-  /** Show the start button when the player is visiting the suspect for the first time. */
-  private void showStartButton() {
-    startbtn.setVisible(true);
-    contbtn.setVisible(false);
-    disableChatElements(); // Initially disable the chat elements
-  }
-
-  /** Show the continue button when the player is revisiting the suspect. */
-  private void showContinueButton() {
-    contbtn.setVisible(true);
-    startbtn.setVisible(false);
-    disableChatElements(); // Make chat elements slightly transparent and disabled
-  }
-
-  /** Disables the chat elements and makes them slightly transparent. */
+  
+  /** Disables the chat elements and makes them slightly transparent.
   private void disableChatElements() {
     // Make the chat elements slightly transparent and disabled
     txtaChat.setOpacity(0.5);
@@ -601,8 +508,9 @@ public class ChatController {
     txtInput.setDisable(true);
     btnSend.setDisable(true);
   }
+  */
 
-  /** Enables the chat elements and makes them fully visible. */
+  /** Enables the chat elements and makes them fully visible.
   private void enableChatElements() {
     txtaChat.setOpacity(1.0);
     txtInput.setOpacity(1.0);
@@ -619,6 +527,7 @@ public class ChatController {
     txtInput.setDisable(false);
     btnSend.setDisable(false);
   }
+  */
 
   /**
    * Plays a pop-out animation on the given ImageView.
@@ -791,9 +700,12 @@ public class ChatController {
     HBox messageBox = new HBox();
     Label messageLabel = new Label(message);
 
-    // Style the label
+    // Style the label to wrap text and adjust size based on content
     messageLabel.setWrapText(true);
-    messageLabel.setMaxWidth(300); // Adjust as needed
+    messageLabel.setMaxWidth(400); // Set a max width to ensure wrapping occurs
+    messageLabel.setMinHeight(Label.USE_PREF_SIZE); // Let the label adjust height dynamically
+
+    // Style the label padding and background
     messageLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
 
     if (isUser) {
