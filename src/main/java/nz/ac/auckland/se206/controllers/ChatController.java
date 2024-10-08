@@ -13,6 +13,7 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
@@ -23,6 +24,8 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -93,6 +96,9 @@ public class ChatController {
   @FXML private Label timerLabel3;
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
+  @FXML private VBox chatContainer;
+  @FXML private Label thinkingLabel;
+  @FXML private HBox thinkingBox;
 
   private boolean hasVisitedCleaner = false;
   private boolean hasVisitedManager = false;
@@ -186,6 +192,11 @@ public class ChatController {
     }
     txtInput.clear();
 
+    // Append user's message to the chat container
+    addMessageToChat(message, true);
+
+    startThinking(); //start thinking after the response
+
     switch (profession) {
       case "Cleaner":
         cleanerChatHistory += message + "\n\n";
@@ -219,7 +230,7 @@ public class ChatController {
         };
 
     btnSend.setDisable(true);
-    startThinking(txtaChat);
+    //startThinking(txtaChat);
     new Thread(task).start();
   }
 
@@ -554,7 +565,7 @@ public class ChatController {
 
         // Disable the send button while the GPT model is thinking
         btnSend.setDisable(true);
-        startThinking(txtaChat);
+        startThinking(); //thinking in the beginning
         new Thread(task).start();
       }
     } catch (ApiProxyException e) {
@@ -722,11 +733,16 @@ public class ChatController {
    * @param msg the chat message to append
    */
   private void appendChatMessage(ChatMessage msg) {
-    // Stops the dot animation
-    Platform.runLater(() -> stopThinking(txtaChat, msg.getContent()));
+
+    Platform.runLater(() -> {
+      stopThinking();
+      addMessageToChat(msg.getContent(), false); // Add message after stopping thinking
+  });
 
     // Appends the message with a typing animation
     String content = msg.getContent();
+
+    btnSend.setDisable(false);
 
     // Append the message to the chat history
     switch (profession) {
@@ -771,6 +787,27 @@ public class ChatController {
     timeline.play();
   }
 
+  private void addMessageToChat(String message, boolean isUser) {
+    HBox messageBox = new HBox();
+    Label messageLabel = new Label(message);
+
+    // Style the label
+    messageLabel.setWrapText(true);
+    messageLabel.setMaxWidth(300); // Adjust as needed
+    messageLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
+
+    if (isUser) {
+        messageLabel.setStyle(messageLabel.getStyle() + "-fx-background-color: #569aec; -fx-text-fill: white;");
+        messageBox.setAlignment(Pos.CENTER_RIGHT);
+    } else {
+        messageLabel.setStyle(messageLabel.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
+        messageBox.setAlignment(Pos.CENTER_LEFT);
+    }
+
+    messageBox.getChildren().add(messageLabel);
+    chatContainer.getChildren().add(messageBox);
+  }
+
   /**
    * Sends a message to the GPT model and retrieves the response.
    *
@@ -789,6 +826,10 @@ public class ChatController {
       // Disable the send button while the GPT model is thinking and append the chat message
       btnSend.setDisable(true);
       Platform.runLater(() -> appendChatMessage(result.getChatMessage()));
+      Platform.runLater(() -> {
+        //chatContainer.getChildren().remove(thinkingBox);
+        stopThinking();
+    });
 
       return result.getChatMessage();
     } catch (ApiProxyException e) {
@@ -797,58 +838,58 @@ public class ChatController {
     }
   }
 
-  /**
-   * Starts the thinking animation in the chat text area.
-   *
-   * @param textArea the TextArea where the thinking animation will be displayed
-   */
-  private void startThinking(TextArea textArea) {
-    // Starts the thinking dot animation
-    thinkingTimeline =
-        new Timeline(
-            new KeyFrame(Duration.ZERO, event -> textArea.appendText(".")),
-            new KeyFrame(Duration.seconds(0.5), event -> textArea.appendText(".")),
-            new KeyFrame(Duration.seconds(1.0), event -> textArea.appendText(".")),
-            new KeyFrame(
-                Duration.seconds(1.5),
-                event ->
-                    textArea.deleteText(
-                        textArea.getText().length() - 3, textArea.getText().length())));
 
+  private void startThinking() {
+    // Stop any previous thinking animation if it exists
+  if (thinkingTimeline != null) {
+    thinkingTimeline.stop();
+    thinkingTimeline = null;
+  }
+  if (thinkingLabel != null) {
+    chatContainer.getChildren().remove(thinkingBox);
+    thinkingLabel = null;
+}
+    
+    // Create a "thinking" label for the suspect's response
+    thinkingLabel = new Label(".");
+    thinkingLabel.setStyle("-fx-padding: 10px; -fx-background-color: #f0f0f0; -fx-background-radius: 10px;");
+    
+    HBox thinkingBox1 = new HBox(thinkingLabel);
+    thinkingBox1.setAlignment(Pos.CENTER_LEFT);
+    chatContainer.getChildren().add(thinkingBox1);
+
+    // Start the dot animation
+    thinkingTimeline = new Timeline(
+        new KeyFrame(Duration.ZERO, event -> thinkingLabel.setText(".")),
+        new KeyFrame(Duration.seconds(0.5), event -> thinkingLabel.setText("..")),
+        new KeyFrame(Duration.seconds(1.0), event -> thinkingLabel.setText("...")),
+        new KeyFrame(Duration.seconds(1.5), event -> thinkingLabel.setText(""))
+    );
     thinkingTimeline.setCycleCount(Timeline.INDEFINITE);
     thinkingTimeline.play();
 
     isThinking = true;
-  }
+}
 
-  /**
-   * Stops the thinking animation and removes the thinking dots from the chat text area.
-   *
-   * @param textArea the TextArea where the thinking animation is displayed
-   * @param finalMessage the final message to be displayed (optional)
-   */
-  private void stopThinking(TextArea textArea, String finalMessage) {
-    // Stops the thinking animation timeline if it exists
-    if (thinkingTimeline != null) {
+
+ private void stopThinking() {
+  // Stop the thinking animation
+  if (thinkingTimeline != null) {
       thinkingTimeline.stop();
       thinkingTimeline = null;
-    }
-
-    // Stops the animation and removes the thinking dots from the chat text area
-    if (isThinking) {
-      String currentText = textArea.getText();
-      int dotCount = 3;
-      if (currentText.endsWith("...")) {
-        textArea.deleteText(currentText.length() - dotCount, currentText.length());
-      } else if (currentText.endsWith("..")) {
-        textArea.deleteText(currentText.length() - 2, currentText.length());
-      } else if (currentText.endsWith(".")) {
-        textArea.deleteText(currentText.length() - 1, currentText.length());
-      }
-
-      isThinking = false;
-    }
   }
+
+  // Remove the thinking label from the chat container
+  if (thinkingLabel != null) {
+      chatContainer.getChildren().remove(thinkingBox);
+      thinkingLabel = null;
+  }
+
+  // Append the actual response message from GPT
+  //addMessageToChat(finalMessage, false);
+  isThinking = false;
+}
+
 
   /**
    * Gets the chat history for a given profession.
