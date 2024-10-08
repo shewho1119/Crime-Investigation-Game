@@ -48,7 +48,6 @@ public class AudioManager {
           }
           // Execute callback to notify the controller
           if (onIntroFinished != null) {
-            System.out.println(0);
             onIntroFinished.run();
           }
         });

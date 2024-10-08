@@ -18,10 +18,11 @@ import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -62,14 +63,20 @@ public class MakingGuessController {
   @FXML private Arc guessArcTimer4;
   @FXML private Arc guessArcTimer5;
   @FXML private Button btnSubmitGuess;
-  @FXML private ChoiceBox<String> thiefDropDown;
+  @FXML private Button btnViewChatLogs;
+  @FXML private Group madeGuessGroup;
   @FXML private ImageView btnCloseChat;
   @FXML private Label guessTimerLabel;
   @FXML private Label loadingText;
+  @FXML private Label noGuessText;
+  @FXML private Label selectedThief;
   @FXML private Label submitRequirements;
   @FXML private ProgressIndicator loadingWheel;
   @FXML private Rectangle loadingBackground;
-  @FXML private TextArea chatLog;
+  @FXML private TabPane tabPane;
+  @FXML private TextArea txtManagerChatLog;
+  @FXML private TextArea txtCleanerChatLog;
+  @FXML private TextArea txtNewEmployeeChatLog;
   @FXML private TextArea evidenceTextArea;
 
   private List<String> loadingMessages = new ArrayList<>();
@@ -96,14 +103,10 @@ public class MakingGuessController {
     TimeManager.setLabel(guessTimerLabel);
     TimeManager.setArcs(
         guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
-
-    // Set the items in the choice box
-    thiefDropDown
-        .getItems()
-        .addAll(
-            "Timothy Cooke - Manager (Left)",
-            "Amy Moore - Cleaner (Middle)",
-            "David Brown - New Employee (Right)");
+    
+    txtManagerChatLog.setText(chatController.getChatHistory("Manager"));
+    txtCleanerChatLog.setText(chatController.getChatHistory("Cleaner"));
+    txtNewEmployeeChatLog.setText(chatController.getChatHistory("Rival"));
 
     // Bind the submit button to the choice box and text area so it can only be clicked when both
     // are filled
@@ -112,9 +115,9 @@ public class MakingGuessController {
         .bind(
             Bindings.createBooleanBinding(
                 () ->
-                    thiefDropDown.getValue() == null || evidenceTextArea.getText().trim().isEmpty(),
-                thiefDropDown.valueProperty(),
-                evidenceTextArea.textProperty()));
+                    selectedThief.getText() == null || selectedThief.getText() == "" ||
+                    evidenceTextArea.getText().trim().isEmpty(), selectedThief.textProperty(),
+                    evidenceTextArea.textProperty()));
 
     // Handle the enter key press event to submit the user's guess
     EventHandler<KeyEvent> enterKeyHandler =
@@ -157,12 +160,12 @@ public class MakingGuessController {
   @FXML
   public void showSubmitRequirements(MouseEvent event) {
     submitRequirements.setVisible(true);
-    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+    if ((selectedThief.getText() == null || selectedThief.getText() == "") && evidenceTextArea.getText().isEmpty()) {
       // If the user has not selected a suspect and has not provided reasoning
       submitRequirements.setText(
           "Please select a suspect and provide reasoning before submitting.");
       evidenceTextArea.setPrefHeight(50);
-    } else if (thiefDropDown.getValue() == null) {
+    } else if (selectedThief.getText() == null || selectedThief.getText() == "") {
       // If the user has not selected a suspect
       submitRequirements.setText("Please select a suspect before submitting.");
       evidenceTextArea.setPrefHeight(50);
@@ -199,6 +202,13 @@ public class MakingGuessController {
     context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
+  @FXML
+  private void onViewChatLogs(ActionEvent event) {
+    btnViewChatLogs.setVisible(false);
+    btnCloseChat.setVisible(true);
+    tabPane.setVisible(true);
+  }
+
   /**
    * Handles the event when the chat button is clicked. Displays the chat log for the clicked
    * person.
@@ -207,8 +217,9 @@ public class MakingGuessController {
    */
   @FXML
   private void onCloseChat(MouseEvent event) {
-    chatLog.setVisible(false);
+    tabPane.setVisible(false);
     btnCloseChat.setVisible(false);
+    btnViewChatLogs.setVisible(true);
   }
 
   /**
@@ -221,20 +232,19 @@ public class MakingGuessController {
   @FXML
   private void handleSuspectClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    chatLog.setVisible(true);
-    btnCloseChat.setVisible(true);
-    chatLog.clear();
+    noGuessText.setVisible(false);
+    madeGuessGroup.setVisible(true);
 
     // Display the chat log for the clicked person
     switch (clickedRectangle.getId()) {
       case "rectManager":
-        chatLog.setText(chatController.getChatHistory("Manager"));
+        selectedThief.setText("Timothy Cooke - Manager (Left)");
         break;
       case "rectCleaner":
-        chatLog.setText(chatController.getChatHistory("Cleaner"));
+        selectedThief.setText("Amy Moore - Cleaner (Middle)");
         break;
       case "rectNewEmployee":
-        chatLog.setText(chatController.getChatHistory("Rival"));
+        selectedThief.setText("David Brown - New Employee (Right)");
         break;
     }
   }
@@ -247,13 +257,13 @@ public class MakingGuessController {
    */
   @FXML
   public void onSubmitGuess() throws IOException {
-    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+    if (selectedThief.getText() == null && evidenceTextArea.getText().isEmpty()) {
       // If the user has not selected a suspect and has not provided reasoning
       GameOverController.setReasonGiven(false);
       GameOverController.setSelectedSuspect(false);
       App.setRoot("gameOverLoss");
       return;
-    } else if (thiefDropDown.getValue() == null) {
+    } else if (selectedThief.getText() == null) {
       // If the user has not selected a suspect
       GameOverController.setSelectedSuspect(false);
       GameOverController.setReasonGiven(true);
@@ -263,7 +273,7 @@ public class MakingGuessController {
       // If the user has not provided reasoning
       GameOverController.setReasonGiven(false);
       GameOverController.setSelectedSuspect(true);
-      if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
+      if (selectedThief.getText().equals("Timothy Cooke - Manager (Left)")) {
         GameOverController.setCorrectSuspect(true);
         App.setRoot("gameOverLoss");
         return;
@@ -281,7 +291,7 @@ public class MakingGuessController {
     // Start the loading animation
     startLoadingAnimation();
 
-    if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
+    if (selectedThief.getText().equals("Timothy Cooke - Manager (Left)")) {
       // If the user has selected the correct suspect
       Task<Void> task =
           new Task<Void>() {
@@ -321,7 +331,6 @@ public class MakingGuessController {
             }
           };
 
-      thiefDropDown.setDisable(true);
       evidenceTextArea.setDisable(true);
 
       new Thread(task).start();
@@ -352,7 +361,6 @@ public class MakingGuessController {
             }
           };
 
-      thiefDropDown.setDisable(true);
       evidenceTextArea.setDisable(true);
 
       new Thread(task).start();
@@ -388,7 +396,7 @@ public class MakingGuessController {
       String fullPrompt =
           wrongSuspectPrompt
               + "\nUser Guess:\n"
-              + thiefDropDown.getValue()
+              + selectedThief.getText()
               + "\n"
               + "\nUser Reasoning:\n"
               + evidenceTextArea.getText()
@@ -449,7 +457,7 @@ public class MakingGuessController {
   public void startLoadingAnimation() {
     // Toggle fxml item visibility
     btnCloseChat.setVisible(false);
-    chatLog.setVisible(false);
+    tabPane.setVisible(false);
     loadingWheel.setVisible(true);
     loadingText.setVisible(true);
     loadingBackground.setVisible(true);
