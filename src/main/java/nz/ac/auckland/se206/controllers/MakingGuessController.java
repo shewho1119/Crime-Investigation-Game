@@ -18,15 +18,20 @@ import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
+import javafx.scene.Group;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -62,15 +67,24 @@ public class MakingGuessController {
   @FXML private Arc guessArcTimer4;
   @FXML private Arc guessArcTimer5;
   @FXML private Button btnSubmitGuess;
-  @FXML private ChoiceBox<String> thiefDropDown;
+  @FXML private Button btnViewChatLogs;
+  @FXML private Group madeGuessGroup;
   @FXML private ImageView btnCloseChat;
   @FXML private Label guessTimerLabel;
   @FXML private Label loadingText;
+  @FXML private Label noGuessText;
+  @FXML private Label selectedThief;
   @FXML private Label submitRequirements;
   @FXML private ProgressIndicator loadingWheel;
   @FXML private Rectangle loadingBackground;
-  @FXML private TextArea chatLog;
+  @FXML private ScrollPane cleanerScrollPane;
+  @FXML private ScrollPane managerScrollPane;
+  @FXML private ScrollPane rivalScrollPane;
+  @FXML private TabPane tabPane;
   @FXML private TextArea evidenceTextArea;
+  @FXML private VBox cleanerVBox;
+  @FXML private VBox managerVBox;
+  @FXML private VBox rivalVBox;
 
   private List<String> loadingMessages = new ArrayList<>();
   private Random random = new Random();
@@ -97,13 +111,10 @@ public class MakingGuessController {
     TimeManager.setArcs(
         guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
 
-    // Set the items in the choice box
-    thiefDropDown
-        .getItems()
-        .addAll(
-            "Timothy Cooke - Manager (Left)",
-            "Amy Moore - Cleaner (Middle)",
-            "David Brown - New Employee (Right)");
+    // Add the chat history for each person to the chat container
+    addChatHistory(managerVBox, "Manager");
+    addChatHistory(cleanerVBox, "Cleaner");
+    addChatHistory(rivalVBox, "Rival");
 
     // Bind the submit button to the choice box and text area so it can only be clicked when both
     // are filled
@@ -112,8 +123,10 @@ public class MakingGuessController {
         .bind(
             Bindings.createBooleanBinding(
                 () ->
-                    thiefDropDown.getValue() == null || evidenceTextArea.getText().trim().isEmpty(),
-                thiefDropDown.valueProperty(),
+                    selectedThief.getText() == null
+                        || selectedThief.getText() == ""
+                        || evidenceTextArea.getText().trim().isEmpty(),
+                selectedThief.textProperty(),
                 evidenceTextArea.textProperty()));
 
     // Handle the enter key press event to submit the user's guess
@@ -139,6 +152,37 @@ public class MakingGuessController {
     }
   }
 
+  public void addChatHistory(VBox chatContainer, String profession) {
+    String[] messages = chatController.getChatHistory(profession).split("\n\n");
+
+    int index = 0;
+    for (String message : messages) {
+      HBox textBox = new HBox();
+      Label textLabel = new Label();
+
+      textLabel.setWrapText(true);
+      textLabel.setMaxWidth(400);
+      textLabel.setMinHeight(Label.USE_PREF_SIZE);
+      textLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
+
+      if (index % 2 == 0) {
+        textLabel.setStyle(
+            textLabel.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
+        textBox.setAlignment(Pos.CENTER_LEFT);
+      } else {
+        textLabel.setStyle(
+            textLabel.getStyle() + "-fx-background-color: #569aec; -fx-text-fill: white;");
+        textBox.setAlignment(Pos.CENTER_RIGHT);
+      }
+
+      textLabel.setText(message);
+      textBox.getChildren().add(textLabel);
+      chatContainer.getChildren().add(textBox);
+
+      index++;
+    }
+  }
+
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
@@ -157,12 +201,13 @@ public class MakingGuessController {
   @FXML
   public void showSubmitRequirements(MouseEvent event) {
     submitRequirements.setVisible(true);
-    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+    if ((selectedThief.getText() == null || selectedThief.getText() == "")
+        && evidenceTextArea.getText().isEmpty()) {
       // If the user has not selected a suspect and has not provided reasoning
       submitRequirements.setText(
           "Please select a suspect and provide reasoning before submitting.");
       evidenceTextArea.setPrefHeight(50);
-    } else if (thiefDropDown.getValue() == null) {
+    } else if (selectedThief.getText() == null || selectedThief.getText() == "") {
       // If the user has not selected a suspect
       submitRequirements.setText("Please select a suspect before submitting.");
       evidenceTextArea.setPrefHeight(50);
@@ -199,6 +244,13 @@ public class MakingGuessController {
     context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
+  @FXML
+  private void onViewChatLogs(ActionEvent event) {
+    btnViewChatLogs.setVisible(false);
+    btnCloseChat.setVisible(true);
+    tabPane.setVisible(true);
+  }
+
   /**
    * Handles the event when the chat button is clicked. Displays the chat log for the clicked
    * person.
@@ -207,8 +259,9 @@ public class MakingGuessController {
    */
   @FXML
   private void onCloseChat(MouseEvent event) {
-    chatLog.setVisible(false);
+    tabPane.setVisible(false);
     btnCloseChat.setVisible(false);
+    btnViewChatLogs.setVisible(true);
   }
 
   /**
@@ -221,20 +274,19 @@ public class MakingGuessController {
   @FXML
   private void handleSuspectClick(MouseEvent event) throws IOException {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
-    chatLog.setVisible(true);
-    btnCloseChat.setVisible(true);
-    chatLog.clear();
+    noGuessText.setVisible(false);
+    madeGuessGroup.setVisible(true);
 
     // Display the chat log for the clicked person
     switch (clickedRectangle.getId()) {
       case "rectManager":
-        chatLog.setText(chatController.getChatHistory("Manager"));
+        selectedThief.setText("Timothy Cooke - Manager (Left)");
         break;
       case "rectCleaner":
-        chatLog.setText(chatController.getChatHistory("Cleaner"));
+        selectedThief.setText("Amy Moore - Cleaner (Middle)");
         break;
       case "rectNewEmployee":
-        chatLog.setText(chatController.getChatHistory("Rival"));
+        selectedThief.setText("David Brown - New Employee (Right)");
         break;
     }
   }
@@ -247,13 +299,13 @@ public class MakingGuessController {
    */
   @FXML
   public void onSubmitGuess() throws IOException {
-    if (thiefDropDown.getValue() == null && evidenceTextArea.getText().isEmpty()) {
+    if (selectedThief.getText() == null && evidenceTextArea.getText().isEmpty()) {
       // If the user has not selected a suspect and has not provided reasoning
       GameOverController.setReasonGiven(false);
       GameOverController.setSelectedSuspect(false);
       App.setRoot("gameOverLoss");
       return;
-    } else if (thiefDropDown.getValue() == null) {
+    } else if (selectedThief.getText() == null) {
       // If the user has not selected a suspect
       GameOverController.setSelectedSuspect(false);
       GameOverController.setReasonGiven(true);
@@ -263,7 +315,7 @@ public class MakingGuessController {
       // If the user has not provided reasoning
       GameOverController.setReasonGiven(false);
       GameOverController.setSelectedSuspect(true);
-      if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
+      if (selectedThief.getText().equals("Timothy Cooke - Manager (Left)")) {
         GameOverController.setCorrectSuspect(true);
         App.setRoot("gameOverLoss");
         return;
@@ -281,7 +333,7 @@ public class MakingGuessController {
     // Start the loading animation
     startLoadingAnimation();
 
-    if (thiefDropDown.getValue().equals("Timothy Cooke - Manager (Left)")) {
+    if (selectedThief.getText().equals("Timothy Cooke - Manager (Left)")) {
       // If the user has selected the correct suspect
       Task<Void> task =
           new Task<Void>() {
@@ -321,7 +373,6 @@ public class MakingGuessController {
             }
           };
 
-      thiefDropDown.setDisable(true);
       evidenceTextArea.setDisable(true);
 
       new Thread(task).start();
@@ -352,7 +403,6 @@ public class MakingGuessController {
             }
           };
 
-      thiefDropDown.setDisable(true);
       evidenceTextArea.setDisable(true);
 
       new Thread(task).start();
@@ -388,7 +438,7 @@ public class MakingGuessController {
       String fullPrompt =
           wrongSuspectPrompt
               + "\nUser Guess:\n"
-              + thiefDropDown.getValue()
+              + selectedThief.getText()
               + "\n"
               + "\nUser Reasoning:\n"
               + evidenceTextArea.getText()
@@ -449,7 +499,7 @@ public class MakingGuessController {
   public void startLoadingAnimation() {
     // Toggle fxml item visibility
     btnCloseChat.setVisible(false);
-    chatLog.setVisible(false);
+    tabPane.setVisible(false);
     loadingWheel.setVisible(true);
     loadingText.setVisible(true);
     loadingBackground.setVisible(true);
