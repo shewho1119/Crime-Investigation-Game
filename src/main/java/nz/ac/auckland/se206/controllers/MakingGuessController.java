@@ -100,11 +100,9 @@ public class MakingGuessController {
     // Set the instance of the controller
     instance = this;
 
-    // Gets the time remaining from the previous timer and starts a new one with the remaining time
-    // + 60
-    int timeRemaining = TimeManager.getTimeRemaining();
+    // Starts a new timer
     context.setState(context.getGuessingState());
-    TimeManager.startTimer(60 + timeRemaining, context, "guessTimer");
+    TimeManager.startTimer(60, context, "guessTimer");
 
     // Set the timer label and arcs
     TimeManager.setLabel(guessTimerLabel);
