@@ -244,7 +244,7 @@ public class ChatController {
 
   private void updateImage() {
     ImageView currentImage = getCurrentImage();
-    imageIndex = (imageIndex + 1) % 5;
+    imageIndex = (imageIndex + 1) % 4;
     ImageView nextImage = getCurrentImage();
 
     nextImage.setVisible(true);
