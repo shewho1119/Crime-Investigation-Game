@@ -1,6 +1,8 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
 import javafx.animation.ParallelTransition;
@@ -35,6 +37,7 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.prompts.PromptEngineering;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ChatController {
@@ -331,6 +334,20 @@ public class ChatController {
               .setTemperature(0.2)
               .setTopP(0.5)
               .setMaxTokens(100);
+      Task<Void> task =
+          new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+              try {
+                runGpt(new ChatMessage("system", getSystemPrompt()), null);
+              } catch (ApiProxyException e) {
+                e.printStackTrace();
+              }
+              return null;
+            }
+          };
+
+      new Thread(task).start();
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
@@ -404,6 +421,12 @@ public class ChatController {
     addChatHistory();
   }
 
+  private String getSystemPrompt() {
+    Map<String, String> map = new HashMap<>();
+    map.put("profession", profession);
+    return PromptEngineering.getPrompt("prompts/" + profession + ".txt", map);
+  }
+
   /**
    * Plays a pop-out animation on the given ImageView.
    *
@@ -461,14 +484,16 @@ public class ChatController {
       chatCompletionRequest.addMessage(result.getChatMessage());
 
       // Disable the send button while the GPT model is thinking and append the chat message
-      btnSend.setDisable(true);
+      if (textBox1 != null) {
+        btnSend.setDisable(true);
 
-      Platform.runLater(
-          () -> {
-            stopThinking(textBox1);
-            vBoxScrollPane.setVvalue(1.0);
-            addChatMessage(result.getChatMessage().getContent(), textBox1);
-          });
+        Platform.runLater(
+            () -> {
+              stopThinking(textBox1);
+              vBoxScrollPane.setVvalue(1.0);
+              addChatMessage(result.getChatMessage().getContent(), textBox1);
+            });
+      }
 
       return result.getChatMessage();
     } catch (ApiProxyException e) {
