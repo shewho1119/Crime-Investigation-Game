@@ -43,9 +43,12 @@ public class RoomController {
   @FXML private Button btnExit;
   @FXML private Button btnGuess;
   @FXML private Button btnOpenMap;
+  @FXML private ImageView skipIntroButton;
   @FXML private ImageView computerglow;
   @FXML private ImageView logglow;
   @FXML private ImageView mapsign;
+  @FXML private ImageView mutedIcon;
+  @FXML private ImageView unmutedIcon;
   @FXML private ImageView serverglow;
   @FXML private Label guessRequirementsLabel;
   @FXML private Label introductoryInfo;
@@ -54,6 +57,7 @@ public class RoomController {
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectDoor;
   @FXML private Rectangle rectServer;
+  @FXML private Rectangle skipIntroBackground;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
@@ -79,7 +83,8 @@ public class RoomController {
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
       TimeManager.startTimer(300, context, "roomTimer");
-      AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3");
+      AudioManager.playIntroAudio(
+          "src/main/resources/sounds/introAudio.mp3", this::onIntroFinished);
 
       Timeline timeline = new Timeline();
 
@@ -157,6 +162,22 @@ public class RoomController {
                   + " suspects before you can make a guess.";
         }
       }
+    }
+
+    if (AudioManager.isMuted()) {
+      mutedIcon.setVisible(true);
+      unmutedIcon.setVisible(false);
+    } else {
+      mutedIcon.setVisible(false);
+      unmutedIcon.setVisible(true);
+    }
+
+    if (AudioManager.isPlayingIntro()) {
+      skipIntroBackground.setVisible(true);
+      skipIntroButton.setVisible(true);
+    } else {
+      skipIntroBackground.setVisible(false);
+      skipIntroButton.setVisible(false);
     }
   }
 
@@ -257,6 +278,44 @@ public class RoomController {
   @FXML
   private void handleGuessClick(ActionEvent event) throws IOException {
     context.handleGuessClick();
+  }
+
+  /**
+   * Handles the mute button click event.
+   *
+   * @param event the mouse event triggered by clicking the mute button
+   */
+  @FXML
+  private void onMute(MouseEvent event) {
+    if (mutedIcon.isVisible()) {
+      AudioManager.unmuteAudio();
+      mutedIcon.setVisible(false);
+      unmutedIcon.setVisible(true);
+    } else {
+      AudioManager.muteAudio();
+      mutedIcon.setVisible(true);
+      unmutedIcon.setVisible(false);
+    }
+  }
+
+  /**
+   * Handles the skip intro button click event.
+   *
+   * @param event the mouse event triggered by clicking the skip intro button
+   */
+  @FXML
+  private void onSkipIntro(MouseEvent event) {
+    AudioManager.skipIntroAudio();
+    skipIntroBackground.setVisible(false);
+    skipIntroButton.setVisible(false);
+  }
+
+  private void onIntroFinished() {
+    Platform.runLater(
+        () -> {
+          skipIntroBackground.setVisible(false);
+          skipIntroButton.setVisible(false);
+        });
   }
 
   /**
