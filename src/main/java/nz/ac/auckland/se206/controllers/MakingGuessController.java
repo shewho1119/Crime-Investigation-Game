@@ -278,13 +278,13 @@ public class MakingGuessController {
     // Display the chat log for the clicked person
     switch (clickedRectangle.getId()) {
       case "rectManager":
-        selectedThief.setText("Timothy Cooke - Manager (Left)");
+        selectedThief.setText("Timothy Cooke - Manager");
         break;
       case "rectCleaner":
-        selectedThief.setText("Amy Moore - Cleaner (Middle)");
+        selectedThief.setText("Amy Moore - Cleaner");
         break;
       case "rectNewEmployee":
-        selectedThief.setText("David Brown - New Employee (Right)");
+        selectedThief.setText("David Brown - New Employee");
         break;
     }
   }
