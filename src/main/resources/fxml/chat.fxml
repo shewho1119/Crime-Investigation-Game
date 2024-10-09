@@ -3,11 +3,13 @@
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Arc?>
 <?import javafx.scene.text.Font?>
 
@@ -109,6 +111,11 @@
          </image>
       </ImageView>
     <TextArea fx:id="txtaChat" editable="false" layoutX="27.0" layoutY="32.0" prefHeight="331.0" prefWidth="475.0" stylesheets="@../css/styles.css" wrapText="true" />
+      <ScrollPane fx:id="vBoxScrollPane" hbarPolicy="NEVER" layoutX="25.0" layoutY="35.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
+         <content>
+            <VBox fx:id="chatContainer" prefHeight="313.0" prefWidth="461.0" />
+         </content>
+      </ScrollPane>
     <TextField fx:id="txtInput" layoutX="26.0" layoutY="394.0" prefHeight="27.0" prefWidth="378.0" />
     <Button fx:id="btnSend" layoutX="412.0" layoutY="393.0" mnemonicParsing="false" onAction="#onSendMessage" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="27.0" prefWidth="69.0" stylesheets="@../css/buttons.css" text="Send">
          <font>
@@ -129,13 +136,12 @@
             </Label>
          </children>
       </Group>
-      <Button fx:id="startbtn" layoutX="186.0" layoutY="204.0" mnemonicParsing="false" onAction="#onStart" stylesheets="@../css/buttons.css" text="Start the Conversation!" />
-      <Button fx:id="contbtn" layoutX="182.0" layoutY="204.0" mnemonicParsing="false" onAction="#onContinue" stylesheets="@../css/buttons.css" text="Continue the Conversation!" />
       <ImageView fx:id="mapButtonImage" fitHeight="79.0" fitWidth="97.0" layoutX="7.0" layoutY="513.0" onMouseClicked="#handleOpenMap" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/mapIcon.png" />
          </image>
       </ImageView>
+      <Label fx:id="thinkingLabel" layoutX="172.0" layoutY="535.0" />
 
   </children>
 </AnchorPane>

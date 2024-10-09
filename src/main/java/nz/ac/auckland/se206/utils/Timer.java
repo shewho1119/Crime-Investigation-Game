@@ -11,9 +11,9 @@ import nz.ac.auckland.se206.controllers.MakingGuessController;
 
 /** A timer class for the game. */
 public class Timer {
+  private static GameStateContext context = GameStateContext.getInstance();
 
   private final int totalTime;
-  private GameStateContext context;
   private int timeRemaining;
   private String timerName;
   private Timeline timeline;
@@ -25,7 +25,6 @@ public class Timer {
    * @param context the context of the game state
    */
   public Timer(int seconds, GameStateContext context, String timerName) {
-    this.context = context;
     this.timeRemaining = seconds;
     this.timerName = timerName;
     this.totalTime = seconds;
@@ -59,13 +58,25 @@ public class Timer {
   private void onTimerFinished() {
     // Check which timer has finished
     if (timerName.equals("roomTimer")) {
-      // If the room timer has finished, transition to the makingGuess view
-      Platform.runLater(
-          () -> {
-            // Stop the timer and transition to the guessing state
-            App.setRoot("makingGuess");
-            context.setState(context.getGuessingState());
-          });
+      Boolean readyToGuess = !context.checkGuessRequirements().contains("false");
+      if (readyToGuess) {
+        // If the room timer has finished and they have met the requirements, transition to the
+        // makingGuess view
+        Platform.runLater(
+            () -> {
+              // Stop the timer and transition to the guessing state
+              App.setRoot("makingGuess");
+              context.setState(context.getGuessingState());
+            });
+      } else {
+        // If the room timer has finished and they have not met the requirements, transition to loss
+        Platform.runLater(
+            () -> {
+              // Stop the timer and transition to the guessing state
+              App.setRoot("gameOverLoss");
+              context.setState(context.getGameOverState());
+            });
+      }
     } else if (timerName.equals("guessTimer")) {
       // If the guess timer has finished, submit the guess and transition to the gameover view
       MakingGuessController controller = MakingGuessController.getInstance();
