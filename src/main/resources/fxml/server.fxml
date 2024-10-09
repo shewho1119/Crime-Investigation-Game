@@ -49,7 +49,7 @@
     <Rectangle fx:id="server1" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="49.0" layoutX="434.0" layoutY="390.0" onMouseClicked="#accessTable" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.3" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="114.0" />
 
     <!-- TableView for Names, IDs, and Passwords (initially hidden) -->
-    <TableView fx:id="tableView" layoutX="95.0" layoutY="94.0" prefHeight="411.0" prefWidth="600.0" visible="false">
+    <TableView fx:id="tableView" layoutX="95.0" layoutY="94.0" prefHeight="411.0" prefWidth="600.0" stylesheets="@../css/table.css" visible="false">
       <columns>
         <TableColumn fx:id="nameColumn" prefWidth="200.0" text="Name" />
         <TableColumn fx:id="idColumn" prefWidth="200.0" text="ID" />

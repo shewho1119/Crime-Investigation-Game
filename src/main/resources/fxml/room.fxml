@@ -33,7 +33,7 @@
             <Image url="@../images/computerglow.PNG" />
          </image>
       </ImageView>
-      <ImageView fx:id="logglow" fitHeight="48.0" fitWidth="51.0" layoutX="493.0" layoutY="186.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="logglow" fitHeight="55.0" fitWidth="61.0" layoutX="489.0" layoutY="180.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/logglow.PNG" />
          </image>
@@ -123,7 +123,7 @@
       </Label>
       <Button fx:id="btnExit" layoutX="31.0" layoutY="20.0" mnemonicParsing="false" onAction="#onExitClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
          <font>
-            <Font name="System Bold" size="12.0" />
+            <Font name="Bank Gothic Light BT" size="12.0" />
          </font>
       </Button>
       <Label fx:id="guessRequirementsLabel" alignment="CENTER" layoutX="68.0" layoutY="398.0" prefHeight="78.0" prefWidth="645.0" textAlignment="CENTER" textFill="WHITE" visible="false" wrapText="true">
@@ -146,5 +146,26 @@
             </Label>
          </children>
       </Group>
+      <Pane fx:id="btnMute" layoutX="6.0" layoutY="8.0" onMouseClicked="#onMute" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="50.0" prefWidth="67.0">
+         <children>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#5ca494" height="50.0" layoutX="2.0" layoutY="1.0" stroke="WHITE" strokeWidth="4.0" width="61.0" />
+            <ImageView fx:id="unmutedIcon" fitHeight="55.0" fitWidth="50.0" layoutX="8.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/Audio.png" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="mutedIcon" fitHeight="55.0" fitWidth="50.0" layoutX="6.0" layoutY="4.0" pickOnBounds="true" preserveRatio="true" visible="false">
+               <image>
+                  <Image url="@../images/MuteAudio.png" />
+               </image>
+            </ImageView>
+         </children>
+      </Pane>
+      <Rectangle fx:id="skipIntroBackground" arcHeight="5.0" arcWidth="5.0" fill="#5ca494" height="37.0" layoutX="654.0" layoutY="402.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="117.0" />
+      <ImageView fx:id="skipIntroButton" fitHeight="46.0" fitWidth="125.0" layoutX="650.0" layoutY="398.0" onMouseClicked="#onSkipIntro" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/skipIntro.png" />
+         </image>
+      </ImageView>
    </children>
 </Pane>

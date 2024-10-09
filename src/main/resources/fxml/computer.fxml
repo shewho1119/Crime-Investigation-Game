@@ -37,7 +37,7 @@
       <TextField fx:id="txtFieldPass" layoutX="333.0" layoutY="233.0" promptText="Password..." />
       <Button fx:id="btnLogIn" layoutX="373.0" layoutY="285.0" mnemonicParsing="false" onAction="#onLogIn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" stylesheets="@../css/buttons.css" text="Log In" />
       
-      <TableView fx:id="tableView" layoutX="175.0" layoutY="161.0" prefHeight="189.0" prefWidth="470.0" visible="false">
+      <TableView fx:id="tableView" layoutX="175.0" layoutY="161.0" prefHeight="189.0" prefWidth="470.0" stylesheets="@../css/table.css" visible="false">
          <columns>
             <TableColumn fx:id="dateColumn" text="Date" />
             <TableColumn fx:id="timeColumn" text="Time" />
