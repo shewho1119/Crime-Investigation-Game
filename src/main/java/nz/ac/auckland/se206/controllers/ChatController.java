@@ -1,7 +1,9 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javafx.animation.FadeTransition;
 import javafx.animation.KeyFrame;
@@ -47,22 +49,31 @@ public class ChatController {
   private static String cleanerStartMessage =
       "You: Hi, I need to ask you some questions about a recent theft involving a revolutionary"
           + " prototype.\n\n";
-  private static String cleanerChatHistory = cleanerStartMessage;
+  //private static String cleanerChatHistory = cleanerStartMessage;
   private static String managerStartMessage =
       "You: Hi, I just need a moment of your time to ask about the missing prototype stolen from"
           + " Abble.\n\n";
-  private static String managerChatHistory = managerStartMessage;
+  //private static String managerChatHistory = managerStartMessage;
   private static String rivalStartMessage =
       "You: We’re investigating the theft of a prototype, and I need to speak with you"
           + " briefly.\n\n";
 
-  private static String rivalChatHistory = rivalStartMessage;
+  //private static String rivalChatHistory = rivalStartMessage;
+
+// Update the history variables to store List<ChatMessageData>
+private static List<ChatMessageData> cleanerChatHistory = new ArrayList<>();
+private static List<ChatMessageData> managerChatHistory = new ArrayList<>();
+private static List<ChatMessageData> rivalChatHistory = new ArrayList<>();
 
   // Static method
   public static void clearChatHistory() {
-    cleanerChatHistory = cleanerStartMessage;
-    managerChatHistory = managerStartMessage;
-    rivalChatHistory = rivalStartMessage;
+    //cleanerChatHistory = cleanerStartMessage;
+    //managerChatHistory = managerStartMessage;
+    //rivalChatHistory = rivalStartMessage;
+
+    cleanerChatHistory.clear();
+    managerChatHistory.clear();
+    rivalChatHistory.clear();
   }
 
   @FXML private AnchorPane mapButtonPane;
@@ -160,25 +171,31 @@ public class ChatController {
     // Append user's message to the chat container
     addMessageToChat(message, true);
 
+    // Add message to the respective chat history with metadata
+    ChatMessageData userMessage = new ChatMessageData(message, true);
+
+
     startThinking(); //start thinking after the response
 
     switch (profession) {
       case "Cleaner":
-        cleanerChatHistory += message + "\n\n";
+        //cleanerChatHistory += message + "\n\n";
+        cleanerChatHistory.add(userMessage);
         updateCleanerImage();
         break;
       case "Manager":
-        managerChatHistory += message + "\n\n";
+        //managerChatHistory += message + "\n\n";
+        managerChatHistory.add(userMessage);
         updateManagerImage();
         break;
       case "Rival":
-        rivalChatHistory += message + "\n\n";
+        //rivalChatHistory += message + "\n\n";
+        rivalChatHistory.add(userMessage);
         updateRivalImage();
         break;
     }
 
     ChatMessage msg = new ChatMessage("user", message);
-
     appendUserMessage(msg);
 
     Task<Void> task =
@@ -381,7 +398,24 @@ public class ChatController {
   public void setProfession(String profession) {
     // Set the profession and initialize the chat completion request
     this.profession = profession;
-    boolean firstInteraction = true;
+    boolean firstInteraction = false;
+
+    // Check the chat history based on the profession to determine if it's the first interaction
+    switch (profession) {
+      case "Cleaner":
+          firstInteraction = cleanerChatHistory.isEmpty(); // first interaction if history is empty
+          break;
+      case "Manager":
+          firstInteraction = managerChatHistory.isEmpty();
+          break;
+      case "Rival":
+          firstInteraction = rivalChatHistory.isEmpty();
+          break;
+  }
+
+    // Clear the chat container for a fresh display
+    chatContainer.getChildren().clear();
+
 
     switch (profession) {
       case "Cleaner":
@@ -629,11 +663,32 @@ public class ChatController {
    *
    * @param message the chat message to append
    */
-  private void appendChatHistory(String chatHistory) {
+  private void appendChatHistory(List<ChatMessageData> chatHistory) {
     if (chatHistory.equals("")) {
       return;
     }
-    txtaChat.appendText(chatHistory);
+    //txtaChat.appendText(chatHistory);
+
+    if (chatHistory.isEmpty()) {
+      return;
+  }
+  
+
+    // Split the chat history into lines (messages)
+    //String[] messages = chatHistory.split("\n\n");
+
+    //for (String message : messages) {
+        // Determine if the message was from the user (if it starts with "You: ")
+      //  boolean isUser = message.startsWith("You: ");
+        //addMessageToChat(message, isUser); // Add each message to the chat container
+    //}
+
+    // Clear the current chat display
+    chatContainer.getChildren().clear();
+
+    for (ChatMessageData chatMessageData : chatHistory) {
+        addMessageToChat(chatMessageData.getMessage(), chatMessageData.isUser());
+    }
   }
 
   /**
@@ -651,18 +706,24 @@ public class ChatController {
     // Appends the message with a typing animation
     String content = msg.getContent();
 
+    // Add GPT's message to the chat history with metadata (isUser = false)
+    ChatMessageData gptMessage = new ChatMessageData(content, false);
+
     btnSend.setDisable(false);
 
     // Append the message to the chat history
     switch (profession) {
       case "Cleaner":
-        cleanerChatHistory += content + "\n\n";
+        //cleanerChatHistory += content + "\n\n";
+        cleanerChatHistory.add(gptMessage);
         break;
       case "Manager":
-        managerChatHistory += content + "\n\n";
+        //managerChatHistory += content + "\n\n";
+        managerChatHistory.add(gptMessage);
         break;
       case "Rival":
-        rivalChatHistory += content + "\n\n";
+        //rivalChatHistory += content + "\n\n";
+        rivalChatHistory.add(gptMessage);
         break;
     }
 
@@ -809,7 +870,7 @@ public class ChatController {
    * @param profession the profession to get the chat history for
    * @return the chat history for the given profession
    */
-  public String getChatHistory(String profession) {
+  public List<ChatMessageData> getChatHistory(String profession) {
     switch (profession) {
       case "Cleaner":
         return cleanerChatHistory; // return the chat history of cleaner
@@ -818,7 +879,7 @@ public class ChatController {
       case "Rival":
         return rivalChatHistory; // return the chat history of rival
       default:
-        return "";
+        return new ArrayList<>(); // return an empty list if the profession is invalid
     }
   }
 }

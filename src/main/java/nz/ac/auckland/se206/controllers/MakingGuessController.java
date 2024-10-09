@@ -225,18 +225,49 @@ public class MakingGuessController {
     btnCloseChat.setVisible(true);
     chatLog.clear();
 
-    // Display the chat log for the clicked person
+    List<ChatMessageData> chatHistory = null;
+
+    // Get the chat history based on the clicked person (rectangle)
     switch (clickedRectangle.getId()) {
-      case "rectManager":
-        chatLog.setText(chatController.getChatHistory("Manager"));
-        break;
-      case "rectCleaner":
-        chatLog.setText(chatController.getChatHistory("Cleaner"));
-        break;
-      case "rectNewEmployee":
-        chatLog.setText(chatController.getChatHistory("Rival"));
-        break;
+        case "rectManager":
+            chatHistory = chatController.getChatHistory("Manager");
+            break;
+        case "rectCleaner":
+            chatHistory = chatController.getChatHistory("Cleaner");
+            break;
+        case "rectNewEmployee":
+            chatHistory = chatController.getChatHistory("Rival");
+            break;
     }
+
+    // Convert the chat history into a displayable format
+    if (chatHistory != null) {
+      StringBuilder chatHistoryText = new StringBuilder();
+      for (ChatMessageData messageData : chatHistory) {
+          // Format the chat message based on whether it's from the user or suspect
+          if (messageData.isUser()) {
+              chatHistoryText.append("You: ").append(messageData.getMessage()).append("\n\n");
+          } else {
+              chatHistoryText.append("Suspect: ").append(messageData.getMessage()).append("\n\n");
+          }
+      }
+
+      // Set the formatted chat history to the TextArea
+      chatLog.setText(chatHistoryText.toString());
+  }
+
+    // Display the chat log for the clicked person
+    //switch (clickedRectangle.getId()) {
+     // case "rectManager":
+     //   chatLog.setText(chatController.getChatHistory("Manager"));
+      //  break;
+     // case "rectCleaner":
+     //   chatLog.setText(chatController.getChatHistory("Cleaner"));
+     //   break;
+     // case "rectNewEmployee":
+     //   chatLog.setText(chatController.getChatHistory("Rival"));
+     //   break;
+    //}
   }
 
   /**
