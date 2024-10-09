@@ -1,23 +1,21 @@
 package nz.ac.auckland.se206.utils;
 
-import java.io.File;
 import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.controllers.MakingGuessController;
 
 /** A timer class for the game. */
 public class Timer {
+  private static GameStateContext context = GameStateContext.getInstance();
 
-  private GameStateContext context;
-  private int timeRemaining;
   private final int totalTime;
-  private MediaPlayer mediaPlayer;
+  private int timeRemaining;
+  private String timerName;
   private Timeline timeline;
 
   /**
@@ -26,10 +24,10 @@ public class Timer {
    * @param seconds the number of seconds for the timer
    * @param context the context of the game state
    */
-  public Timer(int seconds, GameStateContext context) {
+  public Timer(int seconds, GameStateContext context, String timerName) {
     this.timeRemaining = seconds;
+    this.timerName = timerName;
     this.totalTime = seconds;
-    this.context = context;
     timeline =
         new Timeline(
             new KeyFrame(
@@ -58,16 +56,41 @@ public class Timer {
 
   /** When the timer finishes, the root view is set to makingGuess and the guessing state is set. */
   private void onTimerFinished() {
-    Platform.runLater(
-        () -> {
-          try {
-            App.setRoot("makingGuess");
-          } catch (IOException e) {
-            e.printStackTrace();
-          }
-          playMedia("src\\main\\resources\\sounds\\timesUp.mp3");
-          context.setState(context.getGuessingState());
-        });
+    // Check which timer has finished
+    if (timerName.equals("roomTimer")) {
+      Boolean readyToGuess = !context.checkGuessRequirements().contains("false");
+      if (readyToGuess) {
+        // If the room timer has finished and they have met the requirements, transition to the
+        // makingGuess view
+        Platform.runLater(
+            () -> {
+              // Stop the timer and transition to the guessing state
+              App.setRoot("makingGuess");
+              context.setState(context.getGuessingState());
+            });
+      } else {
+        // If the room timer has finished and they have not met the requirements, transition to loss
+        Platform.runLater(
+            () -> {
+              // Stop the timer and transition to the guessing state
+              App.setRoot("gameOverLoss");
+              context.setState(context.getGameOverState());
+            });
+      }
+    } else if (timerName.equals("guessTimer")) {
+      // If the guess timer has finished, submit the guess and transition to the gameover view
+      MakingGuessController controller = MakingGuessController.getInstance();
+      if (controller != null) {
+        try {
+          // Submit the guess
+          controller.onSubmitGuess();
+        } catch (IOException e) {
+          e.printStackTrace();
+        }
+      } else {
+        System.err.println("Controller instance is null.");
+      }
+    }
   }
 
   /**
@@ -93,17 +116,6 @@ public class Timer {
     int minutes = totalSeconds / 60;
     int seconds = totalSeconds % 60;
     return String.format("%02d:%02d", minutes, seconds);
-  }
-
-  /**
-   * Method to play mp3 files.
-   *
-   * @param path the path of the mp3 file
-   */
-  private void playMedia(String path) {
-    Media media = new Media(new File(path).toURI().toString());
-    mediaPlayer = new MediaPlayer(media);
-    mediaPlayer.play();
   }
 
   /** Stops the timer. */

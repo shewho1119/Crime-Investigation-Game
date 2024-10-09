@@ -13,18 +13,19 @@ import javafx.application.Platform;
 import javafx.concurrent.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
-import javafx.scene.effect.ColorAdjust;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
@@ -37,76 +38,65 @@ import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ChatController {
-
+  // Static field
   private static GameStateContext context = GameStateContext.getInstance();
-  private static String cleanerStartMessage =
-      "Hi, I need to ask you some questions about a recent theft involving a revolutionary"
-          + " prototype.\n\n";
-  private static String cleanerChatHistory = cleanerStartMessage;
-  private static String managerStartMessage =
-      "Hi, I just need a moment of your time to ask about the missing prototype stolen from"
-          + " Abble.\n\n";
-  private static String managerChatHistory = managerStartMessage;
-  private static String rivalStartMessage =
-      "We’re investigating the theft of a prototype, and I need to speak with you"
-          + " briefly.\n\n";
+  private static String cleanerChatStart =
+      "Hi, I am the cleaner for Abble, Amy Moore. I'm the one who found and reported the missing"
+          + " drive, what can I do to help?\n\n";
+  private static String cleanerChatHistory = cleanerChatStart;
+  private static String managerChatStart =
+      "Hello, I am Timothy Cooke a manager here at Abble. How can I help you?\n\n";
+  private static String managerChatHistory = managerChatStart;
+  private static String rivalChatStart = "Hi, I'm David Brown, what's going on? \n\n";
+  private static String rivalChatHistory = rivalChatStart;
 
-  private static String rivalChatHistory = rivalStartMessage;
+  // Static method
+  public static void clearChatHistory() {
+    cleanerChatHistory = cleanerChatStart;
+    managerChatHistory = managerChatStart;
+    rivalChatHistory = rivalChatStart;
+  }
 
   @FXML private AnchorPane mapButtonPane;
-  @FXML private TextArea txtaChat;
-  @FXML private TextField txtInput;
+  @FXML private Arc arcTimer31;
+  @FXML private Arc arcTimer32;
+  @FXML private Arc arcTimer33;
+  @FXML private Arc arcTimer34;
+  @FXML private Arc arcTimer35;
   @FXML private Button btnSend;
-  @FXML private Label timerLabel3;
-  @FXML
-  private ImageView cleanerImage,
-      managerImage,
-      manager_initial,
-      manager1,
-      manager2,
-      manager3,
-      manager4,
-      rival_initial,
-      rival1,
-      rival2,
-      rival3,
-      rival4,
-      cleaner_initial,
-      cleaner1,
-      cleaner2,
-      cleaner3,
-      cleaner4,
-      rivalImage,
-      mapButtonImage;
-  @FXML private Arc arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35;
-  @FXML private Button startbtn;
-  @FXML private Button contbtn;
+  @FXML private ImageView cleaner1;
+  @FXML private ImageView cleaner2;
+  @FXML private ImageView cleaner3;
+  @FXML private ImageView cleaner4;
+  @FXML private ImageView cleanerImage;
+  @FXML private ImageView cleanerInitial;
+  @FXML private ImageView mapButtonImage;
+  @FXML private ImageView manager1;
+  @FXML private ImageView manager2;
+  @FXML private ImageView manager3;
+  @FXML private ImageView manager4;
+  @FXML private ImageView managerImage;
+  @FXML private ImageView managerInitial;
+  @FXML private ImageView rival1;
+  @FXML private ImageView rival2;
+  @FXML private ImageView rival3;
+  @FXML private ImageView rival4;
+  @FXML private ImageView rivalImage;
+  @FXML private ImageView rivalInitial;
   @FXML private ImageView speechbubble;
+  @FXML private Label timerLabel3;
+  @FXML private TextField txtInput;
+  @FXML private ScrollPane vBoxScrollPane;
+  @FXML private VBox chatContainer;
+  @FXML private HBox thinkingBox;
 
   private ChatCompletionRequest chatCompletionRequest;
+  private int imageIndex = 0;
   private String profession;
   private Timeline thinkingTimeline;
-  private boolean isThinking;
-
-  // Counters to track the current image index for each suspect
-  private int cleanerImageIndex = 0;
-  private int managerImageIndex = 0;
-  private int rivalImageIndex = 0;
-
-  // Variables to track if it's the first visit to each suspect
-  private boolean hasVisitedCleaner = false;
-  private boolean hasVisitedManager = false;
-  private boolean hasVisitedRival = false;
-
-  public static void clearChatHistory() {
-    cleanerChatHistory = cleanerStartMessage;
-    managerChatHistory = managerStartMessage;
-    rivalChatHistory = rivalStartMessage;
-  }
 
   /**
    * Initializes the chat controller. Sets the label for the timer.
@@ -118,18 +108,14 @@ public class ChatController {
     TimeManager.setLabel(timerLabel3);
     TimeManager.setArcs(arcTimer31, arcTimer32, arcTimer33, arcTimer34, arcTimer35);
 
-    // Initially hide the conversation elements
-    txtaChat.setVisible(false);
-    speechbubble.setVisible(false);
-    txtInput.setVisible(false);
-    btnSend.setVisible(false);
-    contbtn.setVisible(false);
-    startbtn.setVisible(false);
+    speechbubble.setVisible(true);
+    txtInput.setVisible(true);
+    btnSend.setVisible(true);
+    chatContainer.setVisible(true);
+    vBoxScrollPane.setVisible(true);
+    vBoxScrollPane.setVvalue(1.0);
 
-    ColorAdjust colorAdjust = new ColorAdjust();
-    colorAdjust.setSaturation(-1);
-    mapButtonImage.setEffect(colorAdjust);
-    addMapButtonHoverEffect(mapButtonPane, mapButtonImage);
+    addMapButtonHoverEffect(mapButtonImage);
 
     txtInput.setOnKeyPressed(
         event -> {
@@ -141,40 +127,6 @@ public class ChatController {
             }
           }
         });
-
-    txtaChat.setStyle("-fx-background-color: white;");
-  }
-
-  /**
-   * Handles the start of the conversation.
-   *
-   * <p>This method makes the chat elements visible and hides the start button.
-   */
-  @FXML
-  private void onStart(ActionEvent event) {
-    // Make chat-related elements visible and interactive
-    enableChatElements();
-    txtaChat.setVisible(true);
-    speechbubble.setVisible(true);
-    txtInput.setVisible(true);
-    btnSend.setVisible(true);
-
-    // Hide the start button
-    startbtn.setVisible(false);
-  }
-
-  /**
-   * Handles the action of continuing the conversation after revisiting.
-   *
-   * @param event the action event triggered by the continue button
-   */
-  @FXML
-  private void onContinue(ActionEvent event) {
-    // Enable chat elements and allow the user to continue the conversation
-    enableChatElements();
-
-    // Hide the continue button
-    contbtn.setVisible(false);
   }
 
   /**
@@ -195,47 +147,106 @@ public class ChatController {
     switch (profession) {
       case "Cleaner":
         cleanerChatHistory += message + "\n\n";
-        updateCleanerImage();
+        updateImage();
         break;
       case "Manager":
         managerChatHistory += message + "\n\n";
-        updateManagerImage();
+        updateImage();
         break;
       case "Rival":
         rivalChatHistory += message + "\n\n";
-        updateRivalImage();
+        updateImage();
         break;
     }
 
-    ChatMessage msg = new ChatMessage("user", message);
-
-    appendUserMessage(msg);
-
-    Task<Void> task =
-        new Task<Void>() {
-          @Override
-          protected Void call() throws Exception {
-            try {
-              runGpt(msg);
-            } catch (ApiProxyException e) {
-              e.printStackTrace();
-            }
-            return null;
-          }
-        };
-
-    btnSend.setDisable(true);
-    startThinking(txtaChat);
-    new Thread(task).start();
+    addUserMessage(message);
   }
 
-  /// Method to cycle through the cleaner images
-  private void updateCleanerImage() {
-    ImageView currentImage = getCleanerCurrentImage();
-    cleanerImageIndex = (cleanerImageIndex + 1) % 4;
-    ImageView nextImage = getCleanerCurrentImage();
+  /**
+   * Adds a pop-out hover effect to an anchor pane.
+   *
+   * @param anchorPane The anchor pane to apply the hover effect.
+   * @param imageView The image view to apply the hover effect.
+   */
+  private void addMapButtonHoverEffect(ImageView imageView) {
+    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), imageView);
 
-    // Make sure the next image starts invisible
+    scaleTransition.setFromX(1.0); // start 1.0 in x direction
+    scaleTransition.setFromY(1.0); // start 1.0 in y direction
+
+    // Increase the scale of the image view when hovered
+    imageView.setOnMouseEntered(
+        event -> {
+          scaleTransition.setToX(1.05); // increased it by 1.05 times in x direction
+          scaleTransition.setToY(1.05); // increased it by 1.05 times in y direction
+          scaleTransition.playFromStart();
+          Node node = (Node) event.getSource(); // get the source of the event
+          node.setCursor(Cursor.HAND); // set the cursor to hand
+        });
+
+    // Reset the scale of the image view when exited
+    imageView.setOnMouseExited(
+        event -> {
+          // reset the scale of the image view
+          scaleTransition.setToX(1.0);
+          scaleTransition.setToY(1.0);
+          scaleTransition.playFromStart();
+          Node node = (Node) event.getSource(); // get the source of the event
+          node.setCursor(Cursor.DEFAULT); // set the cursor to default
+        });
+  }
+
+  private ImageView getCurrentImage() {
+    switch (profession) {
+      case "Cleaner":
+        switch (imageIndex) {
+          case 0:
+            return cleaner1;
+          case 1:
+            return cleaner2;
+          case 2:
+            return cleaner3;
+          case 3:
+            return cleaner4;
+          default:
+            return cleanerInitial;
+        }
+      case "Manager":
+        switch (imageIndex) {
+          case 0:
+            return manager1;
+          case 1:
+            return manager2;
+          case 2:
+            return manager3;
+          case 3:
+            return manager4;
+          default:
+            return managerInitial;
+        }
+      case "Rival":
+        switch (imageIndex) {
+          case 0:
+            return rival1;
+          case 1:
+            return rival2;
+          case 2:
+            return rival3;
+          case 3:
+            return rival4;
+          default:
+            return rivalInitial;
+        }
+      default:
+        return cleanerInitial;
+    }
+  }
+
+  private void updateImage() {
+    ImageView currentImage = getCurrentImage();
+    imageIndex = (imageIndex + 1) % 5;
+    ImageView nextImage = getCurrentImage();
+
     nextImage.setVisible(true);
     nextImage.setOpacity(0);
 
@@ -257,102 +268,18 @@ public class ChatController {
 
     // Play both transitions simultaneously
     fadeOut.play();
-    cleaner_initial.setVisible(false);
-    fadeIn.play();
-  }
-
-  // Helper method to get the current cleaner ImageView based on the index
-  private ImageView getCleanerCurrentImage() {
-    switch (cleanerImageIndex) {
-      case 0:
-        return cleaner1;
-      case 1:
-        return cleaner2;
-      case 2:
-        return cleaner3;
-      case 3:
-        return cleaner4;
-      default:
-        return cleaner_initial;
+    switch (profession) {
+      case "Cleaner":
+        cleanerInitial.setVisible(false);
+        break;
+      case "Manager":
+        managerInitial.setVisible(false);
+        break;
+      case "Rival":
+        rivalInitial.setVisible(false);
+        break;
     }
-  }
-
-  // Method to cycle through the manager images
-  private void updateManagerImage() {
-    ImageView currentImage = getManagerCurrentImage();
-    managerImageIndex = (managerImageIndex + 1) % 4;
-    ImageView nextImage = getManagerCurrentImage();
-
-    nextImage.setVisible(true);
-    nextImage.setOpacity(0);
-
-    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
-    fadeOut.setFromValue(1.0);
-    fadeOut.setToValue(0.0);
-
-    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
-    fadeIn.setFromValue(0.0);
-    fadeIn.setToValue(1.0);
-
-    fadeOut.setOnFinished(event -> currentImage.setVisible(false));
-
-    fadeOut.play();
-    manager_initial.setVisible(false);
     fadeIn.play();
-  }
-
-  private ImageView getManagerCurrentImage() {
-    switch (managerImageIndex) {
-      case 0:
-        return manager1;
-      case 1:
-        return manager2;
-      case 2:
-        return manager3;
-      case 3:
-        return manager4;
-      default:
-        return manager_initial;
-    }
-  }
-
-  // Method to cycle through the rival images
-  private void updateRivalImage() {
-    ImageView currentImage = getRivalCurrentImage();
-    rivalImageIndex = (rivalImageIndex + 1) % 4;
-    ImageView nextImage = getRivalCurrentImage();
-
-    nextImage.setVisible(true);
-    nextImage.setOpacity(0);
-
-    FadeTransition fadeOut = new FadeTransition(Duration.millis(500), currentImage);
-    fadeOut.setFromValue(1.0);
-    fadeOut.setToValue(0.0);
-
-    FadeTransition fadeIn = new FadeTransition(Duration.millis(500), nextImage);
-    fadeIn.setFromValue(0.0);
-    fadeIn.setToValue(1.0);
-
-    fadeOut.setOnFinished(event -> currentImage.setVisible(false));
-
-    fadeOut.play();
-    rival_initial.setVisible(false);
-    fadeIn.play();
-  }
-
-  private ImageView getRivalCurrentImage() {
-    switch (rivalImageIndex) {
-      case 0:
-        return rival1;
-      case 1:
-        return rival2;
-      case 2:
-        return rival3;
-      case 3:
-        return rival4;
-      default:
-        return rival_initial;
-    }
   }
 
   /**
@@ -365,26 +292,6 @@ public class ChatController {
   @FXML
   private void handleOpenMap(MouseEvent event) throws ApiProxyException, IOException {
     App.setRoot("map");
-  }
-
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
-  }
-
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
   }
 
   @FXML
@@ -415,120 +322,11 @@ public class ChatController {
    * @param profession the profession to set
    */
   public void setProfession(String profession) {
+    // Set the profession and initialize the chat completion request
     this.profession = profession;
-    boolean firstInteraction = true;
-
-    switch (profession) {
-      case "Cleaner":
-        cleanerImage.setVisible(true);
-        cleaner_initial.setVisible(true);
-        playPopOutAnimation(cleaner_initial);
-        cleaner1.setVisible(false);
-        cleaner2.setVisible(false);
-        cleaner3.setVisible(false);
-        cleaner4.setVisible(false);
-        managerImage.setVisible(false);
-        manager_initial.setVisible(false);
-        manager1.setVisible(false);
-        manager2.setVisible(false);
-        manager3.setVisible(false);
-        manager4.setVisible(false);
-        rivalImage.setVisible(false);
-        rival_initial.setVisible(false);
-        rival1.setVisible(false);
-        rival2.setVisible(false);
-        rival3.setVisible(false);
-        rival4.setVisible(false);
-        appendChatHistory(cleanerChatHistory);
-        if (!cleanerChatHistory.equals(cleanerStartMessage)) {
-          firstInteraction = false;
-          hasVisitedCleaner = true;
-        }
-        break;
-      case "Manager":
-        cleanerImage.setVisible(false);
-        cleaner_initial.setVisible(false);
-        cleaner1.setVisible(false);
-        cleaner2.setVisible(false);
-        cleaner3.setVisible(false);
-        cleaner4.setVisible(false);
-        managerImage.setVisible(true);
-        manager_initial.setVisible(true);
-        playPopOutAnimation(manager_initial);
-        manager1.setVisible(false);
-        manager2.setVisible(false);
-        manager3.setVisible(false);
-        manager4.setVisible(false);
-        rivalImage.setVisible(false);
-        rival_initial.setVisible(false);
-        rival1.setVisible(false);
-        rival2.setVisible(false);
-        rival3.setVisible(false);
-        rival4.setVisible(false);
-        appendChatHistory(managerChatHistory);
-        if (!managerChatHistory.equals(managerStartMessage)) {
-          firstInteraction = false;
-          hasVisitedManager = true;
-        }
-        break;
-      case "Rival":
-        cleanerImage.setVisible(false);
-        cleaner_initial.setVisible(false);
-        cleaner1.setVisible(false);
-        cleaner2.setVisible(false);
-        cleaner3.setVisible(false);
-        cleaner4.setVisible(false);
-        managerImage.setVisible(false);
-        manager_initial.setVisible(false);
-        manager1.setVisible(false);
-        manager2.setVisible(false);
-        manager3.setVisible(false);
-        manager4.setVisible(false);
-        rivalImage.setVisible(true);
-        rival_initial.setVisible(true);
-        playPopOutAnimation(rival_initial);
-        rival1.setVisible(false);
-        rival2.setVisible(false);
-        rival3.setVisible(false);
-        rival4.setVisible(false);
-        appendChatHistory(rivalChatHistory);
-        if (!rivalChatHistory.equals(rivalStartMessage)) {
-          firstInteraction = false;
-          hasVisitedRival = true;
-        }
-        break;
-    }
-
-    switch (profession) {
-      case "Cleaner":
-        if (!hasVisitedCleaner) {
-          showStartButton();
-          // hasVisitedCleaner = true;
-        } else {
-          showContinueButton();
-        }
-        break;
-
-      case "Manager":
-        if (!hasVisitedManager) {
-          showStartButton();
-          // hasVisitedManager = true;
-        } else {
-          showContinueButton();
-        }
-        break;
-
-      case "Rival":
-        if (!hasVisitedRival) {
-          showStartButton();
-          // hasVisitedRival = true;
-        } else {
-          showContinueButton();
-        }
-        break;
-    }
 
     try {
+      // Initialize the ChatCompletionRequest with the API configuration
       ApiProxyConfig config = ApiProxyConfig.readConfig();
       chatCompletionRequest =
           new ChatCompletionRequest(config)
@@ -536,71 +334,97 @@ public class ChatController {
               .setTemperature(0.2)
               .setTopP(0.5)
               .setMaxTokens(100);
-
-      if (firstInteraction) {
-        Task<Void> task =
-            new Task<Void>() {
-              @Override
-              protected Void call() throws Exception {
-                try {
-                  runGpt(new ChatMessage("system", getSystemPrompt()));
-                } catch (ApiProxyException e) {
-                  e.printStackTrace();
-                }
-                return null;
+      Task<Void> task =
+          new Task<Void>() {
+            @Override
+            protected Void call() throws Exception {
+              try {
+                runGpt(new ChatMessage("system", getSystemPrompt()), null);
+              } catch (ApiProxyException e) {
+                e.printStackTrace();
               }
-            };
+              return null;
+            }
+          };
 
-        btnSend.setDisable(true);
-        startThinking(txtaChat);
-        new Thread(task).start();
-      }
+      new Thread(task).start();
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
+
+    switch (profession) {
+      case "Cleaner":
+        cleanerImage.setVisible(true);
+        cleanerInitial.setVisible(true);
+        playPopOutAnimation(cleanerInitial);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
+        managerImage.setVisible(false);
+        managerInitial.setVisible(false);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
+        rivalImage.setVisible(false);
+        rivalInitial.setVisible(false);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
+        break;
+      case "Manager":
+        cleanerImage.setVisible(false);
+        cleanerInitial.setVisible(false);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
+        managerImage.setVisible(true);
+        managerInitial.setVisible(true);
+        playPopOutAnimation(managerInitial);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
+        rivalImage.setVisible(false);
+        rivalInitial.setVisible(false);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
+        break;
+      case "Rival":
+        cleanerImage.setVisible(false);
+        cleanerInitial.setVisible(false);
+        cleaner1.setVisible(false);
+        cleaner2.setVisible(false);
+        cleaner3.setVisible(false);
+        cleaner4.setVisible(false);
+        managerImage.setVisible(false);
+        managerInitial.setVisible(false);
+        manager1.setVisible(false);
+        manager2.setVisible(false);
+        manager3.setVisible(false);
+        manager4.setVisible(false);
+        rivalImage.setVisible(true);
+        rivalInitial.setVisible(true);
+        playPopOutAnimation(rivalInitial);
+        rival1.setVisible(false);
+        rival2.setVisible(false);
+        rival3.setVisible(false);
+        rival4.setVisible(false);
+        break;
+    }
+
+    addChatHistory();
   }
 
-  /** Show the start button when the player is visiting the suspect for the first time. */
-  private void showStartButton() {
-    startbtn.setVisible(true);
-    contbtn.setVisible(false);
-    disableChatElements(); // Initially disable the chat elements
-  }
-
-  /** Show the continue button when the player is revisiting the suspect. */
-  private void showContinueButton() {
-    contbtn.setVisible(true);
-    startbtn.setVisible(false);
-    disableChatElements(); // Make chat elements slightly transparent and disabled
-  }
-
-  /** Disables the chat elements and makes them slightly transparent. */
-  private void disableChatElements() {
-    txtaChat.setOpacity(0.5);
-    txtInput.setOpacity(0.5);
-    btnSend.setOpacity(0.5);
-    speechbubble.setOpacity(0.5);
-    txtaChat.setDisable(true);
-    txtInput.setDisable(true);
-    btnSend.setDisable(true);
-  }
-
-  /** Enables the chat elements and makes them fully visible. */
-  private void enableChatElements() {
-    txtaChat.setOpacity(1.0);
-    txtInput.setOpacity(1.0);
-    btnSend.setOpacity(1.0);
-    speechbubble.setOpacity(1.0);
-
-    // Make sure they are visible
-    txtaChat.setVisible(true);
-    txtInput.setVisible(true);
-    btnSend.setVisible(true);
-    speechbubble.setVisible(true);
-
-    txtaChat.setDisable(false);
-    txtInput.setDisable(false);
-    btnSend.setDisable(false);
+  private String getSystemPrompt() {
+    Map<String, String> map = new HashMap<>();
+    map.put("profession", profession);
+    return PromptEngineering.getPrompt("prompts/" + profession + ".txt", map);
   }
 
   /**
@@ -645,141 +469,32 @@ public class ChatController {
   }
 
   /**
-   * Adds a pop-out hover effect to an anchor pane.
-   *
-   * @param anchorPane The anchor pane to apply the hover effect.
-   * @param imageView The image view to apply the hover effect.
-   */
-  private void addMapButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
-    ColorAdjust colorAdjust = new ColorAdjust();
-
-    scaleTransition.setFromX(1.0);
-    scaleTransition.setFromY(1.0);
-
-    anchorPane.setOnMouseEntered(
-        event -> {
-          scaleTransition.setToX(1.05);
-          scaleTransition.setToY(1.05);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(0);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.HAND);
-        });
-
-    anchorPane.setOnMouseExited(
-        event -> {
-          scaleTransition.setToX(1.0);
-          scaleTransition.setToY(1.0);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(-1);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.DEFAULT);
-        });
-  }
-
-  /**
-   * Generates the system prompt based on the profession.
-   *
-   * @return the system prompt string
-   */
-  private String getSystemPrompt() {
-    Map<String, String> map = new HashMap<>();
-    map.put("profession", profession);
-    return PromptEngineering.getPrompt("prompts/" + profession + ".txt", map);
-  }
-
-  /**
-   * Appends a user message to the chat text area.
-   *
-   * @param message the chat message to append
-   */
-  private void appendUserMessage(ChatMessage message) {
-    txtaChat.appendText(message.getContent() + "\n\n");
-  }
-
-  /**
-   * Appends the chat history to the chat text area.
-   *
-   * @param message the chat message to append
-   */
-  private void appendChatHistory(String chatHistory) {
-    if (chatHistory.equals("")) {
-      return;
-    }
-    txtaChat.appendText(chatHistory);
-  }
-
-  /**
-   * Appends a GPT-generated chat message to the chat text area with a typing animation.
-   *
-   * @param msg the chat message to append
-   */
-  private void appendChatMessage(ChatMessage msg) {
-    Platform.runLater(() -> stopThinking(txtaChat, msg.getContent()));
-    String content = msg.getContent();
-
-    switch (profession) {
-      case "Cleaner":
-        cleanerChatHistory += content + "\n\n";
-        break;
-      case "Manager":
-        managerChatHistory += content + "\n\n";
-        break;
-      case "Rival":
-        rivalChatHistory += content + "\n\n";
-        break;
-    }
-
-    Timeline timeline = new Timeline();
-
-    for (int i = 0; i < content.length(); i++) {
-      char c = content.charAt(i);
-      KeyFrame keyFrame =
-          new KeyFrame(
-              Duration.millis(5 * i),
-              event -> {
-                if (c == '\n') {
-                  txtaChat.appendText("\n");
-                } else {
-                  txtaChat.appendText(String.valueOf(c));
-                }
-              });
-      timeline.getKeyFrames().add(keyFrame);
-    }
-
-    KeyFrame endFrame =
-        new KeyFrame(
-            Duration.millis(5 * content.length()),
-            event -> {
-              txtaChat.appendText("\n\n");
-              btnSend.setDisable(false);
-            });
-    timeline.getKeyFrames().add(endFrame);
-
-    timeline.play();
-  }
-
-  /**
    * Sends a message to the GPT model and retrieves the response.
    *
    * @param msg the chat message to process
    * @return the response chat message
    * @throws ApiProxyException if there is an error communicating with the API proxy
    */
-  private ChatMessage runGpt(ChatMessage msg) throws ApiProxyException {
+  private ChatMessage runGpt(ChatMessage msg, HBox textBox1) throws ApiProxyException {
     chatCompletionRequest.addMessage(msg);
     try {
+      // Send the message to the GPT model and retrieve the response
       ChatCompletionResult chatCompletionResult = chatCompletionRequest.execute();
       Choice result = chatCompletionResult.getChoices().iterator().next();
       chatCompletionRequest.addMessage(result.getChatMessage());
 
-      btnSend.setDisable(true);
-      Platform.runLater(() -> appendChatMessage(result.getChatMessage()));
+      // Disable the send button while the GPT model is thinking and append the chat message
+      if (textBox1 != null) {
+        btnSend.setDisable(true);
 
-      TextToSpeech.speakDiffVoice(result.getChatMessage().getContent(), profession);
+        Platform.runLater(
+            () -> {
+              stopThinking(textBox1);
+              vBoxScrollPane.setVvalue(1.0);
+              addChatMessage(result.getChatMessage().getContent(), textBox1);
+            });
+      }
+
       return result.getChatMessage();
     } catch (ApiProxyException e) {
       e.printStackTrace();
@@ -787,64 +502,191 @@ public class ChatController {
     }
   }
 
-  /**
-   * Starts the thinking animation in the chat text area.
-   *
-   * @param textArea the TextArea where the thinking animation will be displayed
-   */
-  private void startThinking(TextArea textArea) {
-    thinkingTimeline =
-        new Timeline(
-            new KeyFrame(Duration.ZERO, event -> textArea.appendText(".")),
-            new KeyFrame(Duration.seconds(0.5), event -> textArea.appendText(".")),
-            new KeyFrame(Duration.seconds(1.0), event -> textArea.appendText(".")),
-            new KeyFrame(
-                Duration.seconds(1.5),
-                event ->
-                    textArea.deleteText(
-                        textArea.getText().length() - 3, textArea.getText().length())));
+  public void addUserMessage(String message) {
+    HBox textBox = new HBox();
+    Label textLabel = new Label(message);
 
-    thinkingTimeline.setCycleCount(Timeline.INDEFINITE);
-    thinkingTimeline.play();
+    textLabel.setWrapText(true);
+    textLabel.setMaxWidth(400);
+    textLabel.setMinHeight(Label.USE_PREF_SIZE);
+    textLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
 
-    isThinking = true;
+    textLabel.setStyle(
+        textLabel.getStyle() + "-fx-background-color: #569aec; -fx-text-fill: white;");
+    textBox.setAlignment(Pos.CENTER_RIGHT);
+
+    textBox.getChildren().add(textLabel);
+    chatContainer.getChildren().add(textBox);
+
+    // Start chat part
+    HBox textBox1 = new HBox();
+    Label textLabel1 = new Label();
+
+    textLabel1.setWrapText(true);
+    textLabel1.setMaxWidth(400);
+    textLabel1.setMinHeight(Label.USE_PREF_SIZE);
+    textLabel1.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
+
+    textLabel1.setStyle(
+        textLabel1.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
+    textBox1.setAlignment(Pos.CENTER_LEFT);
+
+    textBox1.getChildren().add(textLabel1);
+    chatContainer.getChildren().add(textBox1);
+
+    startThinking(textBox1, textLabel1);
+
+    ChatMessage msg = new ChatMessage("user", message);
+
+    Task<Void> task =
+        new Task<Void>() {
+          @Override
+          protected Void call() throws Exception {
+            try {
+              runGpt(msg, textBox1);
+            } catch (ApiProxyException e) {
+              e.printStackTrace();
+            }
+            return null;
+          }
+        };
+
+    btnSend.setDisable(true);
+    new Thread(task).start();
   }
 
-  /**
-   * Stops the thinking animation and removes the thinking dots from the chat text area.
-   *
-   * @param textArea the TextArea where the thinking animation is displayed
-   * @param finalMessage the final message to be displayed (optional)
-   */
-  private void stopThinking(TextArea textArea, String finalMessage) {
+  public void addChatMessage(String message, HBox textBox) {
+    Platform.runLater(
+        () -> {
+          Label textLabel = new Label();
+
+          switch (profession) {
+            case "Cleaner":
+              cleanerChatHistory += message + "\n\n";
+              break;
+            case "Manager":
+              managerChatHistory += message + "\n\n";
+              break;
+            case "Rival":
+              rivalChatHistory += message + "\n\n";
+              break;
+          }
+
+          // Style the label to wrap text and adjust size based on content
+          textLabel.setWrapText(true);
+          textLabel.setMaxWidth(400); // Set a max width to ensure wrapping occurs
+          textLabel.setMinHeight(Label.USE_PREF_SIZE); // Let the label adjust height dynamically
+
+          // Style the label padding and background
+          textLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
+
+          textLabel.setStyle(
+              textLabel.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
+          textBox.setAlignment(Pos.CENTER_LEFT);
+
+          textBox.getChildren().add(textLabel);
+          // Typing animation
+          Timeline timeline = new Timeline();
+
+          for (int i = 0; i < message.length(); i++) {
+            char c = message.charAt(i);
+            KeyFrame keyFrame =
+                new KeyFrame(
+                    Duration.millis(5 * i),
+                    event -> {
+                      if (c == '\n') {
+                        textLabel.setText(textLabel.getText() + "\n");
+                      } else {
+                        textLabel.setText(textLabel.getText() + String.valueOf(c));
+                      }
+                    });
+            timeline.getKeyFrames().add(keyFrame);
+          }
+
+          KeyFrame endFrame =
+              new KeyFrame(
+                  Duration.millis(5 * message.length()),
+                  event -> {
+                    btnSend.setDisable(false);
+                    vBoxScrollPane.setVvalue(1.0);
+                  });
+          timeline.getKeyFrames().add(endFrame);
+
+          timeline.play();
+        });
+  }
+
+  public void addChatHistory() {
+    String[] messages = getChatHistory(profession).split("\n\n");
+
+    int index = 0;
+    for (String message : messages) {
+      HBox textBox = new HBox();
+      Label textLabel = new Label();
+
+      textLabel.setWrapText(true);
+      textLabel.setMaxWidth(400);
+      textLabel.setMinHeight(Label.USE_PREF_SIZE);
+      textLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
+
+      if (index % 2 == 0) {
+        textLabel.setStyle(
+            textLabel.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
+        textBox.setAlignment(Pos.CENTER_LEFT);
+      } else {
+        textLabel.setStyle(
+            textLabel.getStyle() + "-fx-background-color: #569aec; -fx-text-fill: white;");
+        textBox.setAlignment(Pos.CENTER_RIGHT);
+      }
+
+      textLabel.setText(message);
+      textBox.getChildren().add(textLabel);
+      chatContainer.getChildren().add(textBox);
+
+      index++;
+    }
+  }
+
+  public void startThinking(HBox textBox, Label textLabel) {
     if (thinkingTimeline != null) {
       thinkingTimeline.stop();
       thinkingTimeline = null;
     }
 
-    if (isThinking) {
-      String currentText = textArea.getText();
-      int dotCount = 3;
-      if (currentText.endsWith("...")) {
-        textArea.deleteText(currentText.length() - dotCount, currentText.length());
-      } else if (currentText.endsWith("..")) {
-        textArea.deleteText(currentText.length() - 2, currentText.length());
-      } else if (currentText.endsWith(".")) {
-        textArea.deleteText(currentText.length() - 1, currentText.length());
-      }
-
-      isThinking = false;
-    }
+    // Start the dot animation
+    thinkingTimeline =
+        new Timeline(
+            new KeyFrame(Duration.ZERO, event -> textLabel.setText(".")),
+            new KeyFrame(Duration.seconds(0.5), event -> textLabel.setText("..")),
+            new KeyFrame(Duration.seconds(1.0), event -> textLabel.setText("...")),
+            new KeyFrame(Duration.seconds(1.5), event -> textLabel.setText("")));
+    thinkingTimeline.setCycleCount(Timeline.INDEFINITE);
+    thinkingTimeline.play();
   }
 
+  public void stopThinking(HBox textBox) {
+    if (thinkingTimeline != null) {
+      thinkingTimeline.stop();
+      thinkingTimeline = null;
+    }
+
+    Platform.runLater(() -> textBox.getChildren().clear());
+  }
+
+  /**
+   * Gets the chat history for a given profession.
+   *
+   * @param profession the profession to get the chat history for
+   * @return the chat history for the given profession
+   */
   public String getChatHistory(String profession) {
     switch (profession) {
       case "Cleaner":
-        return cleanerChatHistory;
+        return cleanerChatHistory; // return the chat history of cleaner
       case "Manager":
-        return managerChatHistory;
+        return managerChatHistory; // return the chat history of manager
       case "Rival":
-        return rivalChatHistory;
+        return rivalChatHistory; // return the chat history of rival
       default:
         return "";
     }

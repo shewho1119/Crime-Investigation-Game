@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<Pane fx:id="computer" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ComputerController">
+<Pane fx:id="computer" focusTraversable="true" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.ComputerController">
    <children>
       <ImageView fx:id="closedBook" fitHeight="599.0" fitWidth="1075.0" layoutX="-130.0" preserveRatio="true">
          <image>
@@ -28,14 +28,16 @@
          </image>
       </ImageView>
       <Rectangle fx:id="securityLogBanner" arcHeight="5.0" arcWidth="5.0" fill="#c9c9c9" height="38.0" layoutX="174.0" layoutY="125.0" stroke="BLACK" strokeType="INSIDE" visible="false" width="471.0" />
-      <Text fx:id="txtUser" layoutX="609.0" layoutY="462.0" strokeType="OUTSIDE" strokeWidth="0.0" text="User: Security" visible="false" wrappingWidth="78.13671875" />
-      <Text fx:id="txtPass" layoutX="608.0" layoutY="485.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Password: 123" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtSecUser" layoutX="605.0" layoutY="461.0" strokeType="OUTSIDE" strokeWidth="0.0" text="   Username:   Security" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtSecPass" layoutX="608.0" layoutY="505.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" Password: @bbleSec" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtMngUser" layoutX="605.0" layoutY="461.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" Username: Tim Cooke" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
+      <Text fx:id="txtMngPass" layoutX="608.0" layoutY="505.0" strokeType="OUTSIDE" strokeWidth="0.0" text="   Password:   @bbleMngr" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
       <Button fx:id="btnNotePad" layoutX="567.0" layoutY="436.0" mnemonicParsing="false" onAction="#onNotePadClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="126.0" prefWidth="149.0" />
       <TextField fx:id="txtFieldUser" layoutX="333.0" layoutY="195.0" promptText="Username..." />
       <TextField fx:id="txtFieldPass" layoutX="333.0" layoutY="233.0" promptText="Password..." />
       <Button fx:id="btnLogIn" layoutX="373.0" layoutY="285.0" mnemonicParsing="false" onAction="#onLogIn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" stylesheets="@../css/buttons.css" text="Log In" />
       
-      <TableView fx:id="tableView" layoutX="175.0" layoutY="161.0" prefHeight="189.0" prefWidth="470.0" visible="false">
+      <TableView fx:id="tableView" layoutX="175.0" layoutY="161.0" prefHeight="189.0" prefWidth="470.0" stylesheets="@../css/table.css" visible="false">
          <columns>
             <TableColumn fx:id="dateColumn" text="Date" />
             <TableColumn fx:id="timeColumn" text="Time" />

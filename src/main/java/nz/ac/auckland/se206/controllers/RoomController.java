@@ -1,18 +1,23 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import javafx.animation.KeyFrame;
+import javafx.animation.ScaleTransition;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyEvent;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Arc;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.utils.AudioManager;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 /**
@@ -20,31 +25,46 @@ import nz.ac.auckland.se206.utils.TimeManager;
  * chat with customers and guess their profession.
  */
 public class RoomController {
-  private static GameStateContext context = GameStateContext.getInstance();
-  private static boolean isFirstTimeInit = true;
 
-  @FXML private Button btnGuess;
-  @FXML private Button btnExit;
-  @FXML private Button btnOpenMap;
-  @FXML private Rectangle rectDoor;
-  @FXML private Rectangle rectComputer;
-  @FXML private Rectangle rectServer;
-  @FXML private Rectangle rectAccess;
+  // Static field
+  private static boolean isFirstTimeInit = true;
+  private static GameStateContext context = GameStateContext.getInstance();
+
+  // Static method
+  public static void setIsFirstTimeInit(boolean isFirstTime) {
+    isFirstTimeInit = isFirstTime;
+  }
+
   @FXML private Arc arcTimer21;
   @FXML private Arc arcTimer22;
   @FXML private Arc arcTimer23;
   @FXML private Arc arcTimer24;
   @FXML private Arc arcTimer25;
-  @FXML private Label timerLabel2;
-  @FXML private Label introductoryInfo;
+  @FXML private Button btnExit;
+  @FXML private Button btnGuess;
+  @FXML private Button btnOpenMap;
+  @FXML private ImageView computerglow;
+  @FXML private ImageView logglow;
+  @FXML private ImageView mapsign;
+  @FXML private ImageView serverglow;
   @FXML private Label guessRequirementsLabel;
+  @FXML private Label introductoryInfo;
+  @FXML private Label timerLabel2;
+  @FXML private Rectangle rectAccess;
+  @FXML private Rectangle rectComputer;
+  @FXML private Rectangle rectDoor;
+  @FXML private Rectangle rectServer;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
+  private String introductoryInfoText =
+      "It is the 29th of June 2007, Abble has just finished the designs for a revolutionary"
+          + " prototype for a new piece of technology. This prototype has been stolen and 3"
+          + " suspects have been identified. You have been tasked with identifying the thief."
+          + " Please search the crime scene for clues and interrogate each of the suspects to"
+          + " find evidence.";
 
-  public static void setIsFirstTimeInit(boolean isFirstTime) {
-    isFirstTimeInit = isFirstTime;
-  }
+  // Instance method
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -52,9 +72,39 @@ public class RoomController {
    */
   @FXML
   public void initialize() {
+    logglow.setVisible(false);
+    computerglow.setVisible(false);
+    serverglow.setVisible(false);
+
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
-      TimeManager.startTimer(300, context);
+      TimeManager.startTimer(300, context, "roomTimer");
+      AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3");
+
+      Timeline timeline = new Timeline();
+
+      for (int i = 0; i < introductoryInfoText.length(); i++) {
+        char c = introductoryInfoText.charAt(i);
+        KeyFrame keyFrame =
+            new KeyFrame(
+                Duration.millis(60 * i),
+                event -> {
+                  introductoryInfo.setText(introductoryInfo.getText() + String.valueOf(c));
+                });
+        timeline.getKeyFrames().add(keyFrame);
+      }
+
+      KeyFrame endFrame =
+          new KeyFrame(
+              Duration.millis(60 * introductoryInfoText.length()),
+              event -> {
+                // Can skip intro here as a backup
+              });
+      timeline.getKeyFrames().add(endFrame);
+
+      timeline.play();
+    } else {
+      introductoryInfo.setText(introductoryInfoText);
     }
     TimeManager.setLabel(timerLabel2);
     TimeManager.setArcs(arcTimer21, arcTimer22, arcTimer23, arcTimer24, arcTimer25);
@@ -122,34 +172,52 @@ public class RoomController {
     App.setRoot("map");
   }
 
-  /**
-   * Handles the key pressed event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
+  // Method to enlarge the map sign and text
+  private void enlargeElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.06);
+    scaleImage.setToY(1.06);
+
+    scaleImage.play();
   }
 
-  /**
-   * Handles the key released event.
-   *
-   * @param event the key event
-   */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
+  // Method to shrink the map sign and text back to normal
+  private void shrinkElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.0);
+    scaleImage.setToY(1.0);
+
+    scaleImage.play();
   }
 
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
+    // Check which button triggered the event
+    if (event.getSource() == rectComputer) {
+      computerglow.setVisible(true);
+    } else if (event.getSource() == rectServer) {
+      serverglow.setVisible(true);
+    } else if (event.getSource() == rectAccess) {
+      logglow.setVisible(true);
+    } else if (event.getSource() == rectDoor) {
+      enlargeElement(mapsign);
+    }
   }
 
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+    // Check which button triggered the event
+    if (event.getSource() == rectComputer) {
+      computerglow.setVisible(false);
+    } else if (event.getSource() == rectServer) {
+      serverglow.setVisible(false);
+    } else if (event.getSource() == rectAccess) {
+      logglow.setVisible(false);
+    } else if (event.getSource() == rectDoor) {
+      shrinkElement(mapsign);
+    }
   }
 
   @FXML

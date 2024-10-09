@@ -1,14 +1,11 @@
 package nz.ac.auckland.se206.states;
 
-import java.io.File;
 import java.io.IOException;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.input.MouseEvent;
-import javafx.scene.media.Media;
-import javafx.scene.media.MediaPlayer;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
@@ -20,12 +17,11 @@ import nz.ac.auckland.se206.utils.TimeManager;
  */
 public class GameStarted implements GameState {
 
-  private final GameStateContext context;
+  private Boolean interactedCleaner = false;
   private Boolean interactedManager = false;
   private Boolean interactedNewEmployee = false;
-  private Boolean interactedCleaner = false;
   private Boolean interactedObject = false;
-  private MediaPlayer mediaPlayer;
+  private final GameStateContext context;
 
   /**
    * Constructs a new GameStarted state with the given game state context.
@@ -74,16 +70,27 @@ public class GameStarted implements GameState {
    */
   @Override
   public void handleGuessClick() throws IOException {
+    // Stop the timer and transition to the guessing state if the player has interacted with a
+    // person and an object
     TimeManager.stopTimer();
     App.setRoot("makingGuess");
+
+    // Transition to the guessing state if the player has interacted with a person and an object
     context.setState(context.getGuessingState());
-    playMedia("src\\main\\resources\\sounds\\makeGuess.mp3");
   }
 
+  /**
+   * Handles the event when a person is clicked. Opens the chat view with the corresponding
+   * profession.
+   *
+   * @param event the mouse event triggered by clicking a person
+   */
   @Override
   public void interactWithPerson(MouseEvent event) throws ApiProxyException, IOException {
+    // Get the ID of the clicked button
     String buttonId = ((Button) event.getSource()).getId();
 
+    // Open the chat view with the corresponding profession
     switch (buttonId) {
       case "btnManager":
         interactedManager = true;
@@ -100,6 +107,7 @@ public class GameStarted implements GameState {
     }
   }
 
+  /** Resets the interactions with the characters and objects so it can be played again. */
   @Override
   public void resetInteractions() {
     interactedManager = false;
@@ -108,8 +116,15 @@ public class GameStarted implements GameState {
     interactedObject = false;
   }
 
+  /**
+   * Checks if the player has interacted with a person and an object.
+   *
+   * @return a string representation of the interactions with the characters and objects
+   */
   @Override
   public String checkGuessRequirements() {
+    // Return a string representation of the interactions with the characters and objects, separated
+    // by spaces
     return (interactedManager.toString()
         + " "
         + interactedNewEmployee.toString()
@@ -129,16 +144,5 @@ public class GameStarted implements GameState {
   public void handleMouseExited(MouseEvent event) {
     Node node = (Node) event.getSource();
     node.setCursor(Cursor.DEFAULT);
-  }
-
-  /**
-   * Plays the media file at the given path.
-   *
-   * @param path the path of the media file
-   */
-  private void playMedia(String path) {
-    Media media = new Media(new File(path).toURI().toString());
-    mediaPlayer = new MediaPlayer(media);
-    mediaPlayer.play();
   }
 }

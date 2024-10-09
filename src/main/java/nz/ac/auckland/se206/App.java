@@ -1,7 +1,9 @@
 package nz.ac.auckland.se206;
 
 import java.io.IOException;
+import java.util.function.Consumer;
 import javafx.application.Application;
+import javafx.concurrent.Task;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -29,13 +31,34 @@ public class App extends Application {
   }
 
   /**
-   * Sets the root of the scene to the specified FXML file.
+   * Sets the root of the scene to the specified FXML file asynchronously.
    *
    * @param fxml the name of the FXML file (without extension)
-   * @throws IOException if the FXML file is not found
    */
-  public static void setRoot(String fxml) throws IOException {
-    scene.setRoot(loadFxml(fxml));
+  public static void setRoot(String fxml) {
+    loadFxmlAsync(fxml, root -> scene.setRoot(root));
+  }
+
+  /**
+   * Loads the FXML file asynchronously and updates the scene on the JavaFX Application Thread.
+   *
+   * @param fxml the name of the FXML file (without extension)
+   * @param onSuccess a callback function to handle the loaded root node
+   */
+  private static void loadFxmlAsync(final String fxml, Consumer<Parent> onSuccess) {
+    Task<Parent> task =
+        new Task<>() {
+          @Override
+          protected Parent call() throws IOException {
+            return loadFxml(fxml);
+          }
+        };
+
+    // Set the callback functions for the task
+    task.setOnSucceeded(e -> onSuccess.accept(task.getValue()));
+    task.setOnFailed(e -> task.getException().printStackTrace());
+
+    new Thread(task).start();
   }
 
   /**
@@ -58,7 +81,7 @@ public class App extends Application {
    * @throws IOException if the FXML file is not found
    */
   public static void openChat(MouseEvent event, String profession) throws IOException {
-
+    // Load the chat view and set the profession in the controller
     FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
     Parent root = loader.load();
 

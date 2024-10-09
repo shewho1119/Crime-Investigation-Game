@@ -2,22 +2,26 @@
 
 <?import javafx.scene.Group?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Arc?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="makingGuess" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #263440;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MakingGuessController">
+<Pane fx:id="makingGuess" focusTraversable="true" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #263440;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MakingGuessController">
    <children>
-      <ImageView fitHeight="485.0" fitWidth="845.0" layoutX="-56.0" preserveRatio="true">
+      <ImageView fitHeight="590.0" fitWidth="912.0" layoutX="-55.0" layoutY="-60.0" preserveRatio="true">
          <image>
-            <Image url="@../images/interrogationRoom.png" />
+            <Image url="@../images/newguessingimg.PNG" />
          </image>
       </ImageView>
       <Label alignment="CENTER" layoutX="270.0" layoutY="8.0" text="Making Guess" textFill="WHITE">
@@ -30,7 +34,6 @@
             <Font size="21.0" />
          </font>
       </Label>
-      <ChoiceBox fx:id="thiefDropDown" layoutX="23.0" layoutY="552.0" prefHeight="25.0" prefWidth="256.0" />
       <Pane layoutX="694.0" layoutY="516.0" onMouseEntered="#showSubmitRequirements" onMouseExited="#hideSubmitRequirements">
          <children>
             <Button fx:id="btnSubmitGuess" disable="true" mnemonicParsing="false" onAction="#onSubmitGuess" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="62.0" prefWidth="82.0" stylesheets="@../css/buttons.css" text="Submit">
@@ -40,25 +43,9 @@
             </Button>
          </children>
       </Pane>
-      <Label alignment="CENTER" layoutX="23.0" layoutY="516.0" prefHeight="27.0" prefWidth="256.0" text="Who do you think the thief is?" textFill="WHITE">
-         <font>
-            <Font name="System Bold" size="18.0" />
-         </font>
-      </Label>
-      <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="156.0" layoutY="78.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="147.0" />
-      <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="232.0" layoutX="326.0" layoutY="98.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="186.0" />
-      <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="525.0" layoutY="102.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
-      <TextArea fx:id="chatLog" editable="false" layoutX="10.0" layoutY="365.0" prefHeight="112.0" prefWidth="769.0" visible="false" wrapText="true" />
-      <Label alignment="CENTER" layoutX="10.0" layoutY="484.0" prefHeight="20.0" prefWidth="769.0" text="Click on the suspects to view your notes of your interrogations" textFill="WHITE">
-         <font>
-            <Font name="System Italic" size="14.0" />
-         </font>
-      </Label>
-      <ImageView fx:id="btnCloseChat" fitHeight="25.0" fitWidth="18.0" layoutX="759.0" layoutY="368.0" onMouseClicked="#onCloseChat" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
-         <image>
-            <Image url="@../images/xIcon.png" />
-         </image>
-      </ImageView>
+      <Rectangle fx:id="rectManager" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="239.0" layoutX="139.0" layoutY="71.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="164.0" />
+      <Rectangle fx:id="rectCleaner" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="252.0" layoutX="326.0" layoutY="78.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="183.0" />
+      <Rectangle fx:id="rectNewEmployee" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff00" height="267.0" layoutX="525.0" layoutY="87.0" onMouseClicked="#handleSuspectClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="209.0" />
       <Rectangle fx:id="loadingBackground" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="162.0" layoutX="211.0" layoutY="160.0" stroke="BLACK" strokeType="INSIDE" style="-fx-fill: #263440;" visible="false" width="367.0" />
       <ProgressIndicator fx:id="loadingWheel" layoutX="382.0" layoutY="208.0" prefHeight="27.0" prefWidth="25.0" scaleX="3.0" scaleY="3.0" style="-fx-progress-color: #FFFFFF;" visible="false" />
       <Label fx:id="loadingText" alignment="CENTER" layoutX="221.0" layoutY="275.0" prefHeight="35.0" prefWidth="347.0" text="Analyzing Evidence..." textFill="WHITE" visible="false">
@@ -91,5 +78,82 @@
             <Font name="System Bold" size="14.0" />
          </font>
       </Button>
+      <Button fx:id="btnViewChatLogs" layoutX="325.0" layoutY="432.0" mnemonicParsing="false" onAction="#onViewChatLogs" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="37.0" prefWidth="139.0" stylesheets="@../css/buttons.css" text="View Chat Logs">
+         <font>
+            <Font name="System Bold" size="14.0" />
+         </font>
+      </Button>
+      <TabPane fx:id="tabPane" layoutX="10.0" layoutY="251.0" prefHeight="226.0" prefWidth="769.0" side="BOTTOM" visible="false">
+         <tabs>
+            <Tab closable="false" style="-fx-font-weight: bold;" text="Timothy Cooke - Manager (Left)">
+               <content>
+                  <AnchorPane prefHeight="117.0" prefWidth="769.0">
+                     <children>
+                        <ScrollPane fx:id="managerScrollPane" hbarPolicy="NEVER" prefHeight="191.0" prefWidth="763.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
+                           <content>
+                              <VBox fx:id="managerVBox" prefHeight="191.0" prefWidth="763.0" />
+                           </content>
+                        </ScrollPane>
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab closable="false" style="-fx-font-weight: bold;" text="Amy Moore - Cleaner (Middle)">
+               <content>
+                  <AnchorPane>
+                     <children>
+                        <ScrollPane fx:id="cleanerScrollPane" hbarPolicy="NEVER" prefHeight="191.0" prefWidth="763.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
+                           <content>
+                              <VBox fx:id="cleanerVBox" prefHeight="191.0" prefWidth="763.0" />
+                           </content>
+                        </ScrollPane>
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+            <Tab closable="false" style="-fx-font-weight: bold;" text="David Brown - New Employee (Right)">
+               <content>
+                  <AnchorPane>
+                     <children>
+                        <ScrollPane fx:id="rivalScrollPane" hbarPolicy="NEVER" prefHeight="191.0" prefWidth="763.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
+                           <content>
+                              <VBox fx:id="rivalVBox" prefHeight="191.0" prefWidth="763.0" />
+                           </content>
+                        </ScrollPane>
+                     </children>
+                  </AnchorPane>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+      <ImageView fx:id="btnCloseChat" fitHeight="25.0" fitWidth="24.0" layoutX="752.0" layoutY="450.0" onMouseClicked="#onCloseChat" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/xIcon.png" />
+         </image>
+      </ImageView>
+      <Group fx:id="madeGuessGroup" layoutX="18.0" layoutY="525.0" visible="false">
+         <children>
+            <Label alignment="CENTER" layoutY="-26.0" prefHeight="27.0" prefWidth="256.0" text="You have selected:" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label fx:id="selectedThief" alignment="CENTER" prefHeight="27.0" prefWidth="276.0" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" layoutY="25.0" prefHeight="27.0" prefWidth="256.0" text="as the thief." textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+            </Label>
+         </children>
+      </Group>
+      <Label fx:id="noGuessText" alignment="CENTER" layoutX="18.0" layoutY="484.0" prefHeight="108.0" prefWidth="256.0" text="Click on a suspect to select who you think the thief is." textAlignment="CENTER" textFill="WHITE" wrapText="true">
+         <font>
+            <Font name="System Bold" size="18.0" />
+         </font>
+      </Label>
    </children>
 </Pane>
