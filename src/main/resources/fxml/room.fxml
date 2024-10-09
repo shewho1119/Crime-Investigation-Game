@@ -56,7 +56,7 @@
             </Button>
          </children>
       </Pane>
-      <Label fx:id="introductoryInfo" layoutX="14.0" layoutY="468.0" prefHeight="122.0" prefWidth="761.0" text="It is the 29th of June 2007, Abble has just finished the designs for a revolutionary prototype for a new piece of technology. This prototype has been stolen and 3 suspects have been identified. You have been tasked with identifying the thief. Please search the crime scene for clues and interrogate each of the suspects to find evidence." textAlignment="CENTER" textFill="WHITE" wrapText="true">
+      <Label fx:id="introductoryInfo" layoutX="14.0" layoutY="468.0" prefHeight="122.0" prefWidth="761.0" textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
             <Font name="OCR A Extended" size="15.0" />
          </font>

@@ -1,7 +1,9 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import javafx.animation.KeyFrame;
 import javafx.animation.ScaleTransition;
+import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -55,6 +57,12 @@ public class RoomController {
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
+  private String introductoryInfoText =
+      "It is the 29th of June 2007, Abble has just finished the designs for a revolutionary"
+          + " prototype for a new piece of technology. This prototype has been stolen and 3"
+          + " suspects have been identified. You have been tasked with identifying the thief."
+          + " Please search the crime scene for clues and interrogate each of the suspects to"
+          + " find evidence.";
 
   // Instance method
 
@@ -72,6 +80,31 @@ public class RoomController {
       isFirstTimeInit = false;
       TimeManager.startTimer(300, context, "roomTimer");
       AudioManager.playIntroAudio("src/main/resources/sounds/introAudio.mp3");
+
+      Timeline timeline = new Timeline();
+
+      for (int i = 0; i < introductoryInfoText.length(); i++) {
+        char c = introductoryInfoText.charAt(i);
+        KeyFrame keyFrame =
+            new KeyFrame(
+                Duration.millis(60 * i),
+                event -> {
+                  introductoryInfo.setText(introductoryInfo.getText() + String.valueOf(c));
+                });
+        timeline.getKeyFrames().add(keyFrame);
+      }
+
+      KeyFrame endFrame =
+          new KeyFrame(
+              Duration.millis(60 * introductoryInfoText.length()),
+              event -> {
+                // Can skip intro here as a backup
+              });
+      timeline.getKeyFrames().add(endFrame);
+
+      timeline.play();
+    } else {
+      introductoryInfo.setText(introductoryInfoText);
     }
     TimeManager.setLabel(timerLabel2);
     TimeManager.setArcs(arcTimer21, arcTimer22, arcTimer23, arcTimer24, arcTimer25);
