@@ -40,11 +40,14 @@ import nz.ac.auckland.se206.utils.TimeManager;
 public class ChatController {
   // Static field
   private static GameStateContext context = GameStateContext.getInstance();
-  private static String cleanerChatStart = "Hello, I am the cleaner. How can I help you today?\n\n";
+  private static String cleanerChatStart =
+      "Hi, I am the cleaner for Abble, Amy Moore. I'm the one who found and reported the missing"
+          + " drive, what can I do to help?\n\n";
   private static String cleanerChatHistory = cleanerChatStart;
-  private static String managerChatStart = "Hello, I am the manager. How can I help you today?\n\n";
+  private static String managerChatStart =
+      "Hello, I am Timothy Cooke a manager here at Abble. How can I help you?\n\n";
   private static String managerChatHistory = managerChatStart;
-  private static String rivalChatStart = "Hello, I am your rival. How can I help you today?\n\n";
+  private static String rivalChatStart = "Hi, I'm David Brown, what's going on? \n\n";
   private static String rivalChatHistory = rivalChatStart;
 
   // Static method
