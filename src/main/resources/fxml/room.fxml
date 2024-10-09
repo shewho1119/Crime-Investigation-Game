@@ -97,13 +97,23 @@
       <Rectangle fx:id="rectDoor" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="208.0" layoutX="398.0" layoutY="130.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="103.0" />
       <Rectangle fx:id="rectServer" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="37.0" layoutX="625.0" layoutY="216.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="67.0" />
       <Rectangle fx:id="rectAccess" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="55.0" layoutX="502.0" layoutY="198.0" onMouseClicked="#handleRectangleClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="31.0" />
-      <Pane layoutX="232.0" layoutY="34.0" onMouseEntered="#hoverGuessButton" onMouseExited="#unhoverGuessButton" prefHeight="55.0" prefWidth="140.0">
+      <Pane layoutX="169.0" layoutY="21.0" onMouseEntered="#hoverGuessButton" onMouseExited="#unhoverGuessButton" prefHeight="46.0" prefWidth="146.0">
          <children>
-            <Button fx:id="btnGuess" disable="true" layoutX="33.0" layoutY="6.0" mnemonicParsing="false" onAction="#handleGuessClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Make a Guess">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Button>
+            <ImageView fx:id="guessBtn" fitHeight="55.0" fitWidth="140.0" layoutX="4.0" layoutY="-3.0" onMouseClicked="#handleGuessImageClick" onMouseEntered="#hoverGuessButton" onMouseExited="#unhoverGuessButton" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/guess-disable.PNG" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="guessEnable" fitHeight="48.0" fitWidth="140.0" layoutX="6.0" layoutY="-3.0" onMouseClicked="#handleGuessImageClick" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/guess.PNG" />
+               </image>
+            </ImageView>
+            <ImageView fx:id="guessGlow" fitHeight="78.0" fitWidth="165.0" layoutX="-6.0" layoutY="-15.0" onMouseClicked="#handleGuessImageClick" onMouseEntered="#hoverGuessButton" onMouseExited="#unhoverGuessButton" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/guessbutton.PNG" />
+               </image>
+            </ImageView>
          </children>
       </Pane>
       <Label fx:id="introductoryInfo" layoutX="61.0" layoutY="399.0" prefHeight="78.0" prefWidth="671.0" text="On 29th of June 2007, company Abble's revolutionary prototype for a new piece of technology has been stolen and 3 suspects have been identified. Search the crime scene for clues and interrogate each of the suspects to identify the thief!" textAlignment="CENTER" textFill="WHITE" wrapText="true">
@@ -111,7 +121,7 @@
             <Font name="OCR A Extended" size="14.0" />
          </font>
       </Label>
-      <Button fx:id="btnExit" layoutX="66.0" layoutY="37.0" mnemonicParsing="false" onAction="#onExitClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
+      <Button fx:id="btnExit" layoutX="31.0" layoutY="20.0" mnemonicParsing="false" onAction="#onExitClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="48.0" prefWidth="125.0" stylesheets="@../css/buttons.css" text="Exit">
          <font>
             <Font name="System Bold" size="12.0" />
          </font>
