@@ -52,6 +52,7 @@ public class RoomController {
   @FXML private ImageView guessBtn;
   @FXML private ImageView guessGlow;
   @FXML private ImageView guessEnable;
+  @FXML private ImageView exitBtn;
   @FXML private Label guessRequirementsLabel;
   @FXML private Label introductoryInfo;
   @FXML private Label timerLabel2;
@@ -241,6 +242,8 @@ public class RoomController {
       logglow.setVisible(true);
     } else if (event.getSource() == rectDoor) {
       enlargeElement(mapsign);
+    } else if (event.getSource() == exitBtn) {
+      enlargeElement(exitBtn);
     }
   }
 
@@ -256,6 +259,8 @@ public class RoomController {
       logglow.setVisible(false);
     } else if (event.getSource() == rectDoor) {
       shrinkElement(mapsign);
+    } else if (event.getSource() == exitBtn) {
+      shrinkElement(exitBtn);
     }
   }
 
@@ -361,7 +366,7 @@ public class RoomController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onExitClick(ActionEvent event) throws IOException {
+  private void onExitClick(MouseEvent event) throws IOException {
     Platform.exit();
   }
 }

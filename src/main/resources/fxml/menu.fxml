@@ -12,7 +12,7 @@
             <Image url="@../images/menuImage.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="exitglow" fitHeight="157.0" fitWidth="263.0" layoutX="271.0" layoutY="443.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fx:id="exitglow" fitHeight="37.0" fitWidth="165.0" layoutX="344.0" layoutY="541.0" pickOnBounds="true" preserveRatio="true">
          <image>
             <Image url="@../images/exitglow.PNG" />
          </image>
