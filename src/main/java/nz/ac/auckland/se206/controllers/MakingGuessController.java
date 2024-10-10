@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import javafx.animation.KeyFrame;
+import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
@@ -70,6 +71,7 @@ public class MakingGuessController {
   @FXML private Button btnViewChatLogs;
   @FXML private Group madeGuessGroup;
   @FXML private ImageView btnCloseChat;
+  @FXML private ImageView exitBtn;
   @FXML private Label guessTimerLabel;
   @FXML private Label loadingText;
   @FXML private Label noGuessText;
@@ -184,11 +186,36 @@ public class MakingGuessController {
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
+
+    if (event.getSource() == exitBtn) {
+      enlargeElement(exitBtn);
+    }
   }
 
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
+    if (event.getSource() == exitBtn) {
+      shrinkElement(exitBtn);
+    }
+  }
+
+  // Method to enlarge the map sign and text
+  private void enlargeElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.06);
+    scaleImage.setToY(1.06);
+
+    scaleImage.play();
+  }
+
+  // Method to shrink the map sign and text back to normal
+  private void shrinkElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.0);
+    scaleImage.setToY(1.0);
+
+    scaleImage.play();
   }
 
   /**
@@ -530,7 +557,7 @@ public class MakingGuessController {
 
   /** Handles the exit button click event. */
   @FXML
-  private void onExit(ActionEvent event) {
+  private void onExit(MouseEvent event) {
     Platform.exit();
   }
 }

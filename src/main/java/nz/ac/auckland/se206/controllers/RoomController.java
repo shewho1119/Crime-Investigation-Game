@@ -212,7 +212,7 @@ public class RoomController {
   }
 
   // Method to enlarge the map sign and text
-  private void enlargeElement(ImageView image) {
+  public void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.06);
     scaleImage.setToY(1.06);
@@ -221,7 +221,7 @@ public class RoomController {
   }
 
   // Method to shrink the map sign and text back to normal
-  private void shrinkElement(ImageView image) {
+  public void shrinkElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.0);
     scaleImage.setToY(1.0);

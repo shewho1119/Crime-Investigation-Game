@@ -73,11 +73,6 @@
             </Label>
          </children>
       </Group>
-      <Button fx:id="btnExitGame" layoutX="10.0" layoutY="17.0" mnemonicParsing="false" onAction="#onExit" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="37.0" prefWidth="96.0" stylesheets="@../css/buttons.css" text="Exit Game">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
       <Button fx:id="btnViewChatLogs" layoutX="325.0" layoutY="432.0" mnemonicParsing="false" onAction="#onViewChatLogs" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="37.0" prefWidth="139.0" stylesheets="@../css/buttons.css" text="View Chat Logs">
          <font>
             <Font name="System Bold" size="14.0" />
@@ -155,5 +150,10 @@
             <Font name="System Bold" size="18.0" />
          </font>
       </Label>
+      <ImageView fx:id="exitBtn" fitHeight="44.0" fitWidth="131.0" layoutX="5.0" layoutY="3.0" onMouseClicked="#onExit" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/exitbutton.PNG" />
+         </image>
+      </ImageView>
    </children>
 </Pane>
