@@ -33,8 +33,8 @@
       <Text fx:id="txtMngUser" layoutX="605.0" layoutY="461.0" strokeType="OUTSIDE" strokeWidth="0.0" text=" Username: Tim Cooke" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
       <Text fx:id="txtMngPass" layoutX="608.0" layoutY="505.0" strokeType="OUTSIDE" strokeWidth="0.0" text="   Password:   @bbleMngr" textAlignment="CENTER" visible="false" wrappingWidth="78.13671875" />
       <Button fx:id="btnNotePad" layoutX="567.0" layoutY="436.0" mnemonicParsing="false" onAction="#onNotePadClick" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.0" prefHeight="126.0" prefWidth="149.0" />
-      <TextField fx:id="txtFieldUser" layoutX="333.0" layoutY="195.0" promptText="Username..." />
-      <TextField fx:id="txtFieldPass" layoutX="333.0" layoutY="233.0" promptText="Password..." />
+      <TextField fx:id="txtFieldUser" layoutX="326.0" layoutY="186.0" minHeight="29.0" prefHeight="29.0" prefWidth="168.0" promptText="Username..." stylesheets="@../css/searchbar.css" />
+      <TextField fx:id="txtFieldPass" layoutX="327.0" layoutY="231.0" prefHeight="36.0" prefWidth="168.0" promptText="Password..." stylesheets="@../css/searchbar.css" />
       <Button fx:id="btnLogIn" layoutX="373.0" layoutY="285.0" mnemonicParsing="false" onAction="#onLogIn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" stylesheets="@../css/buttons.css" text="Log In" />
       
       <TableView fx:id="tableView" layoutX="175.0" layoutY="161.0" prefHeight="189.0" prefWidth="470.0" stylesheets="@../css/table.css" visible="false">
