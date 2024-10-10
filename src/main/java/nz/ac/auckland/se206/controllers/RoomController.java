@@ -9,7 +9,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Arc;
@@ -65,11 +64,11 @@ public class RoomController {
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
   private String introductoryInfoText =
-      "It is the 29th of June 2007, Abble has just finished the designs for a revolutionary"
-          + " prototype for a new piece of technology. This prototype has been stolen and 3"
-          + " suspects have been identified. You have been tasked with identifying the thief."
-          + " Please search the crime scene for clues and interrogate each of the suspects to"
-          + " find evidence.";
+      "On 29th of June 2007, company Abble's revolutionary"
+          + " prototype for a new piece of technology has been stolen and 3"
+          + " suspects have been identified."
+          + " Search the crime scene for clues and interrogate each of the suspects to"
+          + " identify the thief. Good luck!";
 
   // Instance method
 
@@ -123,7 +122,7 @@ public class RoomController {
     String guessRequirementsString = context.checkGuessRequirements();
     readyToGuess = !guessRequirementsString.contains("false");
 
-    //btnGuess.setDisable(!readyToGuess);
+    // btnGuess.setDisable(!readyToGuess);
 
     updateGuessButtonState(); // This updates the ImageView button state
 
@@ -189,17 +188,16 @@ public class RoomController {
     }
   }
 
-// Replace the Image when enabled/disabled
-private void updateGuessButtonState() {
+  // Replace the Image when enabled/disabled
+  private void updateGuessButtonState() {
     if (readyToGuess) {
-        guessEnable.setVisible(true);
-        guessBtn.setVisible(false); // Make sure the button looks active
+      guessEnable.setVisible(true);
+      guessBtn.setVisible(false); // Make sure the button looks active
     } else {
-        guessBtn.setVisible(true);
-        guessEnable.setVisible(false);
+      guessBtn.setVisible(true);
+      guessEnable.setVisible(false);
     }
-}
-
+  }
 
   /**
    * Handles the action of navigating back to the map.
@@ -263,26 +261,26 @@ private void updateGuessButtonState() {
 
   @FXML
   private void hoverGuessButton(MouseEvent event) {
-    //guessGlow.setVisible(true);
+    // guessGlow.setVisible(true);
     if (!readyToGuess) {
       introductoryInfo.setVisible(false);
       guessRequirementsLabel.setVisible(true);
       guessRequirementsLabel.setText(guessRequirementsTextToDisplay);
     }
 
-    if(readyToGuess) {
+    if (readyToGuess) {
       guessGlow.setVisible(true);
     }
   }
 
   @FXML
   private void unhoverGuessButton(MouseEvent event) {
-    //guessGlow.setVisible(true);
+    // guessGlow.setVisible(true);
     introductoryInfo.setVisible(true);
     guessRequirementsLabel.setVisible(false);
     guessRequirementsLabel.setText("");
 
-    if(readyToGuess) {
+    if (readyToGuess) {
       guessGlow.setVisible(false);
     }
   }
@@ -314,7 +312,7 @@ private void updateGuessButtonState() {
   @FXML
   private void handleGuessImageClick(MouseEvent event) throws IOException {
     if (readyToGuess) {
-        context.handleGuessClick();
+      context.handleGuessClick();
     }
   }
 
