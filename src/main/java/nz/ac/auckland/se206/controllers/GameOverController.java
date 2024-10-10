@@ -1,17 +1,19 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import javafx.animation.ScaleTransition;
 import javafx.application.Platform;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
+import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Text;
+import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.TimeManager;
@@ -59,7 +61,6 @@ public class GameOverController {
   @FXML private Button btnHideAnswer1;
   @FXML private Button btnHideAnswer2;
   @FXML private Button btnHideFeedback2;
-  @FXML private Button btnPlayAgain;
   @FXML private Button btnPlayAgain1;
   @FXML private Button btnPlayAgain2;
   @FXML private Button btnRevealThief1;
@@ -70,6 +71,21 @@ public class GameOverController {
   @FXML private Group noRevealThiefButtons;
   @FXML private Group revealThiefButtons;
   @FXML private Group showFeedbackButtons;
+  @FXML private ImageView viewAnswerBtn;
+  @FXML private ImageView viewAnswerBtn1;
+  @FXML private ImageView viewAnswerBtn2;
+  @FXML private ImageView exitBtn;
+  @FXML private ImageView exitBtn1;
+  @FXML private ImageView exitBtn2;
+  @FXML private ImageView playAgainBtn;
+  @FXML private ImageView playAgainBtn1;
+  @FXML private ImageView playAgainBtn2;
+  @FXML private ImageView revealThiefBtn1;
+  @FXML private ImageView showFeedbackBtn2;
+  @FXML private ImageView hideFeedbackBtn2;
+  @FXML private ImageView hideAnswerBtn2;
+  @FXML private ImageView hideAnswerBtn1;
+  @FXML private ImageView hideAnswerBtn;
   @FXML private Label noArrest;
   @FXML private Label txtCorrectSuspect;
   @FXML private Label txtWrongSuspect;
@@ -151,7 +167,7 @@ public class GameOverController {
    * @param event the action event triggered by clicking the play again button
    */
   @FXML
-  private void onPlayAgain(ActionEvent event) throws IOException {
+  private void onPlayAgain(MouseEvent event) throws IOException {
     // Resets the game state to be game started
     GameStateContext context = GameStateContext.getInstance();
     context.setState(context.getGameStartedState());
@@ -178,9 +194,9 @@ public class GameOverController {
    * @param event the action event triggered by clicking the reveal thief button
    */
   @FXML
-  private void onRevealThief(ActionEvent event) {
+  private void onRevealThief(MouseEvent event) {
     // Disables the reveal thief button and shows the reveal background
-    btnRevealThief1.setDisable(true);
+    revealThiefBtn1.setDisable(true);
     revealBackground.setVisible(true);
 
     // Shows the correct or incorrect reveal text
@@ -198,7 +214,7 @@ public class GameOverController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onViewAnswer(ActionEvent event) throws IOException {
+  private void onViewAnswer(MouseEvent event) throws IOException {
     // Shows the answer to the user
     txtThiefInfo.setText("The thief was Timothy Cooke (the manager).");
 
@@ -249,12 +265,12 @@ public class GameOverController {
 
     // Shows the tab pane and hides the view answer button
     tabPane.setVisible(true);
-    btnViewAnswer.setVisible(false);
-    btnViewAnswer1.setVisible(false);
-    btnViewAnswer2.setVisible(false);
-    btnHideAnswer.setVisible(true);
-    btnHideAnswer1.setVisible(true);
-    btnHideAnswer2.setVisible(true);
+    viewAnswerBtn.setVisible(false);
+    viewAnswerBtn1.setVisible(false);
+    viewAnswerBtn2.setVisible(false);
+    hideAnswerBtn.setVisible(true);
+    hideAnswerBtn1.setVisible(true);
+    hideAnswerBtn2.setVisible(true);
   }
 
   /**
@@ -263,14 +279,14 @@ public class GameOverController {
    * @param event
    */
   @FXML
-  private void onHideAnswer(ActionEvent event) {
+  private void onHideAnswer(MouseEvent event) {
     tabPane.setVisible(false);
-    btnViewAnswer.setVisible(true);
-    btnViewAnswer1.setVisible(true);
-    btnViewAnswer2.setVisible(true);
-    btnHideAnswer.setVisible(false);
-    btnHideAnswer1.setVisible(false);
-    btnHideAnswer2.setVisible(false);
+    viewAnswerBtn.setVisible(true);
+    viewAnswerBtn1.setVisible(true);
+    viewAnswerBtn2.setVisible(true);
+    hideAnswerBtn.setVisible(false);
+    hideAnswerBtn1.setVisible(false);
+    hideAnswerBtn2.setVisible(false);
   }
 
   /**
@@ -279,11 +295,11 @@ public class GameOverController {
    * @param event the action event triggered by clicking the show feedback button
    */
   @FXML
-  private void onShowFeedback(ActionEvent event) {
+  private void onShowFeedback(MouseEvent event) {
     txtAreaReason.setVisible(true);
     txtAreaReason.setText(reasonText);
-    btnShowFeedback2.setVisible(false);
-    btnHideFeedback2.setVisible(true);
+    showFeedbackBtn2.setVisible(false);
+    hideFeedbackBtn2.setVisible(true);
   }
 
   /**
@@ -292,11 +308,101 @@ public class GameOverController {
    * @param event the action event triggered by clicking the hide feedback button
    */
   @FXML
-  private void onHideFeedback(ActionEvent event) {
+  private void onHideFeedback(MouseEvent event) {
     txtAreaReason.setText("");
     txtAreaReason.setVisible(false);
-    btnShowFeedback2.setVisible(true);
-    btnHideFeedback2.setVisible(false);
+    showFeedbackBtn2.setVisible(true);
+    hideFeedbackBtn2.setVisible(false);
+  }
+
+  @FXML
+  public void handleMouseEntered(MouseEvent event) {
+    context.handleMouseEntered(event);
+    if (event.getSource() == exitBtn) {
+      enlargeElement(exitBtn);
+    } else if (event.getSource() == exitBtn1) {
+      enlargeElement(exitBtn1);
+    } else if (event.getSource() == exitBtn2) {
+      enlargeElement(exitBtn2);
+    } else if (event.getSource() == playAgainBtn1) {
+      enlargeElement(playAgainBtn1);
+    } else if (event.getSource() == playAgainBtn) {
+      enlargeElement(playAgainBtn);
+    } else if (event.getSource() == playAgainBtn2) {
+      enlargeElement(playAgainBtn2);
+    } else if (event.getSource() == viewAnswerBtn) {
+      enlargeElement(viewAnswerBtn);
+    } else if (event.getSource() == viewAnswerBtn1) {
+      enlargeElement(viewAnswerBtn1);
+    } else if (event.getSource() == revealThiefBtn1) {
+      enlargeElement(revealThiefBtn1);
+    } else if (event.getSource() == viewAnswerBtn2) {
+      enlargeElement(viewAnswerBtn2);
+    } else if (event.getSource() == showFeedbackBtn2) {
+      enlargeElement(showFeedbackBtn2);
+    } else if (event.getSource() == hideAnswerBtn2) {
+      enlargeElement(hideAnswerBtn2);
+    } else if (event.getSource() == hideFeedbackBtn2) {
+      enlargeElement(hideFeedbackBtn2);
+    } else if (event.getSource() == hideAnswerBtn1) {
+      enlargeElement(hideAnswerBtn1);
+    } else if (event.getSource() == hideAnswerBtn) {
+      enlargeElement(hideAnswerBtn);
+    }
+  }
+
+  @FXML
+  public void handleMouseExited(MouseEvent event) {
+    context.handleMouseExited(event);
+    if (event.getSource() == exitBtn) {
+      shrinkElement(exitBtn);
+    } else if (event.getSource() == exitBtn1) {
+      shrinkElement(exitBtn1);
+    } else if (event.getSource() == exitBtn2) {
+      shrinkElement(exitBtn2);
+    } else if (event.getSource() == playAgainBtn1) {
+      shrinkElement(playAgainBtn1);
+    } else if (event.getSource() == playAgainBtn) {
+      shrinkElement(playAgainBtn);
+    } else if (event.getSource() == playAgainBtn2) {
+      shrinkElement(playAgainBtn2);
+    } else if (event.getSource() == viewAnswerBtn) {
+      shrinkElement(viewAnswerBtn);
+    } else if (event.getSource() == viewAnswerBtn1) {
+      shrinkElement(viewAnswerBtn1);
+    } else if (event.getSource() == revealThiefBtn1) {
+      shrinkElement(revealThiefBtn1);
+    } else if (event.getSource() == viewAnswerBtn2) {
+      shrinkElement(viewAnswerBtn2);
+    } else if (event.getSource() == showFeedbackBtn2) {
+      shrinkElement(showFeedbackBtn2);
+    } else if (event.getSource() == hideAnswerBtn2) {
+      shrinkElement(hideAnswerBtn2);
+    } else if (event.getSource() == hideFeedbackBtn2) {
+      shrinkElement(hideFeedbackBtn2);
+    } else if (event.getSource() == hideAnswerBtn1) {
+      shrinkElement(hideAnswerBtn1);
+    } else if (event.getSource() == hideAnswerBtn) {
+      shrinkElement(hideAnswerBtn);
+    }
+  }
+
+  // Method to enlarge the map sign and text
+  private void enlargeElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.06);
+    scaleImage.setToY(1.06);
+
+    scaleImage.play();
+  }
+
+  // Method to shrink the map sign and text back to normal
+  private void shrinkElement(ImageView image) {
+    ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
+    scaleImage.setToX(1.0);
+    scaleImage.setToY(1.0);
+
+    scaleImage.play();
   }
 
   /**
@@ -306,7 +412,7 @@ public class GameOverController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onExitClick(ActionEvent event) throws IOException {
+  private void onExitClick(MouseEvent event) throws IOException {
     Platform.exit();
   }
 }
