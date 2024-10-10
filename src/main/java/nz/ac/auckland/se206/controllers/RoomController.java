@@ -40,7 +40,6 @@ public class RoomController {
   @FXML private Arc arcTimer23;
   @FXML private Arc arcTimer24;
   @FXML private Arc arcTimer25;
-  @FXML private Button btnExit;
   @FXML private Button btnOpenMap;
   @FXML private ImageView skipIntroButton;
   @FXML private ImageView computerglow;
