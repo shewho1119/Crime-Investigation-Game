@@ -1,0 +1,25 @@
+/* textFieldStyles.css */
+.text-field {
+  -fx-background-color: rgb(250, 251, 252);
+  -fx-border-color: rgb(223, 225, 230);
+  -fx-text-fill: rgb(9, 30, 66);
+  -fx-cursor: text;
+  -fx-border-radius: 3px;
+  -fx-border-width: 2px;
+  -fx-border-style: solid;
+  -fx-box-sizing: border-box;
+  -fx-font-size: 14px;
+  -fx-padding: 8px 6px;
+  -fx-min-height: 36px;
+  -fx-transition: -fx-background-color 0.2s ease-in-out, -fx-border-color 0.2s ease-in-out;
+  -fx-line-height: 1.42857;
+}
+
+.text-field:hover {
+  -fx-background-color: rgb(235, 236, 240);
+}
+
+.text-field:focused {
+  -fx-background-color: rgb(255, 255, 255);
+  -fx-border-color: rgb(76, 154, 255);
+}
