@@ -24,9 +24,9 @@
             <Image url="@../images/newguessingimg.PNG" />
          </image>
       </ImageView>
-      <Label alignment="CENTER" layoutX="270.0" layoutY="8.0" text="Making Guess" textFill="WHITE">
+      <Label alignment="CENTER" layoutX="226.0" layoutY="10.0" text="Make your Guess!" textFill="WHITE">
          <font>
-            <Font name="System Bold" size="38.0" />
+            <Font name="OCR A Extended" size="38.0" />
          </font>
       </Label>
       <Label fx:id="lblProfession" layoutX="14.0" layoutY="547.0" prefHeight="37.0" prefWidth="289.0" wrapText="true">
@@ -52,7 +52,10 @@
          <font>
             <Font name="System Bold Italic" size="24.0" />
          </font></Label>
-      <TextArea fx:id="evidenceTextArea" layoutX="294.0" layoutY="516.0" prefHeight="62.0" prefWidth="389.0" promptText="What is your evidence?" wrapText="true" />
+      <TextArea fx:id="evidenceTextArea" layoutX="294.0" layoutY="516.0" prefHeight="62.0" prefWidth="389.0" promptText="What is your evidence?" wrapText="true">
+         <font>
+            <Font name="OCR A Extended" size="12.0" />
+         </font></TextArea>
       <Label fx:id="submitRequirements" alignment="CENTER" layoutX="293.0" layoutY="570.0" prefHeight="20.0" prefWidth="389.0" textAlignment="CENTER" textFill="WHITE" visible="false">
          <font>
             <Font name="System Italic" size="14.0" />
@@ -73,11 +76,11 @@
             </Label>
          </children>
       </Group>
-      <Button fx:id="btnViewChatLogs" layoutX="325.0" layoutY="432.0" mnemonicParsing="false" onAction="#onViewChatLogs" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="37.0" prefWidth="139.0" stylesheets="@../css/buttons.css" text="View Chat Logs">
-         <font>
-            <Font name="System Bold" size="14.0" />
-         </font>
-      </Button>
+      <ImageView fx:id="viewChatBtn" fitHeight="45.0" fitWidth="173.0" layoutX="311.0" layoutY="424.0" onMouseClicked="#onViewChatLogs" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/view-chats.PNG" />
+         </image>
+      </ImageView>
       <TabPane fx:id="tabPane" layoutX="10.0" layoutY="251.0" prefHeight="226.0" prefWidth="769.0" side="BOTTOM" visible="false">
          <tabs>
             <Tab closable="false" style="-fx-font-weight: bold;" text="Timothy Cooke - Manager (Left)">
@@ -147,7 +150,7 @@
       </Group>
       <Label fx:id="noGuessText" alignment="CENTER" layoutX="18.0" layoutY="484.0" prefHeight="108.0" prefWidth="256.0" text="Click on a suspect to select who you think the thief is." textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
-            <Font name="System Bold" size="18.0" />
+            <Font name="OCR A Extended" size="18.0" />
          </font>
       </Label>
       <ImageView fx:id="exitBtn" fitHeight="44.0" fitWidth="131.0" layoutX="5.0" layoutY="3.0" onMouseClicked="#onExit" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true">

@@ -16,7 +16,6 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.concurrent.Task;
-import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
@@ -68,10 +67,10 @@ public class MakingGuessController {
   @FXML private Arc guessArcTimer4;
   @FXML private Arc guessArcTimer5;
   @FXML private Button btnSubmitGuess;
-  @FXML private Button btnViewChatLogs;
   @FXML private Group madeGuessGroup;
   @FXML private ImageView btnCloseChat;
   @FXML private ImageView exitBtn;
+  @FXML private ImageView viewChatBtn;
   @FXML private Label guessTimerLabel;
   @FXML private Label loadingText;
   @FXML private Label noGuessText;
@@ -186,9 +185,10 @@ public class MakingGuessController {
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
-
     if (event.getSource() == exitBtn) {
       enlargeElement(exitBtn);
+    } else if (event.getSource() == viewChatBtn) {
+      enlargeElement(viewChatBtn);
     }
   }
 
@@ -197,6 +197,8 @@ public class MakingGuessController {
     context.handleMouseExited(event);
     if (event.getSource() == exitBtn) {
       shrinkElement(exitBtn);
+    } else if (event.getSource() == viewChatBtn) {
+      shrinkElement(viewChatBtn);
     }
   }
 
@@ -270,8 +272,8 @@ public class MakingGuessController {
   }
 
   @FXML
-  private void onViewChatLogs(ActionEvent event) {
-    btnViewChatLogs.setVisible(false);
+  private void onViewChatLogs(MouseEvent event) {
+    viewChatBtn.setVisible(false);
     btnCloseChat.setVisible(true);
     tabPane.setVisible(true);
   }
@@ -286,7 +288,7 @@ public class MakingGuessController {
   private void onCloseChat(MouseEvent event) {
     tabPane.setVisible(false);
     btnCloseChat.setVisible(false);
-    btnViewChatLogs.setVisible(true);
+    viewChatBtn.setVisible(true);
   }
 
   /**
