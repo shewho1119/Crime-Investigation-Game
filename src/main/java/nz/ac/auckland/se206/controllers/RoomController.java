@@ -59,7 +59,7 @@ public class RoomController {
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectDoor;
   @FXML private Rectangle rectServer;
-  @FXML private Rectangle skipIntroBackground;
+  // @FXML private Rectangle skipIntroBackground;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
@@ -180,10 +180,10 @@ public class RoomController {
     }
 
     if (AudioManager.isPlayingIntro()) {
-      skipIntroBackground.setVisible(true);
+      // skipIntroBackground.setVisible(true);
       skipIntroButton.setVisible(true);
     } else {
-      skipIntroBackground.setVisible(false);
+      // skipIntroBackground.setVisible(false);
       skipIntroButton.setVisible(false);
     }
   }
@@ -212,7 +212,7 @@ public class RoomController {
   }
 
   // Method to enlarge the map sign and text
-  public void enlargeElement(ImageView image) {
+  private void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.06);
     scaleImage.setToY(1.06);
@@ -221,7 +221,7 @@ public class RoomController {
   }
 
   // Method to shrink the map sign and text back to normal
-  public void shrinkElement(ImageView image) {
+  private void shrinkElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.0);
     scaleImage.setToY(1.0);
@@ -346,14 +346,14 @@ public class RoomController {
   @FXML
   private void onSkipIntro(MouseEvent event) {
     AudioManager.skipIntroAudio();
-    skipIntroBackground.setVisible(false);
+    // skipIntroBackground.setVisible(false);
     skipIntroButton.setVisible(false);
   }
 
   private void onIntroFinished() {
     Platform.runLater(
         () -> {
-          skipIntroBackground.setVisible(false);
+          // skipIntroBackground.setVisible(false);
           skipIntroButton.setVisible(false);
         });
   }
