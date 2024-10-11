@@ -196,6 +196,11 @@ public class ChatController {
         });
   }
 
+  /**
+   * Gets the current image based on the profession and image index.
+   *
+   * @return the current image
+   */
   private ImageView getCurrentImage() {
     switch (profession) {
       case "Cleaner":
@@ -242,6 +247,7 @@ public class ChatController {
     }
   }
 
+  /** Updates the image based on the profession and image index. */
   private void updateImage() {
     ImageView currentImage = getCurrentImage();
     imageIndex = (imageIndex + 1) % 4;
@@ -294,11 +300,21 @@ public class ChatController {
     App.setRoot("map");
   }
 
+  /**
+   * Handles mouse clicks on the map button.
+   *
+   * @param event the mouse event triggered by clicking the map button
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
   }
 
+  /**
+   * Handles mouse exits on the map button.
+   *
+   * @param event the mouse event triggered by exiting the map button
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -421,6 +437,11 @@ public class ChatController {
     addChatHistory();
   }
 
+  /**
+   * Gets the system prompt based on the profession.
+   *
+   * @return the system prompt
+   */
   private String getSystemPrompt() {
     Map<String, String> map = new HashMap<>();
     map.put("profession", profession);
@@ -502,6 +523,11 @@ public class ChatController {
     }
   }
 
+  /**
+   * Adds a user message to the chat container.
+   *
+   * @param message the message to add
+   */
   public void addUserMessage(String message) {
     HBox textBox = new HBox();
     Label textLabel = new Label(message);
@@ -555,6 +581,12 @@ public class ChatController {
     new Thread(task).start();
   }
 
+  /**
+   * Adds a chat message to the chat container.
+   *
+   * @param message the message to add
+   * @param textBox the HBox to add the message to
+   */
   public void addChatMessage(String message, HBox textBox) {
     Platform.runLater(
         () -> {
@@ -616,6 +648,7 @@ public class ChatController {
         });
   }
 
+  /** Adds the chat history to the chat container. */
   public void addChatHistory() {
     String[] messages = getChatHistory(profession).split("\n\n");
 
@@ -647,6 +680,12 @@ public class ChatController {
     }
   }
 
+  /**
+   * Starts the thinking animation.
+   *
+   * @param textBox the HBox to add the thinking animation to
+   * @param textLabel the Label to display the thinking animation
+   */
   public void startThinking(HBox textBox, Label textLabel) {
     if (thinkingTimeline != null) {
       thinkingTimeline.stop();

@@ -109,10 +109,20 @@ public class AudioManager {
     }
   }
 
+  /**
+   * Check if audio is muted
+   *
+   * @return true if audio is muted, false otherwise
+   */
   public static Boolean isMuted() {
     return backgroundMediaPlayer.isMute();
   }
 
+  /**
+   * Check if intro audio is playing
+   *
+   * @return true if intro audio is playing, false otherwise
+   */
   public static Boolean isPlayingIntro() {
     return isPlayingIntro;
   }

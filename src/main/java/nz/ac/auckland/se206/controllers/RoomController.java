@@ -179,7 +179,7 @@ public class RoomController {
     }
   }
 
-  // Replace the Image when enabled/disabled
+  /** Updates the state of the guess button based on the requirements to make a guess. */
   private void updateGuessButtonState() {
     if (readyToGuess) {
       guessEnable.setVisible(true);
@@ -202,7 +202,11 @@ public class RoomController {
     App.setRoot("map");
   }
 
-  // Method to enlarge the map sign and text
+  /**
+   * Method to enlarge the map sign and text when hovered over.
+   *
+   * @param image the image to enlarge
+   */
   private void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.06);
@@ -211,7 +215,11 @@ public class RoomController {
     scaleImage.play();
   }
 
-  // Method to shrink the map sign and text back to normal
+  /**
+   * Method to shrink the map sign and text when hovered over.
+   *
+   * @param image the image to shrink
+   */
   private void shrinkElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.0);
@@ -220,6 +228,11 @@ public class RoomController {
     scaleImage.play();
   }
 
+  /**
+   * Handles the event when the mouse enters a button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
@@ -237,6 +250,11 @@ public class RoomController {
     }
   }
 
+  /**
+   * Handles the event when the mouse exits a button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -254,6 +272,11 @@ public class RoomController {
     }
   }
 
+  /**
+   * Handles the event when the mouse enters the guess button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   private void hoverGuessButton(MouseEvent event) {
     // guessGlow.setVisible(true);
@@ -268,6 +291,11 @@ public class RoomController {
     }
   }
 
+  /**
+   * Handles the event when the mouse exits the guess button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   private void unhoverGuessButton(MouseEvent event) {
     // guessGlow.setVisible(true);
@@ -303,7 +331,12 @@ public class RoomController {
     context.handleGuessClick();
   }
 
-  // Handle ImageView click to make a guess
+  /**
+   * Handles the guess image click event.
+   *
+   * @param event the mouse event triggered by clicking the guess image
+   * @throws IOException if there is an I/O error
+   */
   @FXML
   private void handleGuessImageClick(MouseEvent event) throws IOException {
     if (readyToGuess) {
@@ -340,6 +373,7 @@ public class RoomController {
     skipIntroButton.setVisible(false);
   }
 
+  /** Handles the event when the intro audio has finished playing. */
   private void onIntroFinished() {
     skipIntroButton.setVisible(false);
   }
