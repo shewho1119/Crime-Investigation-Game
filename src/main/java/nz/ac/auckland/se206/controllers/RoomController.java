@@ -117,8 +117,6 @@ public class RoomController {
     String guessRequirementsString = context.checkGuessRequirements();
     readyToGuess = !guessRequirementsString.contains("false");
 
-    // btnGuess.setDisable(!readyToGuess);
-
     updateGuessButtonState(); // This updates the ImageView button state
 
     String[] splitGuessRequirements = context.checkGuessRequirements().split(" ");

@@ -9,14 +9,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 import java.util.stream.Collectors;
-
-import javafx.animation.ScaleTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.Cursor;
-import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -34,15 +30,15 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Arc;
-import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.utils.CrimeSceneButtonHover;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 /**
- * Controller class for the Access Log view.
- * Manages the access logs, filters, and user interactions within the access log scene.
+ * Controller class for the Access Log view. Manages the access logs, filters, and user interactions
+ * within the access log scene.
  */
 public class AccessController {
 
@@ -51,41 +47,17 @@ public class AccessController {
   // Predefined data for specific workers
   private static final AccessLog[] predefinedLogs = {
     new AccessLog(
-        "Amy Moore",
-        LocalDate.of(2007, 6, 29),
-        LocalTime.of(20, 1),
-        "Cleaner",
-        "Routine Cleaning"),
+        "Amy Moore", LocalDate.of(2007, 6, 29), LocalTime.of(20, 1), "Cleaner", "Routine Cleaning"),
     new AccessLog(
-        "Amy Moore",
-        LocalDate.of(2007, 6, 28),
-        LocalTime.of(17, 1),
-        "Cleaner",
-        "Routine Cleaning"),
+        "Amy Moore", LocalDate.of(2007, 6, 28), LocalTime.of(17, 1), "Cleaner", "Routine Cleaning"),
     new AccessLog(
-        "Amy Moore",
-        LocalDate.of(2007, 6, 27),
-        LocalTime.of(17, 3),
-        "Cleaner",
-        "Routine Cleaning"),
+        "Amy Moore", LocalDate.of(2007, 6, 27), LocalTime.of(17, 3), "Cleaner", "Routine Cleaning"),
     new AccessLog(
-        "Amy Moore",
-        LocalDate.of(2007, 6, 26),
-        LocalTime.of(17, 2),
-        "Cleaner",
-        "Routine Cleaning"),
+        "Amy Moore", LocalDate.of(2007, 6, 26), LocalTime.of(17, 2), "Cleaner", "Routine Cleaning"),
     new AccessLog(
-        "Amy Moore",
-        LocalDate.of(2007, 6, 25),
-        LocalTime.of(17, 2),
-        "Cleaner",
-        "Routine Cleaning"),
+        "Amy Moore", LocalDate.of(2007, 6, 25), LocalTime.of(17, 2), "Cleaner", "Routine Cleaning"),
     new AccessLog(
-        "Amy Moore",
-        LocalDate.of(2007, 6, 24),
-        LocalTime.of(17, 6),
-        "Cleaner",
-        "Routine Cleaning"),
+        "Amy Moore", LocalDate.of(2007, 6, 24), LocalTime.of(17, 6), "Cleaner", "Routine Cleaning"),
     new AccessLog(
         "Amy Moore",
         LocalDate.of(2007, 6, 23),
@@ -93,17 +65,9 @@ public class AccessController {
         "Cleaner",
         "Routine Cleaning"),
     new AccessLog(
-        "Timothy Cooke",
-        LocalDate.of(2007, 6, 29),
-        LocalTime.of(19, 0),
-        "Manager",
-        "Server Check"),
+        "Timothy Cooke", LocalDate.of(2007, 6, 29), LocalTime.of(19, 0), "Manager", "Server Check"),
     new AccessLog(
-        "Timothy Cooke",
-        LocalDate.of(2007, 6, 26),
-        LocalTime.of(12, 5),
-        "Manager",
-        "Audit"),
+        "Timothy Cooke", LocalDate.of(2007, 6, 26), LocalTime.of(12, 5), "Manager", "Audit"),
     new AccessLog(
         "Timothy Cooke",
         LocalDate.of(2007, 6, 23),
@@ -194,45 +158,6 @@ public class AccessController {
 
   // Static methods
 
-  /**
-   * Adds a pop-out hover effect to an anchor pane.
-   *
-   * @param anchorPane The anchor pane to apply the hover effect.
-   * @param imageView The image view to apply the hover effect.
-   */
-  public static void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    // Create a scale transition for the hover effect
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
-    ColorAdjust colorAdjust = new ColorAdjust();
-
-    // Set the scale transition properties
-    scaleTransition.setFromX(1.0);
-    scaleTransition.setFromY(1.0);
-
-    // Add event listeners for mouse enter and exit
-    anchorPane.setOnMouseEntered(
-        event -> {
-          scaleTransition.setToX(1.05);
-          scaleTransition.setToY(1.05);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(0);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.HAND);
-        });
-
-    anchorPane.setOnMouseExited(
-        event -> {
-          scaleTransition.setToX(1.0);
-          scaleTransition.setToY(1.0);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(-1);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.DEFAULT);
-        });
-  }
-
   // Instance fields
 
   @FXML private AnchorPane crimeSceneButtonPane;
@@ -274,17 +199,20 @@ public class AccessController {
     TimeManager.setArcs(arcTimer61, arcTimer62, arcTimer63, arcTimer64, arcTimer65);
 
     // Disable horizontal scrolling in the table view
-    tableView.addEventFilter(ScrollEvent.ANY, event -> {
-    if (event.getDeltaX() != 0) {
-        event.consume();
-    }
-    });
+    tableView.addEventFilter(
+        ScrollEvent.ANY,
+        event -> {
+          if (event.getDeltaX() != 0) {
+            event.consume();
+          }
+        });
 
     // Set the color effect and hover effect for the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
-    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+    CrimeSceneButtonHover.addCrimeSceneButtonHoverEffect(
+        crimeSceneButtonPane, crimeSceneButtonImage);
 
     // Hide the error dialog pane
     errorDialogPane.setVisible(false);
@@ -342,8 +270,7 @@ public class AccessController {
       // Check if the person already has a department assigned
       String randomDepartment =
           nameDepartmentMap.computeIfAbsent(
-              randomName,
-              key -> departments.get(random.nextInt(departments.size())));
+              randomName, key -> departments.get(random.nextInt(departments.size())));
 
       String randomAction = actions.get(random.nextInt(actions.size()));
 
@@ -362,9 +289,7 @@ public class AccessController {
     }
   }
 
-  /**
-   * Filters logs based on both name and date.
-   */
+  /** Filters logs based on both name and date. */
   @FXML
   private void onFilterLogs() {
     String searchName = nameSearch.getText().trim().toLowerCase();
@@ -403,7 +328,8 @@ public class AccessController {
         dateFilter.setStyle("-fx-border-color: red; -fx-border-width: 2;");
         showNoMatchAlert(
             "Invalid date or no match",
-            "Only previous 7 days of log data are viewable. Please select a date within 22/06/2007 and 29/06/2007.");
+            "Only previous 7 days of log data are viewable. Please select a date within 22/06/2007"
+                + " and 29/06/2007.");
       }
     }
 
