@@ -276,7 +276,7 @@ public class GameOverController {
   /**
    * Handles the hide answer button click event to hide the answer from the user.
    *
-   * @param event
+   * @param event the action event triggered by clicking the hide answer button.
    */
   @FXML
   private void onHideAnswer(MouseEvent event) {

@@ -8,6 +8,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.util.Duration;
 
+/**
+ * Adds hover effects to the crime scene button, including scaling and color adjustments.
+ */
 public class CrimeSceneButtonHover {
   /**
    * Adds hover effects to the crime scene button, including scaling and color adjustments.

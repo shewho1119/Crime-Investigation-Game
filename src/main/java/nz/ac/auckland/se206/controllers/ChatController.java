@@ -739,6 +739,11 @@ public class ChatController {
     thinkingTimeline.play();
   }
 
+  /**
+   * Stops the thinking animation of the dots in the chat scene.
+   * 
+   * @param textBox the HBox to clear the thinking animation from
+   */
   public void stopThinking(HBox textBox) {
     if (thinkingTimeline != null) {
       thinkingTimeline.stop();

@@ -3,6 +3,9 @@ package nz.ac.auckland.se206.controllers;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+/**
+ * Represents an access log entry in the system.
+ */
 public class AccessLog {
   private LocalDate date;
   private LocalTime time;
@@ -10,6 +13,15 @@ public class AccessLog {
   private String department;
   private String user;
 
+  /**
+   * Create a new access log.
+   *
+   * @param user the user who accessed the system
+   * @param date the date of the access log
+   * @param time the time of the access log
+   * @param department the department that the user accessed
+   * @param action the action that the user performed
+   */
   public AccessLog(String user, LocalDate date, LocalTime time, String department, String action) {
     this.user = user;
     this.date = date;
