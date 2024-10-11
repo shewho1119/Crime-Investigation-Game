@@ -55,7 +55,11 @@ public class MakingGuessController {
   private static GameStateContext context = new GameStateContext();
   private static MakingGuessController instance;
 
-  // Static methods
+  /**
+   * Gets the instance of the making guess controller.
+   *
+   * @return the instance of the making guess controller
+   */
   public static MakingGuessController getInstance() {
     return instance;
   }
@@ -83,9 +87,9 @@ public class MakingGuessController {
   @FXML private ScrollPane rivalScrollPane;
   @FXML private TabPane tabPane;
   @FXML private TextArea evidenceTextArea;
-  @FXML private VBox cleanerVBox;
-  @FXML private VBox managerVBox;
-  @FXML private VBox rivalVBox;
+  @FXML private VBox cleanerVerticalBox;
+  @FXML private VBox managerVerticalBox;
+  @FXML private VBox rivalVerticalBox;
 
   private List<String> loadingMessages = new ArrayList<>();
   private Random random = new Random();
@@ -111,9 +115,9 @@ public class MakingGuessController {
         guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
 
     // Add the chat history for each person to the chat container
-    addChatHistory(managerVBox, "Manager");
-    addChatHistory(cleanerVBox, "Cleaner");
-    addChatHistory(rivalVBox, "Rival");
+    addChatHistory(managerVerticalBox, "Manager");
+    addChatHistory(cleanerVerticalBox, "Cleaner");
+    addChatHistory(rivalVerticalBox, "Rival");
 
     // Bind the submit button to the choice box and text area so it can only be clicked when both
     // are filled
@@ -151,6 +155,12 @@ public class MakingGuessController {
     }
   }
 
+  /**
+   * Adds the chat history for a person to the chat container.
+   *
+   * @param chatContainer the chat container to add the chat history to
+   * @param profession the profession of the person to get the chat history for
+   */
   public void addChatHistory(VBox chatContainer, String profession) {
     // Get the chat history for the specified profession
     String[] messages = chatController.getChatHistory(profession).split("\n\n");
@@ -197,6 +207,11 @@ public class MakingGuessController {
     }
   }
 
+  /**
+   * Handles mouse clicks on the exit button.
+   *
+   * @param event the mouse event triggered by clicking the exit button
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
@@ -207,6 +222,11 @@ public class MakingGuessController {
     }
   }
 
+  /**
+   * Handles mouse clicks on the exit button.
+   *
+   * @param event the mouse event triggered by clicking the exit button
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -217,7 +237,11 @@ public class MakingGuessController {
     }
   }
 
-  // Method to enlarge the map sign and text
+  /**
+   * Enlarges the map sign and text when the mouse enters the map sign.
+   *
+   * @param image
+   */
   private void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.06);
@@ -226,7 +250,11 @@ public class MakingGuessController {
     scaleImage.play();
   }
 
-  // Method to shrink the map sign and text back to normal
+  /**
+   * Shrinks the map sign and text when the mouse exits the map sign.
+   *
+   * @param image the image to shrink
+   */
   private void shrinkElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.0);
@@ -286,6 +314,11 @@ public class MakingGuessController {
     context.handleRectangleClick(event, clickedRectangle.getId());
   }
 
+  /**
+   * Handles mouse clicks on the view chat button. Displays the chat log for the clicked person.
+   *
+   * @param event the mouse event triggered by clicking the chat button
+   */
   @FXML
   private void onViewChatLogs(MouseEvent event) {
     viewChatBtn.setVisible(false);
@@ -451,7 +484,12 @@ public class MakingGuessController {
     }
   }
 
-  /** Checks if the reasoning provided by the user is valid using AI. */
+  /**
+   * Checks if the reasoning provided by the user is valid using AI.
+   *
+   * @return the response from the AI
+   * @throws ApiProxyException if there is an error with the API proxy
+   */
   private String isReasoningValid() throws ApiProxyException {
     try {
       // Read the prompt from the file
@@ -469,7 +507,12 @@ public class MakingGuessController {
     }
   }
 
-  /** Gets the reasoning for the wrong suspect using AI. */
+  /**
+   * Gets the reasoning for the wrong suspect using AI.
+   *
+   * @return the response from the AI
+   * @throws ApiProxyException if there is an error with the API proxy
+   */
   private String getReasonForWrongSuspect() throws ApiProxyException {
     try {
       // Read the prompt from the file
@@ -493,6 +536,12 @@ public class MakingGuessController {
     }
   }
 
+  /**
+   * Completes the chat request using the AI.
+   *
+   * @param prompt the prompt to send to the AI
+   * @return the response from the AI
+   */
   private String completeChatRequest(String prompt) {
     try {
       // Create a new chat completion request
@@ -520,7 +569,11 @@ public class MakingGuessController {
     }
   }
 
-  /** Loads the loading messages from the file into the list. */
+  /**
+   * Loads the messages from the file containing the loading texts.
+   *
+   * @throws IOException if there is an I/O error
+   */
   private void loadMessagesFromFile() throws IOException {
     InputStream inputStream = getClass().getResourceAsStream("/prompts/LoadingTexts.txt");
 
@@ -562,7 +615,7 @@ public class MakingGuessController {
     textCycleTimeline.play();
   }
 
-  // Stops the loading animation.
+  /** Stops the loading animation. */
   private void stopLoadingAnimation() {
     if (textCycleTimeline != null) {
       textCycleTimeline.stop();

@@ -326,6 +326,11 @@ public class GameOverController {
     hideFeedbackBtn2.setVisible(false);
   }
 
+  /**
+   * Handles the mouse entered event for the buttons.
+   *
+   * @param event the mouse event triggered by entering the button
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     // Handles the mouse entered event
@@ -378,6 +383,11 @@ public class GameOverController {
     }
   }
 
+  /**
+   * Handles the mouse exited event for the buttons.
+   *
+   * @param event the mouse event triggered by exiting the button
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -414,7 +424,11 @@ public class GameOverController {
     }
   }
 
-  // Method to enlarge the map sign and text
+  /**
+   * Enlarges the map sign and text when the mouse hovers over it.
+   *
+   * @param image the image to be enlarged
+   */
   private void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.06);
@@ -423,7 +437,11 @@ public class GameOverController {
     scaleImage.play();
   }
 
-  // Method to shrink the map sign and text back to normal
+  /**
+   * Shrinks the map sign and text when the mouse exits it.
+   *
+   * @param image the image to be shrunk
+   */
   private void shrinkElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.0);

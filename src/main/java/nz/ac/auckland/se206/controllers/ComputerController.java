@@ -34,6 +34,7 @@ import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.utils.CrimeSceneButtonHover;
 import nz.ac.auckland.se206.utils.TimeManager;
 
 public class ComputerController {
@@ -126,7 +127,8 @@ public class ComputerController {
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
-    addCrimeSceneHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+    CrimeSceneButtonHover.addCrimeSceneButtonHoverEffect(
+        crimeSceneButtonPane, crimeSceneButtonImage);
 
     // Set up the security log table view
     dateColumn.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDate()));
@@ -377,21 +379,21 @@ public class ComputerController {
 
       // Set the row factory
       tableView.setRowFactory(
-        tv ->
-          new TableRow<VideoLog>() {
-            @Override
-            protected void updateItem(VideoLog item, boolean empty) {
-              super.updateItem(item, empty);
-              // Set the row style
-              if (item == null || empty) {
-                setStyle("");
-              } else if ("Corrupted".equals(item.getStatus())) {
-                setStyle("-fx-background-color: #ffcccc;");
-              } else {
-                setStyle("");
-              }
-            }
-          });
+          tv ->
+              new TableRow<VideoLog>() {
+                @Override
+                protected void updateItem(VideoLog item, boolean empty) {
+                  super.updateItem(item, empty);
+                  // Set the row style
+                  if (item == null || empty) {
+                    setStyle("");
+                  } else if ("Corrupted".equals(item.getStatus())) {
+                    setStyle("-fx-background-color: #ffcccc;");
+                  } else {
+                    setStyle("");
+                  }
+                }
+              });
 
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
@@ -437,16 +439,6 @@ public class ComputerController {
       loginAttemptTimeline.setCycleCount(1);
       loginAttemptTimeline.play();
     }
-  }
-
-  /**
-   * Adds a pop-out hover effect to an anchor pane.
-   *
-   * @param anchorPane The anchor pane to apply the hover effect.
-   * @param imageView The image view to apply the hover effect.
-   */
-  private void addCrimeSceneHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    AccessController.addCrimeSceneButtonHoverEffect(anchorPane, imageView);
   }
 
   /**

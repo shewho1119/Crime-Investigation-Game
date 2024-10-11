@@ -89,7 +89,7 @@ public class ChatController {
   @FXML private ImageView speechbubble;
   @FXML private Label timerLabel3;
   @FXML private TextField txtInput;
-  @FXML private ScrollPane vBoxScrollPane;
+  @FXML private ScrollPane verticalBoxScrollPane;
   @FXML private VBox chatContainer;
   @FXML private HBox thinkingBox;
 
@@ -112,8 +112,8 @@ public class ChatController {
     txtInput.setVisible(true);
     btnSend.setVisible(true);
     chatContainer.setVisible(true);
-    vBoxScrollPane.setVisible(true);
-    vBoxScrollPane.setVvalue(1.0);
+    verticalBoxScrollPane.setVisible(true);
+    verticalBoxScrollPane.setVvalue(1.0);
 
     addMapButtonHoverEffect(mapButtonImage);
 
@@ -196,6 +196,11 @@ public class ChatController {
         });
   }
 
+  /**
+   * Gets the current image based on the profession and image index.
+   *
+   * @return the current image
+   */
   private ImageView getCurrentImage() {
     // Return the current image based on the profession and image index
     switch (profession) {
@@ -253,6 +258,7 @@ public class ChatController {
     }
   }
 
+  /** Updates the image based on the profession and image index. */
   private void updateImage() {
     ImageView currentImage = getCurrentImage();
     imageIndex = (imageIndex + 1) % 4;
@@ -305,11 +311,21 @@ public class ChatController {
     App.setRoot("map");
   }
 
+  /**
+   * Handles mouse clicks on the map button.
+   *
+   * @param event the mouse event triggered by clicking the map button
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
   }
 
+  /**
+   * Handles mouse exits on the map button.
+   *
+   * @param event the mouse event triggered by exiting the map button
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -432,6 +448,11 @@ public class ChatController {
     addChatHistory();
   }
 
+  /**
+   * Gets the system prompt based on the profession.
+   *
+   * @return the system prompt
+   */
   private String getSystemPrompt() {
     Map<String, String> map = new HashMap<>();
     map.put("profession", profession);
@@ -501,7 +522,7 @@ public class ChatController {
         Platform.runLater(
             () -> {
               stopThinking(textBox1);
-              vBoxScrollPane.setVvalue(1.0);
+              verticalBoxScrollPane.setVvalue(1.0);
               addChatMessage(result.getChatMessage().getContent(), textBox1);
             });
       }
@@ -513,6 +534,11 @@ public class ChatController {
     }
   }
 
+  /**
+   * Adds a user message to the chat container.
+   *
+   * @param message the message to add
+   */
   public void addUserMessage(String message) {
     // User chat part
     HBox textBox = new HBox();
@@ -580,6 +606,12 @@ public class ChatController {
     new Thread(task).start();
   }
 
+  /**
+   * Adds a chat message to the chat container.
+   *
+   * @param message the message to add
+   * @param textBox the HBox to add the message to
+   */
   public void addChatMessage(String message, HBox textBox) {
     // Add the chat message to the chat container
     Platform.runLater(
@@ -636,7 +668,7 @@ public class ChatController {
                   Duration.millis(5 * message.length()),
                   event -> {
                     btnSend.setDisable(false);
-                    vBoxScrollPane.setVvalue(1.0);
+                    verticalBoxScrollPane.setVvalue(1.0);
                   });
           timeline.getKeyFrames().add(endFrame);
 
@@ -644,6 +676,7 @@ public class ChatController {
         });
   }
 
+  /** Adds the chat history to the chat container. */
   public void addChatHistory() {
     // Split the chat history into individual messages
     String[] messages = getChatHistory(profession).split("\n\n");
@@ -683,6 +716,12 @@ public class ChatController {
     }
   }
 
+  /**
+   * Starts the thinking animation.
+   *
+   * @param textBox the HBox to add the thinking animation to
+   * @param textLabel the Label to display the thinking animation
+   */
   public void startThinking(HBox textBox, Label textLabel) {
     if (thinkingTimeline != null) {
       thinkingTimeline.stop();

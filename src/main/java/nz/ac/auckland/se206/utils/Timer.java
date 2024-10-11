@@ -102,6 +102,11 @@ public class Timer {
     return timeRemaining;
   }
 
+  /**
+   * Getter for the total time.
+   *
+   * @return the total time in seconds
+   */
   public int getTotalTime() {
     return totalTime;
   }

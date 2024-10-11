@@ -1,18 +1,20 @@
 package nz.ac.auckland.se206.utils;
 
 import java.io.File;
+import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
 public class AudioManager {
+  private static boolean isPlayingIntro = false;
   private static MediaPlayer backgroundMediaPlayer;
   private static MediaPlayer mediaPlayer;
 
-  private static boolean isPlayingIntro = false;
+  private static ImageView skipIntroBtn;
 
   /**
    * Play audio file
-   * 
+   *
    * @param audioFilePath path to audio file
    */
   public static void playAudio(String audioFilePath) {
@@ -24,9 +26,13 @@ public class AudioManager {
     mediaPlayer.play();
   }
 
+  public static void setSkipIntroButton(ImageView skipIntroButton) {
+    skipIntroBtn = skipIntroButton;
+  }
+
   /**
    * Play intro audio file
-   * 
+   *
    * @param introAudioFilePath path to intro audio file
    */
   public static void playIntroAudio(String introAudioFilePath, Runnable onIntroFinished) {
@@ -48,6 +54,10 @@ public class AudioManager {
           }
           // Execute callback to notify the controller
           if (onIntroFinished != null) {
+            System.out.println("Intro audio finished");
+            if (skipIntroBtn != null) {
+              skipIntroBtn.setVisible(false);
+            }
             onIntroFinished.run();
           }
         });
@@ -55,7 +65,7 @@ public class AudioManager {
 
   /**
    * Play background audio file
-   * 
+   *
    * @param backgroundAudioFilePath path to background audio file
    */
   public static void playBackgroundAudio(String backgroundAudioFilePath) {
@@ -69,9 +79,7 @@ public class AudioManager {
     backgroundMediaPlayer.play();
   }
 
-  /**
-   * Skip intro audio file
-   */
+  /** Skip intro audio file */
   public static void skipIntroAudio() {
     // Stop the intro audio file
     if (mediaPlayer != null) {
@@ -83,9 +91,7 @@ public class AudioManager {
     }
   }
 
-  /**
-   * Mute audio file
-   */
+  /** Mute audio file */
   public static void muteAudio() {
     if (backgroundMediaPlayer != null) {
       backgroundMediaPlayer.setMute(true);
@@ -93,9 +99,7 @@ public class AudioManager {
     }
   }
 
-  /**
-   * Unmute audio file
-   */
+  /** Unmute audio file */
   public static void unmuteAudio() {
     if (backgroundMediaPlayer != null) {
       backgroundMediaPlayer.setMute(false);
@@ -105,10 +109,20 @@ public class AudioManager {
     }
   }
 
+  /**
+   * Check if audio is muted
+   *
+   * @return true if audio is muted, false otherwise
+   */
   public static Boolean isMuted() {
     return backgroundMediaPlayer.isMute();
   }
 
+  /**
+   * Check if intro audio is playing
+   *
+   * @return true if intro audio is playing, false otherwise
+   */
   public static Boolean isPlayingIntro() {
     return isPlayingIntro;
   }

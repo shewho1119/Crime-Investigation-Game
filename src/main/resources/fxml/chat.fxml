@@ -111,7 +111,7 @@
          </image>
       </ImageView>
     <TextArea fx:id="txtaChat" editable="false" layoutX="27.0" layoutY="32.0" prefHeight="331.0" prefWidth="475.0" stylesheets="@../css/styles.css" wrapText="true" />
-      <ScrollPane fx:id="vBoxScrollPane" hbarPolicy="NEVER" layoutX="25.0" layoutY="35.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
+      <ScrollPane fx:id="verticalBoxScrollPane" hbarPolicy="NEVER" layoutX="25.0" layoutY="35.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
          <content>
             <VBox fx:id="chatContainer" prefHeight="313.0" prefWidth="461.0" />
          </content>
