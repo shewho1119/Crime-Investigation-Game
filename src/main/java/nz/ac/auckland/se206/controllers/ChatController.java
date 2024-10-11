@@ -197,7 +197,9 @@ public class ChatController {
   }
 
   private ImageView getCurrentImage() {
+    // Return the current image based on the profession and image index
     switch (profession) {
+      // Return the corresponding image based on the profession and image index
       case "Cleaner":
         switch (imageIndex) {
           case 0:
@@ -209,9 +211,12 @@ public class ChatController {
           case 3:
             return cleaner4;
           default:
+            // Return the initial image if the index is out of bounds
             return cleanerInitial;
         }
+      // Return the corresponding image based on the profession and image index
       case "Manager":
+        // Return the corresponding image based on the profession and image index
         switch (imageIndex) {
           case 0:
             return manager1;
@@ -222,9 +227,12 @@ public class ChatController {
           case 3:
             return manager4;
           default:
+            // Return the initial image if the index is out of bounds
             return managerInitial;
         }
+      // Return the corresponding image based on the profession and image index
       case "Rival":
+        // Return the corresponding image based on the profession and image index
         switch (imageIndex) {
           case 0:
             return rival1;
@@ -235,10 +243,13 @@ public class ChatController {
           case 3:
             return rival4;
           default:
+            // Return the initial image if the index is out of bounds
             return rivalInitial;
         }
+      // Return the initial image if the index is out of bounds
       default:
-        return cleanerInitial;
+        // Return null if the index is out of bounds
+        return null;
     }
   }
 
@@ -503,18 +514,24 @@ public class ChatController {
   }
 
   public void addUserMessage(String message) {
+    // User chat part
     HBox textBox = new HBox();
+
+    // Style the label based on the message index
     Label textLabel = new Label(message);
 
+    // Style the label to wrap text and adjust size based on content
     textLabel.setWrapText(true);
     textLabel.setMaxWidth(400);
     textLabel.setMinHeight(Label.USE_PREF_SIZE);
     textLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
 
+    // Alternate background colors for cleaner and manager messages
     textLabel.setStyle(
         textLabel.getStyle() + "-fx-background-color: #569aec; -fx-text-fill: white;");
     textBox.setAlignment(Pos.CENTER_RIGHT);
 
+    // Set the text of the label and add it to the text box
     textBox.getChildren().add(textLabel);
     chatContainer.getChildren().add(textBox);
 
@@ -522,27 +539,34 @@ public class ChatController {
     HBox textBox1 = new HBox();
     Label textLabel1 = new Label();
 
+    // Style the label to wrap text and adjust size based on content
     textLabel1.setWrapText(true);
     textLabel1.setMaxWidth(400);
     textLabel1.setMinHeight(Label.USE_PREF_SIZE);
     textLabel1.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
 
+    // Alternate background colors for cleaner and manager messages
     textLabel1.setStyle(
         textLabel1.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
     textBox1.setAlignment(Pos.CENTER_LEFT);
 
+    // Set the text of the label and add it to the text box
     textBox1.getChildren().add(textLabel1);
     chatContainer.getChildren().add(textBox1);
 
+    // Typing animation
     startThinking(textBox1, textLabel1);
 
+    // Send the message to the GPT model and retrieve the response
     ChatMessage msg = new ChatMessage("user", message);
 
+    // Run the GPT model in a background task
     Task<Void> task =
         new Task<Void>() {
           @Override
           protected Void call() throws Exception {
             try {
+              // Run the GPT model and add the response to the chat container
               runGpt(msg, textBox1);
             } catch (ApiProxyException e) {
               e.printStackTrace();
@@ -551,15 +575,19 @@ public class ChatController {
           }
         };
 
+    // Start the background task to run the GPT model
     btnSend.setDisable(true);
     new Thread(task).start();
   }
 
   public void addChatMessage(String message, HBox textBox) {
+    // Add the chat message to the chat container
     Platform.runLater(
         () -> {
+          // Create a new text label for the chat message
           Label textLabel = new Label();
 
+          // Add the chat message to the chat history based on the profession
           switch (profession) {
             case "Cleaner":
               cleanerChatHistory += message + "\n\n";
@@ -617,32 +645,40 @@ public class ChatController {
   }
 
   public void addChatHistory() {
+    // Split the chat history into individual messages
     String[] messages = getChatHistory(profession).split("\n\n");
 
+    // Add each message to the chat container
     int index = 0;
     for (String message : messages) {
       HBox textBox = new HBox();
       Label textLabel = new Label();
 
+      // Style the label based on the message index
       textLabel.setWrapText(true);
       textLabel.setMaxWidth(400);
       textLabel.setMinHeight(Label.USE_PREF_SIZE);
       textLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
 
+      // Alternate background colors for cleaner and manager messages
       if (index % 2 == 0) {
+        // Set the background color to grey for cleaner messages
         textLabel.setStyle(
             textLabel.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
         textBox.setAlignment(Pos.CENTER_LEFT);
       } else {
+        // Set the background color to blue for cleaner messages
         textLabel.setStyle(
             textLabel.getStyle() + "-fx-background-color: #569aec; -fx-text-fill: white;");
         textBox.setAlignment(Pos.CENTER_RIGHT);
       }
 
+      // Set the text of the label and add it to the text box
       textLabel.setText(message);
       textBox.getChildren().add(textLabel);
       chatContainer.getChildren().add(textBox);
 
+      // Increment the message index
       index++;
     }
   }
