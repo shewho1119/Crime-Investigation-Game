@@ -299,6 +299,15 @@ public class MakingGuessController {
    * @FXML private void onViewChatLogs(MouseEvent event) { viewChatBtn.setVisible(false);
    * btnCloseChat.setVisible(true); //tabPane.setVisible(true); }
    */
+<<<<<<< Updated upstream
+=======
+  @FXML
+  private void onViewChatLogs(MouseEvent event) {
+    viewChatBtn.setVisible(false);
+    btnCloseChat.setVisible(true);
+    //tabPane.setVisible(true);
+  }
+>>>>>>> Stashed changes
 
   /**
    * Handles the event when the chat button is clicked. Displays the chat log for the clicked
