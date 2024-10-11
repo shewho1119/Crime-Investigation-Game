@@ -5,13 +5,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 import javafx.animation.KeyFrame;
-import javafx.animation.ScaleTransition;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.Cursor;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -26,8 +23,13 @@ import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.utils.CrimeSceneButtonHover;
 import nz.ac.auckland.se206.utils.TimeManager;
 
+/**
+ * Controller class for the server room view. Handles user interactions in the server room, such as
+ * dragging the cord and showing the ID card.
+ */
 public class ServerController {
   // Inner classes
 
@@ -167,7 +169,8 @@ public class ServerController {
     ColorAdjust colorAdjust = new ColorAdjust();
     colorAdjust.setSaturation(-1);
     crimeSceneButtonImage.setEffect(colorAdjust);
-    addCrimeSceneButtonHoverEffect(crimeSceneButtonPane, crimeSceneButtonImage);
+    CrimeSceneButtonHover.addCrimeSceneButtonHoverEffect(
+        crimeSceneButtonPane, crimeSceneButtonImage);
 
     // Initially hide the ID card and ID number
     idCard.setVisible(false);
@@ -344,7 +347,7 @@ public class ServerController {
   }
 
   /**
-   * Opens the map scene.
+   * Opens the map scene when the open map button is clicked.
    *
    * @param event the mouse event triggering the action
    * @throws ApiProxyException if there's an API proxy error
@@ -410,41 +413,5 @@ public class ServerController {
     idCard.setVisible(true);
     idCard.toFront();
     idNumberVisible = false;
-  }
-
-  /**
-   * Adds hover effects to the crime scene button, including scaling and color adjustments.
-   *
-   * @param anchorPane the pane containing the button
-   * @param imageView the image of the button
-   */
-  private void addCrimeSceneButtonHoverEffect(AnchorPane anchorPane, ImageView imageView) {
-    ScaleTransition scaleTransition = new ScaleTransition(Duration.millis(100), anchorPane);
-    ColorAdjust colorAdjust = new ColorAdjust();
-
-    scaleTransition.setFromX(1.0);
-    scaleTransition.setFromY(1.0);
-
-    anchorPane.setOnMouseEntered(
-        event -> {
-          scaleTransition.setToX(1.05);
-          scaleTransition.setToY(1.05);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(0);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.HAND);
-        });
-
-    anchorPane.setOnMouseExited(
-        event -> {
-          scaleTransition.setToX(1.0);
-          scaleTransition.setToY(1.0);
-          scaleTransition.playFromStart();
-          colorAdjust.setSaturation(-1);
-          imageView.setEffect(colorAdjust);
-          Node node = (Node) event.getSource();
-          node.setCursor(Cursor.DEFAULT);
-        });
   }
 }

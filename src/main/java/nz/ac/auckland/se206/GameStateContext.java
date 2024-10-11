@@ -113,6 +113,11 @@ public class GameStateContext {
     return rectIdToProfessionMap.get(rectangleId);
   }
 
+  /**
+   * Checks the requirements for guessing the thief.
+   *
+   * @return the message indicating the requirements for guessing the thief
+   */
   public String checkGuessRequirements() {
     return gameState.checkGuessRequirements();
   }
@@ -140,9 +145,9 @@ public class GameStateContext {
   /**
    * Handles the event when a person is clicked.
    *
-   * @param event
-   * @throws ApiProxyException
-   * @throws IOException
+   * @param event the mouse event triggered by clicking a person
+   * @throws ApiProxyException if there is an error with the API proxy
+   * @throws IOException if there is an I/O error
    */
   public void interactWithPerson(MouseEvent event) throws ApiProxyException, IOException {
     gameState.interactWithPerson(event);

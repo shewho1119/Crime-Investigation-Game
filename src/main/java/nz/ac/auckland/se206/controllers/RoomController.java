@@ -59,16 +59,13 @@ public class RoomController {
   @FXML private Rectangle rectComputer;
   @FXML private Rectangle rectDoor;
   @FXML private Rectangle rectServer;
-  // @FXML private Rectangle skipIntroBackground;
 
   private boolean readyToGuess = false;
   private String guessRequirementsTextToDisplay;
   private String introductoryInfoText =
-      "On 29th of June 2007, company Abble's revolutionary"
-          + " prototype for a new piece of technology has been stolen and 3"
-          + " suspects have been identified."
-          + " Search the crime scene for clues and interrogate each of the suspects to"
-          + " identify the thief. Good luck!";
+      "On the 29th of June 2007, the server drive containing Abble's revolutionary prototype has"
+          + " been stolen and 3 suspects have been identified. Search the crime scene for clues and"
+          + " interrogate each of the suspects to identify the thief.";
 
   // Instance method
 
@@ -85,6 +82,8 @@ public class RoomController {
     guessEnable.setVisible(false);
     guessGlow.setVisible(false);
 
+    AudioManager.setSkipIntroButton(skipIntroButton);
+
     if (isFirstTimeInit) {
       isFirstTimeInit = false;
       TimeManager.startTimer(300, context, "roomTimer");
@@ -93,24 +92,20 @@ public class RoomController {
 
       Timeline timeline = new Timeline();
 
+      mutedIcon.setVisible(false);
+      unmutedIcon.setVisible(true);
+      AudioManager.unmuteAudio();
+
       for (int i = 0; i < introductoryInfoText.length(); i++) {
         char c = introductoryInfoText.charAt(i);
         KeyFrame keyFrame =
             new KeyFrame(
-                Duration.millis(60 * i),
+                Duration.millis(70 * i),
                 event -> {
                   introductoryInfo.setText(introductoryInfo.getText() + String.valueOf(c));
                 });
         timeline.getKeyFrames().add(keyFrame);
       }
-
-      KeyFrame endFrame =
-          new KeyFrame(
-              Duration.millis(60 * introductoryInfoText.length()),
-              event -> {
-                // Can skip intro here as a backup
-              });
-      timeline.getKeyFrames().add(endFrame);
 
       timeline.play();
     } else {
@@ -121,8 +116,6 @@ public class RoomController {
 
     String guessRequirementsString = context.checkGuessRequirements();
     readyToGuess = !guessRequirementsString.contains("false");
-
-    // btnGuess.setDisable(!readyToGuess);
 
     updateGuessButtonState(); // This updates the ImageView button state
 
@@ -180,15 +173,13 @@ public class RoomController {
     }
 
     if (AudioManager.isPlayingIntro()) {
-      // skipIntroBackground.setVisible(true);
       skipIntroButton.setVisible(true);
     } else {
-      // skipIntroBackground.setVisible(false);
       skipIntroButton.setVisible(false);
     }
   }
 
-  // Replace the Image when enabled/disabled
+  /** Updates the state of the guess button based on the requirements to make a guess. */
   private void updateGuessButtonState() {
     if (readyToGuess) {
       guessEnable.setVisible(true);
@@ -211,7 +202,11 @@ public class RoomController {
     App.setRoot("map");
   }
 
-  // Method to enlarge the map sign and text
+  /**
+   * Method to enlarge the map sign and text when hovered over.
+   *
+   * @param image the image to enlarge
+   */
   private void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.06);
@@ -220,7 +215,11 @@ public class RoomController {
     scaleImage.play();
   }
 
-  // Method to shrink the map sign and text back to normal
+  /**
+   * Method to shrink the map sign and text when hovered over.
+   *
+   * @param image the image to shrink
+   */
   private void shrinkElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.0);
@@ -229,6 +228,11 @@ public class RoomController {
     scaleImage.play();
   }
 
+  /**
+   * Handles the event when the mouse enters a button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
@@ -246,6 +250,11 @@ public class RoomController {
     }
   }
 
+  /**
+   * Handles the event when the mouse exits a button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -263,6 +272,11 @@ public class RoomController {
     }
   }
 
+  /**
+   * Handles the event when the mouse enters the guess button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   private void hoverGuessButton(MouseEvent event) {
     // guessGlow.setVisible(true);
@@ -277,6 +291,11 @@ public class RoomController {
     }
   }
 
+  /**
+   * Handles the event when the mouse exits the guess button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   private void unhoverGuessButton(MouseEvent event) {
     // guessGlow.setVisible(true);
@@ -312,7 +331,12 @@ public class RoomController {
     context.handleGuessClick();
   }
 
-  // Handle ImageView click to make a guess
+  /**
+   * Handles the guess image click event.
+   *
+   * @param event the mouse event triggered by clicking the guess image
+   * @throws IOException if there is an I/O error
+   */
   @FXML
   private void handleGuessImageClick(MouseEvent event) throws IOException {
     if (readyToGuess) {
@@ -327,12 +351,19 @@ public class RoomController {
    */
   @FXML
   private void onMute(MouseEvent event) {
+    // Toggle the audio
     if (mutedIcon.isVisible()) {
+      // Unmute the audio
       AudioManager.unmuteAudio();
+
+      // Update the icon
       mutedIcon.setVisible(false);
       unmutedIcon.setVisible(true);
     } else {
+      // Mute the audio
       AudioManager.muteAudio();
+
+      // Update the icon
       mutedIcon.setVisible(true);
       unmutedIcon.setVisible(false);
     }
@@ -346,16 +377,12 @@ public class RoomController {
   @FXML
   private void onSkipIntro(MouseEvent event) {
     AudioManager.skipIntroAudio();
-    // skipIntroBackground.setVisible(false);
     skipIntroButton.setVisible(false);
   }
 
+  /** Handles the event when the intro audio has finished playing. */
   private void onIntroFinished() {
-    Platform.runLater(
-        () -> {
-          // skipIntroBackground.setVisible(false);
-          skipIntroButton.setVisible(false);
-        });
+    skipIntroButton.setVisible(false);
   }
 
   /**

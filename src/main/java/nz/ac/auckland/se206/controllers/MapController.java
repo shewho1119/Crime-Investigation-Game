@@ -74,7 +74,12 @@ public class MapController {
     rivalpop.setVisible(false);
   }
 
-  // Helper method to create pop-out animation for an image
+  /**
+   * Transitions to the game view when the Play button is clicked.
+   *
+   * @param image the image to be animated
+   * @param button the button that was clicked
+   */
   private void playPopOutAnimation(Node image, Node button) {
     // Set initial position to the button's location
     image.setTranslateX(button.getLayoutX() - image.getLayoutX());
@@ -105,6 +110,11 @@ public class MapController {
     fadeTransition.play();
   }
 
+  /**
+   * Handles the event when the mouse enters a button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
     context.handleMouseEntered(event);
@@ -128,6 +138,11 @@ public class MapController {
     }
   }
 
+  /**
+   * Handles the event when the mouse exits a button.
+   *
+   * @param event the mouse event
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -135,11 +150,23 @@ public class MapController {
     hideAllPops();
   }
 
+  /**
+   * Handles the event when the Play button is clicked.
+   *
+   * @param event the action event
+   * @throws ApiProxyException if an error occurs with the API proxy
+   * @throws IOException if an error occurs with the input/output
+   */
   @FXML
   private void onCrimeSceneClicked(ActionEvent event) throws ApiProxyException, IOException {
     App.setRoot("room");
   }
 
+  /**
+   * Handles the event when the Exit button is clicked.
+   *
+   * @param event the action event
+   */
   @FXML
   private void onPersonClicked(MouseEvent event) throws ApiProxyException, IOException {
     context.interactWithPerson(event);

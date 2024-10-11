@@ -1,19 +1,24 @@
 package nz.ac.auckland.se206.utils;
 
 import java.io.File;
+import javafx.scene.image.ImageView;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 
+/**
+ * AudioManager class to handle audio files for the game.
+ */
 public class AudioManager {
+  private static boolean isPlayingIntro = false;
   private static MediaPlayer backgroundMediaPlayer;
   private static MediaPlayer mediaPlayer;
 
-  private static boolean isPlayingIntro = false;
+  private static ImageView skipIntroBtn;
 
   /**
-   * Play audio file
-   * 
-   * @param audioFilePath path to audio file
+   * Play audio file for the background music.
+   *
+   * @param audioFilePath path to audio file.
    */
   public static void playAudio(String audioFilePath) {
     // Create a Media object from the audio file
@@ -25,9 +30,18 @@ public class AudioManager {
   }
 
   /**
-   * Play intro audio file
-   * 
-   * @param introAudioFilePath path to intro audio file
+   * Play background audio file for the background music.
+   *
+   * @param skipIntroButton skip intro button image view.
+   */
+  public static void setSkipIntroButton(ImageView skipIntroButton) {
+    skipIntroBtn = skipIntroButton;
+  }
+
+  /**
+   * Play intro audio file when first opening up the crime scene.
+   *
+   * @param introAudioFilePath path to intro audio file.
    */
   public static void playIntroAudio(String introAudioFilePath, Runnable onIntroFinished) {
     // Create a Media object from the intro audio file
@@ -48,15 +62,18 @@ public class AudioManager {
           }
           // Execute callback to notify the controller
           if (onIntroFinished != null) {
+            if (skipIntroBtn != null) {
+              skipIntroBtn.setVisible(false);
+            }
             onIntroFinished.run();
           }
         });
   }
 
   /**
-   * Play background audio file
-   * 
-   * @param backgroundAudioFilePath path to background audio file
+   * Play background audio file for the background music.
+   *
+   * @param backgroundAudioFilePath path to background audio file.
    */
   public static void playBackgroundAudio(String backgroundAudioFilePath) {
     // Create a Media object from the background audio file
@@ -69,9 +86,7 @@ public class AudioManager {
     backgroundMediaPlayer.play();
   }
 
-  /**
-   * Skip intro audio file
-   */
+  /** Skip intro audio file when skip intro button is clicked. */
   public static void skipIntroAudio() {
     // Stop the intro audio file
     if (mediaPlayer != null) {
@@ -83,9 +98,7 @@ public class AudioManager {
     }
   }
 
-  /**
-   * Mute audio file
-   */
+  /** Mute audio file when mute button is clicked. */
   public static void muteAudio() {
     if (backgroundMediaPlayer != null) {
       backgroundMediaPlayer.setMute(true);
@@ -93,9 +106,7 @@ public class AudioManager {
     }
   }
 
-  /**
-   * Unmute audio file
-   */
+  /** Unmute audio file when the unmute button is clicked. */
   public static void unmuteAudio() {
     if (backgroundMediaPlayer != null) {
       backgroundMediaPlayer.setMute(false);
@@ -105,10 +116,20 @@ public class AudioManager {
     }
   }
 
+  /**
+   * Check if audio is muted when opening the room scene.
+   *
+   * @return true if audio is muted, false otherwise.
+   */
   public static Boolean isMuted() {
     return backgroundMediaPlayer.isMute();
   }
 
+  /**
+   * Check if intro audio is playing to decide whether to show the skip intro button.
+   *
+   * @return true if intro audio is playing, false otherwise.
+   */
   public static Boolean isPlayingIntro() {
     return isPlayingIntro;
   }

@@ -134,7 +134,7 @@
                      <children>
                         <ScrollPane fx:id="managerScrollPane" hbarPolicy="NEVER" prefHeight="191.0" prefWidth="763.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
                            <content>
-                              <VBox fx:id="managerVBox" prefHeight="191.0" prefWidth="763.0" />
+                              <VBox fx:id="managerVerticalBox" prefHeight="191.0" prefWidth="763.0" />
                            </content>
                         </ScrollPane>
                      </children>
@@ -147,7 +147,7 @@
                      <children>
                         <ScrollPane fx:id="cleanerScrollPane" hbarPolicy="NEVER" prefHeight="191.0" prefWidth="763.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
                            <content>
-                              <VBox fx:id="cleanerVBox" prefHeight="191.0" prefWidth="763.0" />
+                              <VBox fx:id="cleanerVerticalBox" prefHeight="191.0" prefWidth="763.0" />
                            </content>
                         </ScrollPane>
                      </children>
@@ -160,7 +160,7 @@
                      <children>
                         <ScrollPane fx:id="rivalScrollPane" hbarPolicy="NEVER" prefHeight="191.0" prefWidth="763.0" stylesheets="@../css/scrollPane.css" vbarPolicy="NEVER">
                            <content>
-                              <VBox fx:id="rivalVBox" prefHeight="191.0" prefWidth="763.0" />
+                              <VBox fx:id="rivalVerticalBox" prefHeight="191.0" prefWidth="763.0" />
                            </content>
                         </ScrollPane>
                      </children>
