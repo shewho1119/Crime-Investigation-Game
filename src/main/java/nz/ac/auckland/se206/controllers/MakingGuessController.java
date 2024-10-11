@@ -225,7 +225,7 @@ public class MakingGuessController {
   /**
    * Handles mouse clicks on the exit button.
    *
-   * @param event the mouse event triggered by clicking the exit button
+   * @param event the mouse event triggered by clicking the exit button.
    */
   @FXML
   public void handleMouseExited(MouseEvent event) {
@@ -240,7 +240,7 @@ public class MakingGuessController {
   /**
    * Enlarges the map sign and text when the mouse enters the map sign.
    *
-   * @param image
+   * @param image the image to enlarge.
    */
   private void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
@@ -370,7 +370,7 @@ public class MakingGuessController {
    * Handles the event when the submit button is clicked. Submits the user's guess and reasoning to
    * the AI for evaluation.
    *
-   * @throws IOException
+   * @throws IOException if there is an I/O error.
    */
   @FXML
   public void onSubmitGuess() throws IOException {
@@ -590,7 +590,7 @@ public class MakingGuessController {
     reader.close();
   }
 
-  /** Starts the loading animation. */
+  /** Starts the loading animation for when the reasoning is being validated. */
   public void startLoadingAnimation() {
     // Toggle fxml item visibility
     btnCloseChat.setVisible(false);
@@ -615,7 +615,7 @@ public class MakingGuessController {
     textCycleTimeline.play();
   }
 
-  /** Stops the loading animation. */
+  /** Stops the loading animation once the ai has validated the reasoning. */
   private void stopLoadingAnimation() {
     if (textCycleTimeline != null) {
       textCycleTimeline.stop();

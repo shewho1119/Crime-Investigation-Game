@@ -26,6 +26,10 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.CrimeSceneButtonHover;
 import nz.ac.auckland.se206.utils.TimeManager;
 
+/**
+ * Controller class for the server room view. Handles user interactions in the server room, such as
+ * dragging the cord and showing the ID card.
+ */
 public class ServerController {
   // Inner classes
 
@@ -343,7 +347,7 @@ public class ServerController {
   }
 
   /**
-   * Opens the map scene.
+   * Opens the map scene when the open map button is clicked.
    *
    * @param event the mouse event triggering the action
    * @throws ApiProxyException if there's an API proxy error

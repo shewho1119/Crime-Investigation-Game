@@ -37,6 +37,9 @@ import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.utils.CrimeSceneButtonHover;
 import nz.ac.auckland.se206.utils.TimeManager;
 
+/**
+ * Controller class for the computer clue scene. Handles user interactions on the computer, such as
+ */
 public class ComputerController {
   /** Represents a video log entry. */
   public static class VideoLog {
@@ -46,7 +49,14 @@ public class ComputerController {
     private final String fileName;
     private final String status;
 
-    // Constructor
+    /**
+     * Creates a new video log.
+     * 
+     * @param date the date of the log
+     * @param time the time of the log
+     * @param fileName the name of the file
+     * @param status the status of the file
+     */
     public VideoLog(String date, String time, String fileName, String status) {
       this.date = date;
       this.time = time;
@@ -297,7 +307,7 @@ public class ComputerController {
   }
 
   /**
-   * Opens the map scene.
+   * Opens the map scene when the map button is clicked.
    *
    * @param event The action event.
    */
@@ -337,7 +347,7 @@ public class ComputerController {
   }
 
   /**
-   * Logs in the user.
+   * Logs in the user to the specific account when details have been entered correctly.
    *
    * @param event The action event.
    */
@@ -380,20 +390,20 @@ public class ComputerController {
       // Set the row factory
       tableView.setRowFactory(
           tv ->
-              new TableRow<VideoLog>() {
-                @Override
-                protected void updateItem(VideoLog item, boolean empty) {
-                  super.updateItem(item, empty);
-                  // Set the row style
-                  if (item == null || empty) {
-                    setStyle("");
-                  } else if ("Corrupted".equals(item.getStatus())) {
-                    setStyle("-fx-background-color: #ffcccc;");
-                  } else {
-                    setStyle("");
-                  }
+            new TableRow<VideoLog>() {
+              @Override
+              protected void updateItem(VideoLog item, boolean empty) {
+                super.updateItem(item, empty);
+                // Set the row style
+                if (item == null || empty) {
+                  setStyle("");
+                } else if ("Corrupted".equals(item.getStatus())) {
+                  setStyle("-fx-background-color: #ffcccc;");
+                } else {
+                  setStyle("");
                 }
-              });
+              }
+            });
 
       tableView.setVisible(true);
     } else if (txtFieldUser.getText().equals(mngUser) && txtFieldPass.getText().equals(mngPass)) {
@@ -442,7 +452,7 @@ public class ComputerController {
   }
 
   /**
-   * Logs out the user.
+   * Logs out the user from the computer clue when the log out button is clicked.
    *
    * @param event The action event.
    */
