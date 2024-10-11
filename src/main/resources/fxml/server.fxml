@@ -18,44 +18,35 @@
 
   <children>
     <!-- ID Number Image -->
-    <ImageView fx:id="idNumber" fitHeight="261.0" fitWidth="424.0" layoutX="38.0" layoutY="97.0" onMouseClicked="#hideIdCard" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
+    <ImageView fx:id="idNumber" fitHeight="353.0" fitWidth="225.0" layoutX="77.0" layoutY="78.0" onMouseClicked="#hideIdCard" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
-        <Image url="@../images/IdNumber.png" />
+        <Image url="@../images/FinId.png" />
       </image>
     </ImageView>
 
     <!-- Background Image -->
-    <ImageView fx:id="leoServerRoom" fitHeight="614.0" fitWidth="1069.0" layoutX="-120.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
+    <ImageView fx:id="leoServerRoom" fitHeight="810.0" fitWidth="798.0" layoutX="-6.0" layoutY="-80.0" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/ServerRoomClue.png" />
       </image>
     </ImageView>
 
     <!-- Cord 2 (draggable) -->
-    <ImageView fx:id="cord2" fitHeight="63.0" fitWidth="106.0" layoutX="284.0" layoutY="235.0" onMouseDragged="#drag" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" onMousePressed="#startDrag" onMouseReleased="#drop" pickOnBounds="true" preserveRatio="true">
+    <ImageView fx:id="cord2" fitHeight="63.0" fitWidth="106.0" layoutX="420.0" layoutY="319.0" onMouseDragged="#drag" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" onMousePressed="#startDrag" onMouseReleased="#drop" pickOnBounds="true" preserveRatio="true">
       <image>
         <Image url="@../images/cord3.png" />
       </image>
     </ImageView>
     
     <!-- ID Card, initially hidden -->
-    <ImageView fx:id="idCard" fitHeight="63.0" fitWidth="71.0" layoutX="300.0" layoutY="235.0" onMouseClicked="#showIdCard" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
+    <ImageView fx:id="idCard" fitHeight="63.0" fitWidth="71.0" layoutX="446.0" layoutY="313.0" onMouseClicked="#showIdCard" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" pickOnBounds="true" preserveRatio="true" visible="false">
       <image>
-        <Image url="@../images/IdCard.png" />
+        <Image url="@../images/FinId.png" />
       </image>
     </ImageView>
 
     <!-- Access Table Rectangle -->
-    <Rectangle fx:id="server1" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="49.0" layoutX="434.0" layoutY="390.0" onMouseClicked="#accessTable" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.3" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="114.0" />
-
-    <!-- TableView for Names, IDs, and Passwords (initially hidden) -->
-    <TableView fx:id="tableView" layoutX="95.0" layoutY="94.0" prefHeight="411.0" prefWidth="600.0" stylesheets="@../css/table.css" visible="false">
-      <columns>
-        <TableColumn fx:id="nameColumn" prefWidth="200.0" text="Name" />
-        <TableColumn fx:id="idColumn" prefWidth="200.0" text="ID" />
-        <TableColumn fx:id="passwordColumn" prefWidth="200.0" text="Password" />
-      </columns>
-    </TableView>
+    <Rectangle fx:id="server1" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="49.0" layoutX="269.0" layoutY="147.0" onMouseClicked="#accessTable" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" opacity="0.6" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="109.0" />
 
     <!-- Exit button to hide TableView -->
     <Button fx:id="btnExitTable" layoutX="575.0" layoutY="508.0" mnemonicParsing="false" onMouseClicked="#hideTable" prefHeight="33.0" prefWidth="120.0" stylesheets="@../css/buttons.css" text="Close Server" visible="false" />
@@ -76,6 +67,7 @@
           </Label>
         </children>
     </Group>
+      <Rectangle fx:id="tableCover" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="391.0" layoutX="95.0" layoutY="121.0" stroke="BLACK" strokeType="INSIDE" visible="false" width="600.0" />
     <AnchorPane fx:id="crimeSceneButtonPane" layoutX="11.0" layoutY="515.0" onMouseClicked="#handleCrimesceneReturn" onMouseEntered="#handleMouseEntered" onMouseExited="#handleMouseExited" prefHeight="75.0" prefWidth="120.0" style="-fx-border-color: black; -fx-border-width: 3;">
         <children>
           <ImageView fx:id="crimeSceneButtonImage" fitHeight="67.0" fitWidth="120.0" layoutX="6.0" layoutY="6.0" pickOnBounds="true" preserveRatio="true">
@@ -90,6 +82,15 @@
           </Text>
         </children>
     </AnchorPane>
+
+    <!-- TableView for Names, IDs, and Passwords (initially hidden) -->
+    <TableView fx:id="tableView" layoutX="95.0" layoutY="94.0" prefHeight="411.0" prefWidth="600.0" stylesheets="@../css/table.css" visible="false">
+      <columns>
+        <TableColumn fx:id="nameColumn" prefWidth="200.0" text="Name" />
+        <TableColumn fx:id="idColumn" prefWidth="200.0" text="ID" />
+        <TableColumn fx:id="passwordColumn" prefWidth="200.0" text="Password" />
+      </columns>
+    </TableView>
 
   </children>
 </Pane>

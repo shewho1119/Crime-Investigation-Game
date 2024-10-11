@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
@@ -19,6 +20,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.shape.Arc;
+import javafx.scene.shape.Rectangle;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
@@ -140,6 +142,8 @@ public class ServerController {
   @FXML private TableColumn<User, String> idColumn;
   @FXML private TableColumn<User, String> nameColumn;
   @FXML private TableColumn<User, String> passwordColumn;
+  @FXML private Rectangle tableCover; // Injected tableCover Rectangle
+  @FXML private Rectangle server1; // Injected server1 Rectangle
 
   // Variables to track drag status
   private boolean isDragging = false; // Track if the cord is being dragged
@@ -176,6 +180,11 @@ public class ServerController {
     idCard.setVisible(false);
     idNumber.setVisible(false);
 
+    // Initially hide the tableCover and TableView
+    tableCover.setVisible(false);
+    tableView.setVisible(false);
+    btnExitTable.setVisible(false);
+
     // Restore the state of the cord and ID card if previously changed
     if (cordDropped) {
       cord2.setVisible(false); // Hide the cord if it has been dropped
@@ -191,6 +200,15 @@ public class ServerController {
     passwordColumn.setCellValueFactory(new PropertyValueFactory<>("password"));
 
     populateUserList(); // Populate the table with user data
+
+    // Optional Enhancement: Allow clicking on tableCover to close the table
+    /*
+    tableCover.setOnMouseClicked(event -> hideTable(event));
+    */
+
+    //setting the opacity fo the rectangle server1 to 0.6
+    server1.setOpacity(0.6);
+    testVisibility();
   }
 
   /**
@@ -308,26 +326,28 @@ public class ServerController {
   }
 
   /**
-   * Displays the user table and hides the ID card and number.
+   * **[Updated]** Displays the user table along with the table cover.
    *
    * @param event the mouse event triggering the action
    */
   @FXML
   private void accessTable(MouseEvent event) {
     tableView.setVisible(true);
+    tableCover.setVisible(true); // Show tableCover
     btnExitTable.setVisible(true);
     idCard.setVisible(false);
     idNumber.setVisible(false);
   }
 
   /**
-   * Hides the user table and shows the ID card or number based on cord movement.
+   * **[Updated]** Hides the user table and the table cover.
    *
    * @param event the mouse event triggering the action
    */
   @FXML
   private void hideTable(MouseEvent event) {
     tableView.setVisible(false);
+    tableCover.setVisible(false); // Hide tableCover
     btnExitTable.setVisible(false);
 
     // Only show idNumber or idCard if the cord has been moved
@@ -414,4 +434,25 @@ public class ServerController {
     idCard.toFront();
     idNumberVisible = false;
   }
+
+  /**
+   * **[New]** Animates the opacity of server1 from 0.6 to 0.8 and back over 5 seconds using FadeTransition.
+   */
+  @FXML
+    private void testVisibility() {
+        final double[] opacities = {0.6, 0.65, 0.7, 0.75, 0.8, 0.75, 0.7, 0.65, 0.6, 0.65};
+
+        Timeline timeline = new Timeline();
+
+        for (int i = 0; i < opacities.length; i++) {
+            final double targetOpacity = opacities[i];
+            KeyFrame keyFrame = new KeyFrame(
+                    Duration.millis(i * 500),
+                    event -> server1.setOpacity(targetOpacity)
+            );
+            timeline.getKeyFrames().add(keyFrame);
+        }
+
+        timeline.play();
+    }
 }
