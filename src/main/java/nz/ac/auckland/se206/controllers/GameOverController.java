@@ -3,15 +3,16 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import javafx.animation.ScaleTransition;
 import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
@@ -90,17 +91,22 @@ public class GameOverController {
   @FXML private Label txtCorrectSuspect;
   @FXML private Label txtWrongSuspect;
   @FXML private Rectangle revealBackground;
-  @FXML private TabPane tabPane;
   @FXML private Text correctReveal;
   @FXML private Text incorrectReveal;
   @FXML private Text noInfo;
   @FXML private Text noReason;
   @FXML private Text noSuspect;
   @FXML private TextArea txtAreaReason;
-  @FXML private TextArea txtClues;
-  @FXML private TextArea txtOtherInfo;
-  @FXML private TextArea txtThiefInfo;
-  @FXML private TextArea txtWhatHappened;
+  // New variables for the 'answer' group and its contents
+  @FXML private Group answer;
+  @FXML private Button clueBtn;
+  @FXML private Button storyBtn;
+  @FXML private Button otherBtn;
+  @FXML private Button thiefBtn;
+  @FXML private Text clueTxt;
+  @FXML private Text storyTxt;
+  @FXML private Text otherTxt;
+  @FXML private Text thiefTxt;
 
   // Instance methods
 
@@ -108,6 +114,12 @@ public class GameOverController {
   @FXML
   public void initialize() {
     context.setState(context.getGameOverState());
+
+    // Load the custom font
+    Font.loadFont(getClass().getResourceAsStream("/fonts/OCRAEXT.TTF"), 15);
+
+    // Hide the 'answer' group initially
+    answer.setVisible(false);
 
     if (!selectedSuspect && !reasonGiven) {
       // 1. No suspect selected and no reason given
@@ -215,56 +227,8 @@ public class GameOverController {
    */
   @FXML
   private void onViewAnswer(MouseEvent event) throws IOException {
-    // Shows the answer to the user
-    txtThiefInfo.setText("The thief was Timothy Cooke (the manager).");
-
-    // Shows the what ahppened text
-    txtWhatHappened.setText(
-        "Timothy Cooke was passed over for a promotion and because of this started looking"
-            + " for work elsewhere. He was offered a job by Abble's main competitor, Sunsang, but"
-            + " the offer was conditional that he brought the designs for Abble's new prototype"
-            + " with him. On the 29th of June 2007 Timothy accessed the server room using his"
-            + " access card, he removed the drive containing the designs and took them to Sunsang's"
-            + " office. During this time, the cleaner, Amy Moore, entered the server room to clean"
-            + " (later than normal due to visiting her daughter in the hospital). This is when the"
-            + " missing drive was discovered, she promptly contacted PI Masters, who sent an"
-            + " investigator. Later that night, Timothy went to the security room to delete the"
-            + " footage of him in the server room and just as he was finishing up, the investigator"
-            + " walked in question him.");
-    // Shows the clues text
-    txtClues.setText(
-        "1. Through logging into the security account on the computer, you can see a video file was"
-            + " deleted remotely from the security room and you can see the time of the video which"
-            + " can be assumed to be the time of the crime.\n"
-            + "2. Logging into the manager's account on the computer will show you his emails and"
-            + " his calendar. The emails show that he was passed over for the promotion suggesting"
-            + " a motive and the calendar shows he wasn't in a meeting until 8pm like he said he"
-            + " was, invalidating his alibi.\n"
-            + "3. Checking the access card reader will also show you that the cleaner and the"
-            + " manager were the only two out of the 3 suspects to access the server room on the"
-            + " day of the theft.\n"
-            + "4. By interacting with the server, you can find someone's id card which you can"
-            + " match up to the manager by checking the employee database.");
-
-    // Shows the other info text
-    txtOtherInfo.setText(
-        "Both Amy Moore (the cleaner) and David Brown (the new employee) may have appeared to have"
-            + " strong motives due to Amy's tough financial situation and David's previous working"
-            + " relationship with their biggest competitor, there is no other evidence to suggest"
-            + " that they had any involvement.\n"
-            + "Amy Moore usually cleans the server room earlier in the day but cleaned it at 8pm on"
-            + " this day due to needing to be in the hospital with her daughter. She was at the"
-            + " hospital the entire day until she came to Abble to do her cleaning for the day when"
-            + " she discovered the missing drive.\n"
-            + "David Brown spent his day moving everything out of his onld office so that he can"
-            + " settle into his new job at Abble. Although he didn't leave Sunsang on bad terms, he"
-            + " still didn't steal the drive.\n"
-            + "Through talking to the suspects, Timothy Cooke will tell you that he is in the"
-            + " security room trying to figure out who the thief is, because Amy told him the drive"
-            + " was stolen, but if you ask Amy, she will tell you that she never told Timothy.");
-
-    // Shows the tab pane and hides the view answer button
-    tabPane.setVisible(true);
+    // Shows the answer group
+    answer.setVisible(true);
     viewAnswerBtn.setVisible(false);
     viewAnswerBtn1.setVisible(false);
     viewAnswerBtn2.setVisible(false);
@@ -281,7 +245,7 @@ public class GameOverController {
   @FXML
   private void onHideAnswer(MouseEvent event) {
     // Hides the answer from the user
-    tabPane.setVisible(false);
+    answer.setVisible(false);
 
     // Shows the view answer button
     viewAnswerBtn.setVisible(true);
@@ -470,5 +434,57 @@ public class GameOverController {
   @FXML
   private void onExitClick(MouseEvent event) throws IOException {
     Platform.exit();
+  }
+
+  /**
+   * Handles the clue button click event for showing the answer.
+   *
+   * @param event the action event triggered by clicking the clue button.
+   */
+  @FXML
+  private void onClueBtn(ActionEvent event) {
+    clueTxt.setVisible(true);
+    storyTxt.setVisible(false);
+    otherTxt.setVisible(false);
+    thiefTxt.setVisible(false);
+  }
+
+  /**
+   * Handles the story button click event for showing the answer.
+   *
+   * @param event the action event triggered by clicking the story button.
+   */
+  @FXML
+  private void onStoryBtn(ActionEvent event) {
+    clueTxt.setVisible(false);
+    storyTxt.setVisible(true);
+    otherTxt.setVisible(false);
+    thiefTxt.setVisible(false);
+  }
+
+  /**
+   * Handles the other button click event for showing the answer.
+   *
+   * @param event the action event triggered by clicking the other button.
+   */
+  @FXML
+  private void onOtherBtn(ActionEvent event) {
+    clueTxt.setVisible(false);
+    storyTxt.setVisible(false);
+    otherTxt.setVisible(true);
+    thiefTxt.setVisible(false);
+  }
+
+  /**
+   * Handles the thief button click event for showing the answer.
+   *
+   * @param event the action event triggered by clicking the thief button.
+   */
+  @FXML
+  private void onThiefBtn(ActionEvent event) {
+    clueTxt.setVisible(false);
+    storyTxt.setVisible(false);
+    otherTxt.setVisible(false);
+    thiefTxt.setVisible(true);
   }
 }

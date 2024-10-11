@@ -432,7 +432,7 @@ public class MakingGuessController {
         // If the user has not provided reasoning
         GameOverController.setReasonGiven(false);
         GameOverController.setSelectedSuspect(true);
-        if (selectedThief.getText().equals("Timothy Cooke - Manager")) {
+        if (selectedThief.getText().equals("Timothy Cooke")) {
           GameOverController.setCorrectSuspect(true);
           App.setRoot("gameOverLoss");
           return;
@@ -450,7 +450,7 @@ public class MakingGuessController {
       // Start the loading animation
       startLoadingAnimation();
 
-      if (selectedThief.getText().equals("Timothy Cooke - Manager")) {
+      if (selectedThief.getText().equals("Timothy Cooke")) {
         // If the user has selected the correct suspect
         Task<Void> task =
             new Task<Void>() {
