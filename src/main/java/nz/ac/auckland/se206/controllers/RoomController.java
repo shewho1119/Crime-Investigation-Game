@@ -351,12 +351,19 @@ public class RoomController {
    */
   @FXML
   private void onMute(MouseEvent event) {
+    // Toggle the audio
     if (mutedIcon.isVisible()) {
+      // Unmute the audio
       AudioManager.unmuteAudio();
+
+      // Update the icon
       mutedIcon.setVisible(false);
       unmutedIcon.setVisible(true);
     } else {
+      // Mute the audio
       AudioManager.muteAudio();
+
+      // Update the icon
       mutedIcon.setVisible(true);
       unmutedIcon.setVisible(false);
     }
