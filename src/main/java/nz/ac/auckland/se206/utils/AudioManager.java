@@ -31,7 +31,7 @@ public class AudioManager {
 
   /**
    * Play background audio file for the background music.
-   * 
+   *
    * @param skipIntroButton skip intro button image view.
    */
   public static void setSkipIntroButton(ImageView skipIntroButton) {
@@ -62,7 +62,6 @@ public class AudioManager {
           }
           // Execute callback to notify the controller
           if (onIntroFinished != null) {
-            System.out.println("Intro audio finished");
             if (skipIntroBtn != null) {
               skipIntroBtn.setVisible(false);
             }

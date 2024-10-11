@@ -50,8 +50,8 @@ public class ComputerController {
     private final String status;
 
     /**
-     * Creates a new video log.
-     * 
+     * Creates a new video log for the security part of the clue.
+     *
      * @param date the date of the log
      * @param time the time of the log
      * @param fileName the name of the file
@@ -222,18 +222,19 @@ public class ComputerController {
               } else {
                 // Get the log
                 VideoLog log = getTableView().getItems().get(getIndex());
-                setAlignment(Pos.CENTER);
 
                 // Set the button if the video is corrupted
                 if ("Corrupted".equals(log.getStatus())) {
                   btn.setText(item);
                   btn.setPrefHeight(20);
                   btn.setStyle("-fx-padding: 2 4 2 4;");
+                  btn.setAlignment(Pos.CENTER_LEFT);
+
+                  btn.getStyleClass().add("custom-button");
 
                   // Set the button action
                   btn.setOnAction(
                       event -> {
-                        System.out.println("Corrupted video: " + item);
                         fileErrorGroup.setVisible(true);
                       });
 
@@ -323,13 +324,7 @@ public class ComputerController {
    */
   @FXML
   private void onNotePadClick(ActionEvent event) throws IOException {
-    if (txtMngUser.isVisible()) {
-      // If the user clicks when the manager login is visible, switch to the security login
-      txtMngUser.setVisible(false);
-      txtMngPass.setVisible(false);
-      txtSecUser.setVisible(true);
-      txtSecPass.setVisible(true);
-    } else if (txtSecUser.isVisible()) {
+    if (txtSecUser.isVisible()) {
       // If the user clicks when the security login is visible, switch to the closed book
       openBook.setVisible(false);
       closedBook.setVisible(true);
@@ -341,8 +336,12 @@ public class ComputerController {
       // If the user clicks when the closed book is visible, switch to the manager login
       openBook.setVisible(true);
       closedBook.setVisible(false);
-      txtMngUser.setVisible(true);
-      txtMngPass.setVisible(true);
+      txtMngUser.setVisible(false);
+      txtMngPass.setVisible(false);
+
+      // Set the text for the security login to be visible
+      txtSecUser.setVisible(true);
+      txtSecPass.setVisible(true);
     }
   }
 

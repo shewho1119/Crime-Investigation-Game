@@ -53,7 +53,9 @@ public class ChatController {
   private static String rivalChatStart = "Hi, I'm David Brown, what's going on? \n\n";
   private static String rivalChatHistory = rivalChatStart;
 
-  // Static method
+  /**
+   * Clears the chat history for all professions when a new game is started.
+   */
   public static void clearChatHistory() {
     cleanerChatHistory = cleanerChatStart;
     managerChatHistory = managerChatStart;
@@ -740,8 +742,8 @@ public class ChatController {
   }
 
   /**
-   * Stops the thinking animation of the dots in the chat scene.
-   * 
+   * Stops the thinking animation.
+   *
    * @param textBox the HBox to clear the thinking animation from
    */
   public void stopThinking(HBox textBox) {
