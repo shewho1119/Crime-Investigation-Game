@@ -276,14 +276,19 @@ public class GameOverController {
   /**
    * Handles the hide answer button click event to hide the answer from the user.
    *
-   * @param event
+   * @param event the action event triggered by clicking the hide answer button.
    */
   @FXML
   private void onHideAnswer(MouseEvent event) {
+    // Hides the answer from the user
     tabPane.setVisible(false);
+
+    // Shows the view answer button
     viewAnswerBtn.setVisible(true);
     viewAnswerBtn1.setVisible(true);
     viewAnswerBtn2.setVisible(true);
+
+    // Hides the hide answer button
     hideAnswerBtn.setVisible(false);
     hideAnswerBtn1.setVisible(false);
     hideAnswerBtn2.setVisible(false);
@@ -296,8 +301,11 @@ public class GameOverController {
    */
   @FXML
   private void onShowFeedback(MouseEvent event) {
+    // Shows the feedback to the user
     txtAreaReason.setVisible(true);
     txtAreaReason.setText(reasonText);
+
+    // Hides the show feedback button and shows the hide feedback button
     showFeedbackBtn2.setVisible(false);
     hideFeedbackBtn2.setVisible(true);
   }
@@ -309,48 +317,77 @@ public class GameOverController {
    */
   @FXML
   private void onHideFeedback(MouseEvent event) {
+    // Hides the feedback from the user
     txtAreaReason.setText("");
     txtAreaReason.setVisible(false);
+
+    // Shows the show feedback button and hides the hide feedback button
     showFeedbackBtn2.setVisible(true);
     hideFeedbackBtn2.setVisible(false);
   }
 
+  /**
+   * Handles the mouse entered event for the buttons.
+   *
+   * @param event the mouse event triggered by entering the button
+   */
   @FXML
   public void handleMouseEntered(MouseEvent event) {
+    // Handles the mouse entered event
     context.handleMouseEntered(event);
     if (event.getSource() == exitBtn) {
+      // Enlarges the exit button
       enlargeElement(exitBtn);
     } else if (event.getSource() == exitBtn1) {
+      // Enlarges the second exit button
       enlargeElement(exitBtn1);
     } else if (event.getSource() == exitBtn2) {
+      // Enlarges the third exit button
       enlargeElement(exitBtn2);
     } else if (event.getSource() == playAgainBtn1) {
+      // Enlarges the play again button
       enlargeElement(playAgainBtn1);
     } else if (event.getSource() == playAgainBtn) {
+      // Enlarges the second play again button
       enlargeElement(playAgainBtn);
     } else if (event.getSource() == playAgainBtn2) {
+      // Enlarges the third play again button
       enlargeElement(playAgainBtn2);
     } else if (event.getSource() == viewAnswerBtn) {
+      // Enlarges the view answer button
       enlargeElement(viewAnswerBtn);
     } else if (event.getSource() == viewAnswerBtn1) {
+      // Enlarges the second view answer button
       enlargeElement(viewAnswerBtn1);
     } else if (event.getSource() == revealThiefBtn1) {
+      // Enlarges the reveal thief button
       enlargeElement(revealThiefBtn1);
     } else if (event.getSource() == viewAnswerBtn2) {
+      // Enlarges the third view answer button
       enlargeElement(viewAnswerBtn2);
     } else if (event.getSource() == showFeedbackBtn2) {
+      // Enlarges the show feedback button
       enlargeElement(showFeedbackBtn2);
     } else if (event.getSource() == hideAnswerBtn2) {
+      // Enlarges the hide answer button
       enlargeElement(hideAnswerBtn2);
     } else if (event.getSource() == hideFeedbackBtn2) {
+      // Enlarges the hide feedback button
       enlargeElement(hideFeedbackBtn2);
     } else if (event.getSource() == hideAnswerBtn1) {
+      // Enlarges the second hide answer button
       enlargeElement(hideAnswerBtn1);
     } else if (event.getSource() == hideAnswerBtn) {
+      // Enlarges the third hide answer button
       enlargeElement(hideAnswerBtn);
     }
   }
 
+  /**
+   * Handles the mouse exited event for the buttons.
+   *
+   * @param event the mouse event triggered by exiting the button
+   */
   @FXML
   public void handleMouseExited(MouseEvent event) {
     context.handleMouseExited(event);
@@ -387,7 +424,11 @@ public class GameOverController {
     }
   }
 
-  // Method to enlarge the map sign and text
+  /**
+   * Enlarges the map sign and text when the mouse hovers over it.
+   *
+   * @param image the image to be enlarged
+   */
   private void enlargeElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.06);
@@ -396,7 +437,11 @@ public class GameOverController {
     scaleImage.play();
   }
 
-  // Method to shrink the map sign and text back to normal
+  /**
+   * Shrinks the map sign and text when the mouse exits it.
+   *
+   * @param image the image to be shrunk
+   */
   private void shrinkElement(ImageView image) {
     ScaleTransition scaleImage = new ScaleTransition(Duration.millis(200), image);
     scaleImage.setToX(1.0);

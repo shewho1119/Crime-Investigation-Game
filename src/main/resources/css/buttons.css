@@ -45,3 +45,41 @@
 .button:focused {
   -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.4), 10, 0, 0, 0);
 }
+
+/* Custom button style inheriting from .button */
+.custom-button {
+  background-color: #4CAF93;
+  -fx-background-color: linear-gradient(to bottom, #4CAF93, #388E7A);
+  -fx-text-fill: white;
+  font-size: 10px;
+  -fx-font-size: 10px;
+  padding: 2px 10px;
+  -fx-padding: 2 10;
+  border-radius: 10px;
+  -fx-border-radius: 10px;
+  -fx-background-radius: 10px;
+  border-width: 0px;
+  -fx-border-width: 0px;
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 5, 0, 0, 2);
+  cursor: pointer;
+  -fx-cursor: hand;
+  transition: background-color 0.3s, transform 0.2s ease-in-out;
+  -fx-transition: background-color 0.3s, transform 0.2s ease-in-out;
+}
+
+.custom-button:hover {
+  background-color: #66BB6A;
+  -fx-background-color: linear-gradient(to bottom, #66BB6A, #43A047);
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.25), 8, 0, 0, 3);
+}
+
+.custom-button:pressed {
+  background-color: #2E7D32;
+  -fx-background-color: linear-gradient(to bottom, #2E7D32, #1B5E20);
+  -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 3, 0, 0, 1);
+  -fx-translate-y: 2px;
+}
+
+.custom-button:focused {
+  -fx-effect: dropshadow(three-pass-box, rgba(255, 255, 255, 0.4), 10, 0, 0, 0);
+}

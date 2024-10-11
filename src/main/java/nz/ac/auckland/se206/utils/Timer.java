@@ -102,6 +102,11 @@ public class Timer {
     return timeRemaining;
   }
 
+  /**
+   * Getter for the total time.
+   *
+   * @return the total time in seconds
+   */
   public int getTotalTime() {
     return totalTime;
   }
@@ -118,7 +123,7 @@ public class Timer {
     return String.format("%02d:%02d", minutes, seconds);
   }
 
-  /** Stops the timer. */
+  /** Stops the timer, to be called when moving on to the next scene or it ends. */
   public void stop() {
     timeline.stop();
   }
