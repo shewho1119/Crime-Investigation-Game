@@ -18,18 +18,18 @@
 
 <Pane fx:id="access" focusTraversable="true" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.AccessController">
    <children>
-      <ImageView fitHeight="636.0" fitWidth="839.0" layoutX="-28.0" layoutY="-21.0" preserveRatio="true">
+      <ImageView fitHeight="782.0" fitWidth="1013.0" layoutX="-95.0" layoutY="-46.0" preserveRatio="true">
          <image>
-            <Image url="@../images/LogScreen.png" />
+            <Image url="@../images/LogScreen-final.jpg" />
          </image></ImageView>
-      <TextField fx:id="nameSearch" layoutX="149.0" layoutY="176.0" minHeight="27.0" prefHeight="27.0" prefWidth="175.0" promptText="Search By Name" stylesheets="@../css/searchbar.css" />
-      <Button fx:id="btnSearch" layoutX="337.0" layoutY="181.0" mnemonicParsing="false" onAction="#onFilterLogs" prefHeight="27.0" prefWidth="61.0" text="Search">
+      <TextField fx:id="nameSearch" layoutX="472.0" layoutY="223.0" minHeight="27.0" prefHeight="27.0" prefWidth="175.0" promptText="Search By Name" stylesheets="@../css/searchbar.css" />
+      <Button fx:id="btnSearch" layoutX="656.0" layoutY="223.0" minHeight="36.0" mnemonicParsing="false" onAction="#onFilterLogs" prefHeight="34.0" prefWidth="61.0" styleClass="button-30" stylesheets="@../css/screenbuttons.css" text="Search">
          <font>
-            <Font name="Segoe UI Black" size="12.0" />
+            <Font name="Segoe UI Black" size="9.0" />
          </font></Button>
-      <DatePicker fx:id="dateFilter" layoutX="407.0" layoutY="176.0" prefHeight="36.0" prefWidth="175.0" promptText="Filter By Date" />
-      <Button fx:id="btnFilter" layoutX="589.0" layoutY="182.0" mnemonicParsing="false" onAction="#onFilterLogs" text="Filter" />
-      <TableView fx:id="tableView" layoutX="141.0" layoutY="222.0" prefHeight="245.0" prefWidth="501.0" stylesheets="@../css/table.css">
+      <DatePicker fx:id="dateFilter" layoutX="235.0" layoutY="223.0" prefHeight="36.0" prefWidth="164.0" promptText="Filter By Date" />
+      <Button fx:id="btnFilter" layoutX="408.0" layoutY="223.0" mnemonicParsing="false" onAction="#onFilterLogs" prefHeight="34.0" prefWidth="51.0" styleClass="button-30" stylesheets="@../css/screenbuttons.css" text="Filter" />
+      <TableView fx:id="tableView" layoutX="229.0" layoutY="271.0" prefHeight="251.0" prefWidth="501.0" stylesheets="@../css/table.css">
         <columns>
           <TableColumn fx:id="userColumn" prefWidth="97.0" text="USER" />
           <TableColumn fx:id="dateColumn" prefWidth="68.0" text="DATE" />
@@ -38,20 +38,12 @@
             <TableColumn fx:id="actionColumn" prefWidth="151.0" text="ACTION" />
         </columns>
       </TableView>
-      <Text layoutX="152.0" layoutY="157.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">
+      <Text layoutX="238.0" layoutY="203.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Server Room Access Log">
          <font>
             <Font name="Segoe UI Black" size="18.0" />
          </font>
       </Text>
       <DialogPane fx:id="errorDialogPane" contentText="Only previous 7 days of log datas are viewable" headerText="Invalid date or no match" layoutX="215.0" layoutY="210.0" prefHeight="75.0" prefWidth="360.0" visible="false" />
-      <Pane fx:id="datepane" layoutX="133.0" layoutY="101.0" prefHeight="25.0" prefWidth="518.5" style="-fx-background-color: #cecece;">
-         <children>
-            <Text layoutX="413.0" layoutY="17.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sat  Jun 29  2007 ">
-               <font>
-                  <Font name="Segoe UI Bold" size="12.0" />
-               </font></Text>
-         </children>
-      </Pane>
       <Group layoutX="744.0" layoutY="44.0">
          <children>
             <Arc length="360.0" radiusX="32.0" radiusY="32.0" smooth="false" startAngle="90.0" stroke="TRANSPARENT" strokeLineJoin="ROUND" strokeWidth="2.0" />
@@ -81,5 +73,10 @@
             </Text>
          </children>
       </AnchorPane>
+      <ImageView fitHeight="151.0" fitWidth="148.0" layoutX="24.0" layoutY="19.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/calendar.PNG" />
+         </image>
+      </ImageView>
    </children>
 </Pane>
