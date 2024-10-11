@@ -390,36 +390,47 @@ public class GameOverController {
    */
   @FXML
   public void handleMouseExited(MouseEvent event) {
+    // Handles the mouse exited event
     context.handleMouseExited(event);
+
+    // Shrinks the buttons
     if (event.getSource() == exitBtn) {
+      // Shrinks the exit button
       shrinkElement(exitBtn);
     } else if (event.getSource() == exitBtn1) {
       shrinkElement(exitBtn1);
     } else if (event.getSource() == exitBtn2) {
       shrinkElement(exitBtn2);
     } else if (event.getSource() == playAgainBtn1) {
+      // Shrinks the play again button
       shrinkElement(playAgainBtn1);
     } else if (event.getSource() == playAgainBtn) {
       shrinkElement(playAgainBtn);
     } else if (event.getSource() == playAgainBtn2) {
       shrinkElement(playAgainBtn2);
     } else if (event.getSource() == viewAnswerBtn) {
+      // Shrinks the view answer button
       shrinkElement(viewAnswerBtn);
     } else if (event.getSource() == viewAnswerBtn1) {
       shrinkElement(viewAnswerBtn1);
     } else if (event.getSource() == revealThiefBtn1) {
+      // Shrinks the reveal thief button
       shrinkElement(revealThiefBtn1);
     } else if (event.getSource() == viewAnswerBtn2) {
       shrinkElement(viewAnswerBtn2);
     } else if (event.getSource() == showFeedbackBtn2) {
+      // Shrinks the show feedback button
       shrinkElement(showFeedbackBtn2);
     } else if (event.getSource() == hideAnswerBtn2) {
+      // Shrinks the hide answer button
       shrinkElement(hideAnswerBtn2);
     } else if (event.getSource() == hideFeedbackBtn2) {
+      // Shrinks the hide feedback button
       shrinkElement(hideFeedbackBtn2);
     } else if (event.getSource() == hideAnswerBtn1) {
       shrinkElement(hideAnswerBtn1);
     } else if (event.getSource() == hideAnswerBtn) {
+      // Shrinks the third hide answer button
       shrinkElement(hideAnswerBtn);
     }
   }

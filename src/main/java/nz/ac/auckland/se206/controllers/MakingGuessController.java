@@ -371,26 +371,35 @@ public class MakingGuessController {
    */
   @FXML
   private void handleSuspectClick(MouseEvent event) throws IOException {
+    // Get the rectangle that was clicked
     Rectangle clickedRectangle = (Rectangle) event.getSource();
+
+    // Hide the no guess text and show the made guess group
     noGuessText.setVisible(false);
     madeGuessGroup.setVisible(true);
 
     // Display the chat log for the clicked person
     switch (clickedRectangle.getId()) {
+      // Set the selected thief based on the rectangle clicked
       case "rectManager":
         selectedThief.setText("Timothy Cooke");
+        // Set the glow for the selected thief
         managerGlow.setVisible(true);
         cleanerGlow.setVisible(false);
         rivalGlow.setVisible(false);
         break;
+      // Set the selected thief based on the rectangle clicked
       case "rectCleaner":
         selectedThief.setText("Amy Moore");
+        // Set the glow for the selected thief
         cleanerGlow.setVisible(true);
         rivalGlow.setVisible(false);
         managerGlow.setVisible(false);
         break;
+      // Set the selected thief based on the rectangle clicked
       case "rectNewEmployee":
         selectedThief.setText("David Brown");
+        // Set the glow for the selected thief
         rivalGlow.setVisible(true);
         cleanerGlow.setVisible(false);
         managerGlow.setVisible(false);
