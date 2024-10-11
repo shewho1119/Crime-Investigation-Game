@@ -92,6 +92,8 @@ public class RoomController {
 
       Timeline timeline = new Timeline();
 
+      ComputerController.setIsLoggedIn(false);
+
       mutedIcon.setVisible(false);
       unmutedIcon.setVisible(true);
       AudioManager.unmuteAudio();
