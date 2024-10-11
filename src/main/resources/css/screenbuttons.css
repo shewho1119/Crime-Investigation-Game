@@ -1,0 +1,30 @@
+/* buttonStyles.css */
+.button-30 {
+  -fx-alignment: center;
+  -fx-background-color: #FCFCFD;
+  -fx-border-radius: 4px;
+  -fx-border-width: 0;
+  -fx-effect: dropshadow(gaussian, rgba(45, 35, 66, 0.4), 2, 0, 0, 2), dropshadow(gaussian, rgba(45, 35, 66, 0.3), 7, -3, 0, 0), dropshadow(gaussian, #D6D6E7, -3, 0, 0, 0);
+  -fx-text-fill: #36395A;
+  -fx-font-family: "JetBrains Mono", monospace;
+  -fx-font-size: 11px;
+  -fx-padding: 0 13px;
+  -fx-min-height: 20px;
+  -fx-border-color: transparent;
+  -fx-cursor: hand;
+  -fx-transition: all 0.15s ease-in-out;
+}
+
+.button-30:hover {
+  -fx-effect: dropshadow(gaussian, rgba(45, 35, 66, 0.4), 4, 0, 0, 4), dropshadow(gaussian, rgba(45, 35, 66, 0.3), 7, -3, 0, 0), dropshadow(gaussian, #D6D6E7, -3, 0, 0, 0);
+  -fx-translate-y: -2px;
+}
+
+.button-30:pressed {
+  -fx-effect: dropshadow(gaussian, #D6D6E7, 3, 0, 0, 7) inset;
+  -fx-translate-y: 2px;
+}
+
+.button-30:focused {
+  -fx-effect: dropshadow(gaussian, #D6D6E7, 1.5, 0, 0, 1.5) inset, dropshadow(gaussian, rgba(45, 35, 66, 0.4), 2, 0, 0, 2), dropshadow(gaussian, rgba(45, 35, 66, 0.3), 7, -3, 0, 0), dropshadow(gaussian, #D6D6E7, -3, 0, 0, 0);
+}

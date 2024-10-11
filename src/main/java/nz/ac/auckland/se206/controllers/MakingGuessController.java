@@ -24,7 +24,6 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressIndicator;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TabPane;
 import javafx.scene.control.TextArea;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyCode;
@@ -75,6 +74,11 @@ public class MakingGuessController {
   @FXML private ImageView btnCloseChat;
   @FXML private ImageView exitBtn;
   @FXML private ImageView viewChatBtn;
+  @FXML private ImageView rivalGlow;
+  @FXML private ImageView managerGlow;
+  @FXML private ImageView cleanerGlow;
+  @FXML private ImageView submitEnableBtn;
+  @FXML private ImageView submitDisabledBtn;
   @FXML private Label guessTimerLabel;
   @FXML private Label loadingText;
   @FXML private Label noGuessText;
@@ -85,7 +89,7 @@ public class MakingGuessController {
   @FXML private ScrollPane cleanerScrollPane;
   @FXML private ScrollPane managerScrollPane;
   @FXML private ScrollPane rivalScrollPane;
-  @FXML private TabPane tabPane;
+  // @FXML private TabPane tabPane;
   @FXML private TextArea evidenceTextArea;
   @FXML private VBox cleanerVerticalBox;
   @FXML private VBox managerVerticalBox;
@@ -118,6 +122,14 @@ public class MakingGuessController {
     addChatHistory(managerVerticalBox, "Manager");
     addChatHistory(cleanerVerticalBox, "Cleaner");
     addChatHistory(rivalVerticalBox, "Rival");
+
+    // Replace the disable binding with visibility control for images
+    evidenceTextArea
+        .textProperty()
+        .addListener((observable, oldValue, newValue) -> updateSubmitButtonVisibility());
+    selectedThief
+        .textProperty()
+        .addListener((observable, oldValue, newValue) -> updateSubmitButtonVisibility());
 
     // Bind the submit button to the choice box and text area so it can only be clicked when both
     // are filled
@@ -153,6 +165,18 @@ public class MakingGuessController {
     } catch (IOException e) {
       e.printStackTrace();
     }
+  }
+
+  // Method to update visibility of the submit button images
+  private void updateSubmitButtonVisibility() {
+    boolean isSubmitEnabled =
+        selectedThief.getText() != null
+            && !selectedThief.getText().isEmpty()
+            && !evidenceTextArea.getText().trim().isEmpty();
+
+    // If both fields are filled, enable the submit image
+    submitEnableBtn.setVisible(isSubmitEnabled);
+    submitDisabledBtn.setVisible(!isSubmitEnabled);
   }
 
   /**
@@ -334,7 +358,7 @@ public class MakingGuessController {
    */
   @FXML
   private void onCloseChat(MouseEvent event) {
-    tabPane.setVisible(false);
+    // tabPane.setVisible(false);
     btnCloseChat.setVisible(false);
     viewChatBtn.setVisible(true);
   }
@@ -356,12 +380,21 @@ public class MakingGuessController {
     switch (clickedRectangle.getId()) {
       case "rectManager":
         selectedThief.setText("Timothy Cooke - Manager");
+        managerGlow.setVisible(true);
+        cleanerGlow.setVisible(false);
+        rivalGlow.setVisible(false);
         break;
       case "rectCleaner":
         selectedThief.setText("Amy Moore - Cleaner");
+        cleanerGlow.setVisible(true);
+        rivalGlow.setVisible(false);
+        managerGlow.setVisible(false);
         break;
       case "rectNewEmployee":
         selectedThief.setText("David Brown - New Employee");
+        rivalGlow.setVisible(true);
+        cleanerGlow.setVisible(false);
+        managerGlow.setVisible(false);
         break;
     }
   }
@@ -374,113 +407,115 @@ public class MakingGuessController {
    */
   @FXML
   public void onSubmitGuess() throws IOException {
-    if (selectedThief.getText() == null && evidenceTextArea.getText().isEmpty()) {
-      // If the user has not selected a suspect and has not provided reasoning
-      GameOverController.setReasonGiven(false);
-      GameOverController.setSelectedSuspect(false);
-      App.setRoot("gameOverLoss");
-      return;
-    } else if (selectedThief.getText() == null) {
-      // If the user has not selected a suspect
-      GameOverController.setSelectedSuspect(false);
-      GameOverController.setReasonGiven(true);
-      App.setRoot("gameOverLoss");
-      return;
-    } else if (evidenceTextArea.getText().isEmpty()) {
-      // If the user has not provided reasoning
-      GameOverController.setReasonGiven(false);
-      GameOverController.setSelectedSuspect(true);
-      if (selectedThief.getText().equals("Timothy Cooke - Manager")) {
-        GameOverController.setCorrectSuspect(true);
+    if (submitEnableBtn.isVisible()) {
+      if (selectedThief.getText() == null && evidenceTextArea.getText().isEmpty()) {
+        // If the user has not selected a suspect and has not provided reasoning
+        GameOverController.setReasonGiven(false);
+        GameOverController.setSelectedSuspect(false);
         App.setRoot("gameOverLoss");
         return;
+      } else if (selectedThief.getText() == null) {
+        // If the user has not selected a suspect
+        GameOverController.setSelectedSuspect(false);
+        GameOverController.setReasonGiven(true);
+        App.setRoot("gameOverLoss");
+        return;
+      } else if (evidenceTextArea.getText().isEmpty()) {
+        // If the user has not provided reasoning
+        GameOverController.setReasonGiven(false);
+        GameOverController.setSelectedSuspect(true);
+        if (selectedThief.getText().equals("Timothy Cooke - Manager")) {
+          GameOverController.setCorrectSuspect(true);
+          App.setRoot("gameOverLoss");
+          return;
+        } else {
+          GameOverController.setCorrectSuspect(false);
+          App.setRoot("gameOverLoss");
+          return;
+        }
       } else {
-        GameOverController.setCorrectSuspect(false);
-        App.setRoot("gameOverLoss");
-        return;
+        // If the user has selected a suspect and provided reasoning
+        GameOverController.setReasonGiven(true);
+        GameOverController.setSelectedSuspect(true);
       }
-    } else {
-      // If the user has selected a suspect and provided reasoning
-      GameOverController.setReasonGiven(true);
-      GameOverController.setSelectedSuspect(true);
-    }
 
-    // Start the loading animation
-    startLoadingAnimation();
+      // Start the loading animation
+      startLoadingAnimation();
 
-    if (selectedThief.getText().equals("Timothy Cooke - Manager")) {
-      // If the user has selected the correct suspect
-      Task<Void> task =
-          new Task<Void>() {
-            @Override
-            protected Void call() throws Exception {
-              try {
-                // Check if the reasoning is valid
-                String reasoningValid = isReasoningValid();
-                GameOverController.setText(reasoningValid);
+      if (selectedThief.getText().equals("Timothy Cooke - Manager")) {
+        // If the user has selected the correct suspect
+        Task<Void> task =
+            new Task<Void>() {
+              @Override
+              protected Void call() throws Exception {
+                try {
+                  // Check if the reasoning is valid
+                  String reasoningValid = isReasoningValid();
+                  GameOverController.setText(reasoningValid);
 
-                // Set the validity of the reasoning
-                String[] split = reasoningValid.trim().split(" ");
-                boolean validityBool = split[0].toLowerCase().contains("yes");
-                GameOverController.setReasonValidity(validityBool);
+                  // Set the validity of the reasoning
+                  String[] split = reasoningValid.trim().split(" ");
+                  boolean validityBool = split[0].toLowerCase().contains("yes");
+                  GameOverController.setReasonValidity(validityBool);
 
-                // Check if the reasoning is valid
-                Platform.runLater(
-                    () -> {
-                      stopLoadingAnimation();
-                      TimeManager.stopTimer();
-                      if (validityBool) {
-                        // If the reasoning is valid
+                  // Check if the reasoning is valid
+                  Platform.runLater(
+                      () -> {
+                        stopLoadingAnimation();
+                        TimeManager.stopTimer();
+                        if (validityBool) {
+                          // If the reasoning is valid
+                          context.setState(context.getGameOverState());
+                          GameOverController.setCorrectSuspect(true);
+                          App.setRoot("gameOverWin");
+                        } else {
+                          // If the reasoning is invalid
+                          context.setState(context.getGameOverState());
+                          GameOverController.setCorrectSuspect(true);
+                          App.setRoot("gameOverLoss");
+                        }
+                      });
+                } catch (ApiProxyException e) {
+                  e.printStackTrace();
+                }
+                return null;
+              }
+            };
+
+        evidenceTextArea.setDisable(true);
+
+        new Thread(task).start();
+      } else {
+        // If the user has selected the wrong suspect
+        Task<Void> task =
+            new Task<Void>() {
+              @Override
+              protected Void call() throws Exception {
+                try {
+                  // Get the reasoning for the wrong suspect
+                  String wrongSuspectReason = getReasonForWrongSuspect();
+                  GameOverController.setText(wrongSuspectReason);
+
+                  // Check if the reasoning is valid
+                  Platform.runLater(
+                      () -> {
+                        stopLoadingAnimation();
+                        GameOverController.setCorrectSuspect(false);
+                        TimeManager.stopTimer();
                         context.setState(context.getGameOverState());
-                        GameOverController.setCorrectSuspect(true);
-                        App.setRoot("gameOverWin");
-                      } else {
-                        // If the reasoning is invalid
-                        context.setState(context.getGameOverState());
-                        GameOverController.setCorrectSuspect(true);
                         App.setRoot("gameOverLoss");
-                      }
-                    });
-              } catch (ApiProxyException e) {
-                e.printStackTrace();
+                      });
+                } catch (ApiProxyException e) {
+                  e.printStackTrace();
+                }
+                return null;
               }
-              return null;
-            }
-          };
+            };
 
-      evidenceTextArea.setDisable(true);
+        evidenceTextArea.setDisable(true);
 
-      new Thread(task).start();
-    } else {
-      // If the user has selected the wrong suspect
-      Task<Void> task =
-          new Task<Void>() {
-            @Override
-            protected Void call() throws Exception {
-              try {
-                // Get the reasoning for the wrong suspect
-                String wrongSuspectReason = getReasonForWrongSuspect();
-                GameOverController.setText(wrongSuspectReason);
-
-                // Check if the reasoning is valid
-                Platform.runLater(
-                    () -> {
-                      stopLoadingAnimation();
-                      GameOverController.setCorrectSuspect(false);
-                      TimeManager.stopTimer();
-                      context.setState(context.getGameOverState());
-                      App.setRoot("gameOverLoss");
-                    });
-              } catch (ApiProxyException e) {
-                e.printStackTrace();
-              }
-              return null;
-            }
-          };
-
-      evidenceTextArea.setDisable(true);
-
-      new Thread(task).start();
+        new Thread(task).start();
+      }
     }
   }
 
@@ -594,7 +629,7 @@ public class MakingGuessController {
   public void startLoadingAnimation() {
     // Toggle fxml item visibility
     btnCloseChat.setVisible(false);
-    tabPane.setVisible(false);
+    // tabPane.setVisible(false);
     loadingWheel.setVisible(true);
     loadingText.setVisible(true);
     loadingBackground.setVisible(true);

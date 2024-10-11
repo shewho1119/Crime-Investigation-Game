@@ -21,7 +21,7 @@ public class TimeManager {
   private static Label label; // Label to display the time remaining
   private static Timer timer; // The timer object
   private static final double WARNING_TIME = 60; // Time in seconds when the timer changes color
-  private static final Color START_COLOUR = Color.web("#52ab2c"); // Initial color (green)
+  private static final Color START_COLOUR = Color.web("#05e4ff"); // Initial color (green)
   private static final Color END_COLOUR = Color.RED; // Final color (red) when time is up
 
   /**

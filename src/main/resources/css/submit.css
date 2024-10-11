@@ -1,0 +1,9 @@
+/* buttonImages.css */
+.image-view:hover {
+  -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.8), 10, 0.5, 0, 0);
+  -fx-translate-y: -2px;
+}
+
+.image-view:pressed {
+  -fx-translate-y: 2px;
+}
