@@ -138,27 +138,35 @@ public class ChatController {
    */
   @FXML
   private void onSendMessage(MouseEvent event) throws ApiProxyException, IOException {
+    // Get the message from the text input field
     String message = txtInput.getText().trim();
+
+    // Check if the message is empty
     if (message.isEmpty()) {
       return;
     }
     txtInput.clear();
 
+    // Add the user message to the chat container
     switch (profession) {
       case "Cleaner":
+        // Add the user message to the chat container
         cleanerChatHistory += message + "\n\n";
         updateImage();
         break;
       case "Manager":
+        // Add the user message to the chat container
         managerChatHistory += message + "\n\n";
         updateImage();
         break;
       case "Rival":
+        // Add the user message to the chat container
         rivalChatHistory += message + "\n\n";
         updateImage();
         break;
     }
 
+    // Add the user message to the chat container
     addUserMessage(message);
   }
 
