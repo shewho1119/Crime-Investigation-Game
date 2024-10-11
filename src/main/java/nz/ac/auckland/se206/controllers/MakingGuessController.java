@@ -152,32 +152,47 @@ public class MakingGuessController {
   }
 
   public void addChatHistory(VBox chatContainer, String profession) {
+    // Get the chat history for the specified profession
     String[] messages = chatController.getChatHistory(profession).split("\n\n");
 
     int index = 0;
+    // Add each message to the chat container
     for (String message : messages) {
+      // Create a new HBox to hold the text
       HBox textBox = new HBox();
+
+      // Create a new Label to display the text
       Label textLabel = new Label();
 
+      // Set the text properties
       textLabel.setWrapText(true);
       textLabel.setMaxWidth(400);
       textLabel.setMinHeight(Label.USE_PREF_SIZE);
+
+      // Set the style of the text
       textLabel.setStyle("-fx-padding: 10px; -fx-background-radius: 10px;");
 
+      // Set the alignment of the text box based on the index
       if (index % 2 == 0) {
+        // If the index is even, set the text box to the left
         textLabel.setStyle(
             textLabel.getStyle() + "-fx-background-color: #f0f0f0; -fx-text-fill: black;");
         textBox.setAlignment(Pos.CENTER_LEFT);
       } else {
+        // If the index is odd, set the text box to the right
         textLabel.setStyle(
             textLabel.getStyle() + "-fx-background-color: #569aec; -fx-text-fill: white;");
         textBox.setAlignment(Pos.CENTER_RIGHT);
       }
 
+      // Set the text of the label
       textLabel.setText(message);
       textBox.getChildren().add(textLabel);
+
+      // Add the text box to the chat container
       chatContainer.getChildren().add(textBox);
 
+      // Increment the index
       index++;
     }
   }
