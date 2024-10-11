@@ -11,12 +11,10 @@ import javafx.animation.Timeline;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.concurrent.Task;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
@@ -66,7 +64,6 @@ public class ChatController {
   @FXML private Arc arcTimer33;
   @FXML private Arc arcTimer34;
   @FXML private Arc arcTimer35;
-  @FXML private Button btnSend;
   @FXML private ImageView cleaner1;
   @FXML private ImageView cleaner2;
   @FXML private ImageView cleaner3;
@@ -87,6 +84,7 @@ public class ChatController {
   @FXML private ImageView rivalImage;
   @FXML private ImageView rivalInitial;
   @FXML private ImageView speechbubble;
+  @FXML private ImageView sendBtn;
   @FXML private Label timerLabel3;
   @FXML private TextField txtInput;
   @FXML private ScrollPane vBoxScrollPane;
@@ -110,7 +108,7 @@ public class ChatController {
 
     speechbubble.setVisible(true);
     txtInput.setVisible(true);
-    btnSend.setVisible(true);
+    sendBtn.setVisible(true);
     chatContainer.setVisible(true);
     vBoxScrollPane.setVisible(true);
     vBoxScrollPane.setVvalue(1.0);
@@ -119,7 +117,7 @@ public class ChatController {
 
     txtInput.setOnKeyPressed(
         event -> {
-          if (event.getCode() == KeyCode.ENTER && !btnSend.isDisabled()) {
+          if (event.getCode() == KeyCode.ENTER && !sendBtn.isDisabled()) {
             try {
               onSendMessage(null);
             } catch (ApiProxyException | IOException e) {
@@ -137,7 +135,7 @@ public class ChatController {
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void onSendMessage(ActionEvent event) throws ApiProxyException, IOException {
+  private void onSendMessage(MouseEvent event) throws ApiProxyException, IOException {
     String message = txtInput.getText().trim();
     if (message.isEmpty()) {
       return;
@@ -485,7 +483,7 @@ public class ChatController {
 
       // Disable the send button while the GPT model is thinking and append the chat message
       if (textBox1 != null) {
-        btnSend.setDisable(true);
+        sendBtn.setDisable(true);
 
         Platform.runLater(
             () -> {
@@ -551,7 +549,7 @@ public class ChatController {
           }
         };
 
-    btnSend.setDisable(true);
+    sendBtn.setDisable(true);
     new Thread(task).start();
   }
 
@@ -607,7 +605,7 @@ public class ChatController {
               new KeyFrame(
                   Duration.millis(5 * message.length()),
                   event -> {
-                    btnSend.setDisable(false);
+                    sendBtn.setDisable(false);
                     vBoxScrollPane.setVvalue(1.0);
                   });
           timeline.getKeyFrames().add(endFrame);
