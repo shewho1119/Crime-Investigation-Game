@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
@@ -206,7 +205,7 @@ public class ServerController {
     tableCover.setOnMouseClicked(event -> hideTable(event));
     */
 
-    //setting the opacity fo the rectangle server1 to 0.6
+    // setting the opacity fo the rectangle server1 to 0.6
     server1.setOpacity(0.6);
     testVisibility();
   }
@@ -436,23 +435,22 @@ public class ServerController {
   }
 
   /**
-   * **[New]** Animates the opacity of server1 from 0.6 to 0.8 and back over 5 seconds using FadeTransition.
+   * **[New]** Animates the opacity of server1 from 0.6 to 0.8 and back over 5 seconds using
+   * FadeTransition.
    */
   @FXML
-    private void testVisibility() {
-        final double[] opacities = {0.6, 0.65, 0.7, 0.75, 0.8, 0.75, 0.7, 0.65, 0.6, 0.65};
+  private void testVisibility() {
+    final double[] opacities = {0.6, 0.65, 0.7, 0.75, 0.8, 0.75, 0.7, 0.65, 0.6, 0.65};
 
-        Timeline timeline = new Timeline();
+    Timeline timeline = new Timeline();
 
-        for (int i = 0; i < opacities.length; i++) {
-            final double targetOpacity = opacities[i];
-            KeyFrame keyFrame = new KeyFrame(
-                    Duration.millis(i * 500),
-                    event -> server1.setOpacity(targetOpacity)
-            );
-            timeline.getKeyFrames().add(keyFrame);
-        }
-
-        timeline.play();
+    for (int i = 0; i < opacities.length; i++) {
+      final double targetOpacity = opacities[i];
+      KeyFrame keyFrame =
+          new KeyFrame(Duration.millis(i * 500), event -> server1.setOpacity(targetOpacity));
+      timeline.getKeyFrames().add(keyFrame);
     }
+
+    timeline.play();
+  }
 }
