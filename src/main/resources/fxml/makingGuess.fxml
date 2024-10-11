@@ -24,6 +24,21 @@
             <Image url="@../images/newguessingimg.PNG" />
          </image>
       </ImageView>
+      <ImageView fx:id="cleanerGlow" fitHeight="274.0" fitWidth="256.0" layoutX="285.0" layoutY="67.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/cleaner-glow.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="managerGlow" fitHeight="276.0" fitWidth="256.0" layoutX="116.0" layoutY="63.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/manager-glow.PNG" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="rivalGlow" fitHeight="300.0" fitWidth="325.0" layoutX="468.0" layoutY="74.0" pickOnBounds="true" preserveRatio="true" visible="false">
+         <image>
+            <Image url="@../images/rival-glow.PNG" />
+         </image>
+      </ImageView>
       <Label alignment="CENTER" layoutX="226.0" layoutY="10.0" text="Make your Guess!" textFill="WHITE">
          <font>
             <Font name="OCR A Extended" size="38.0" />

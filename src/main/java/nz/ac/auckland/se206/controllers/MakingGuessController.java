@@ -71,6 +71,9 @@ public class MakingGuessController {
   @FXML private ImageView btnCloseChat;
   @FXML private ImageView exitBtn;
   @FXML private ImageView viewChatBtn;
+  @FXML private ImageView rivalGlow;
+  @FXML private ImageView managerGlow;
+  @FXML private ImageView cleanerGlow;
   @FXML private Label guessTimerLabel;
   @FXML private Label loadingText;
   @FXML private Label noGuessText;
@@ -308,12 +311,21 @@ public class MakingGuessController {
     switch (clickedRectangle.getId()) {
       case "rectManager":
         selectedThief.setText("Timothy Cooke - Manager");
+        managerGlow.setVisible(true);
+        cleanerGlow.setVisible(false);
+        rivalGlow.setVisible(false);
         break;
       case "rectCleaner":
         selectedThief.setText("Amy Moore - Cleaner");
+        cleanerGlow.setVisible(true);
+        rivalGlow.setVisible(false);
+        managerGlow.setVisible(false);
         break;
       case "rectNewEmployee":
         selectedThief.setText("David Brown - New Employee");
+        rivalGlow.setVisible(true);
+        cleanerGlow.setVisible(false);
+        managerGlow.setVisible(false);
         break;
     }
   }
