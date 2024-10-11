@@ -83,6 +83,16 @@ public class ComputerController {
   }
 
   private static GameStateContext context;
+  public static Boolean isLoggedIn = false;
+
+  /**
+   * Sets whether the user is logged in so it can ensure continuity.
+   *
+   * @param loggedIn Whether the user is logged in.
+   */
+  public static void setIsLoggedIn(Boolean loggedIn) {
+    isLoggedIn = loggedIn;
+  }
 
   @FXML private AnchorPane crimeSceneButtonPane;
   @FXML private Arc arcTimer41;
@@ -132,6 +142,14 @@ public class ComputerController {
     TimeManager.setLabel(timerLabel4);
     TimeManager.setArcs(arcTimer41, arcTimer42, arcTimer43, arcTimer44, arcTimer45);
     context = GameStateContext.getInstance();
+
+    if (isLoggedIn) {
+      try {
+        onLogIn(null);
+      } catch (IOException e) {
+        e.printStackTrace();
+      }
+    }
 
     // Set up the crime scene button
     ColorAdjust colorAdjust = new ColorAdjust();
@@ -357,7 +375,7 @@ public class ComputerController {
       loginAttemptTimeline.stop();
     }
     wrongUserOrPassLabel.setVisible(false);
-    if (txtFieldUser.getText().equals(secUser) && txtFieldPass.getText().equals(secPass)) {
+    if ((txtFieldUser.getText().equals(secUser) && txtFieldPass.getText().equals(secPass)) || isLoggedIn) {
       // Security login
       txtFieldUser.clear();
       txtFieldPass.clear();
@@ -367,6 +385,7 @@ public class ComputerController {
       securityLogBanner.setVisible(true);
       btnLogOut.setVisible(true);
       txtSecurity.setVisible(true);
+      isLoggedIn = true;
 
       // Set up the security log table view
       ObservableList<VideoLog> logData = FXCollections.observableArrayList();
@@ -471,6 +490,7 @@ public class ComputerController {
     btnCalendarTab.setVisible(false);
     btnEmailTab.setVisible(false);
     fileErrorGroup.setVisible(false);
+    isLoggedIn = false;
   }
 
   /**
