@@ -83,9 +83,9 @@ public class MakingGuessController {
   @FXML private ScrollPane rivalScrollPane;
   @FXML private TabPane tabPane;
   @FXML private TextArea evidenceTextArea;
-  @FXML private VBox cleanerVBox;
-  @FXML private VBox managerVBox;
-  @FXML private VBox rivalVBox;
+  @FXML private VBox cleanerVerticalBox;
+  @FXML private VBox managerVerticalBox;
+  @FXML private VBox rivalVerticalBox;
 
   private List<String> loadingMessages = new ArrayList<>();
   private Random random = new Random();
@@ -111,9 +111,9 @@ public class MakingGuessController {
         guessArcTimer1, guessArcTimer2, guessArcTimer3, guessArcTimer4, guessArcTimer5);
 
     // Add the chat history for each person to the chat container
-    addChatHistory(managerVBox, "Manager");
-    addChatHistory(cleanerVBox, "Cleaner");
-    addChatHistory(rivalVBox, "Rival");
+    addChatHistory(managerVerticalBox, "Manager");
+    addChatHistory(cleanerVerticalBox, "Cleaner");
+    addChatHistory(rivalVerticalBox, "Rival");
 
     // Bind the submit button to the choice box and text area so it can only be clicked when both
     // are filled

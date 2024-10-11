@@ -89,7 +89,7 @@ public class ChatController {
   @FXML private ImageView speechbubble;
   @FXML private Label timerLabel3;
   @FXML private TextField txtInput;
-  @FXML private ScrollPane vBoxScrollPane;
+  @FXML private ScrollPane verticalBoxScrollPane;
   @FXML private VBox chatContainer;
   @FXML private HBox thinkingBox;
 
@@ -112,8 +112,8 @@ public class ChatController {
     txtInput.setVisible(true);
     btnSend.setVisible(true);
     chatContainer.setVisible(true);
-    vBoxScrollPane.setVisible(true);
-    vBoxScrollPane.setVvalue(1.0);
+    verticalBoxScrollPane.setVisible(true);
+    verticalBoxScrollPane.setVvalue(1.0);
 
     addMapButtonHoverEffect(mapButtonImage);
 
@@ -490,7 +490,7 @@ public class ChatController {
         Platform.runLater(
             () -> {
               stopThinking(textBox1);
-              vBoxScrollPane.setVvalue(1.0);
+              verticalBoxScrollPane.setVvalue(1.0);
               addChatMessage(result.getChatMessage().getContent(), textBox1);
             });
       }
@@ -608,7 +608,7 @@ public class ChatController {
                   Duration.millis(5 * message.length()),
                   event -> {
                     btnSend.setDisable(false);
-                    vBoxScrollPane.setVvalue(1.0);
+                    verticalBoxScrollPane.setVvalue(1.0);
                   });
           timeline.getKeyFrames().add(endFrame);
 
