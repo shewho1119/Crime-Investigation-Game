@@ -347,7 +347,6 @@ public class MakingGuessController {
   private void onViewChatLogs(MouseEvent event) {
     viewChatBtn.setVisible(false);
     btnCloseChat.setVisible(true);
-    tabPane.setVisible(true);
   }
 
   /**
@@ -379,19 +378,19 @@ public class MakingGuessController {
     // Display the chat log for the clicked person
     switch (clickedRectangle.getId()) {
       case "rectManager":
-        selectedThief.setText("Timothy Cooke - Manager");
+        selectedThief.setText("Timothy Cooke");
         managerGlow.setVisible(true);
         cleanerGlow.setVisible(false);
         rivalGlow.setVisible(false);
         break;
       case "rectCleaner":
-        selectedThief.setText("Amy Moore - Cleaner");
+        selectedThief.setText("Amy Moore");
         cleanerGlow.setVisible(true);
         rivalGlow.setVisible(false);
         managerGlow.setVisible(false);
         break;
       case "rectNewEmployee":
-        selectedThief.setText("David Brown - New Employee");
+        selectedThief.setText("David Brown");
         rivalGlow.setVisible(true);
         cleanerGlow.setVisible(false);
         managerGlow.setVisible(false);
